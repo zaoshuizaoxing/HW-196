@@ -1,0 +1,66 @@
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'D:\Keil_5\ARM\ARMCC\Bin'
+Build target 'Project'
+compiling Key_APP.c...
+compiling usermain.c...
+..\include\context/message.h(19): warning:  #1295-D: Deprecated declaration message_init - give arg types
+  bool message_init();
+..\include\context/message.h(20): warning:  #1295-D: Deprecated declaration message_deinit - give arg types
+  void message_deinit();
+..\include\widget/image.h(16): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/label.h(30): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/animation.h(16): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/button.h(17): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/progress.h(17): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/imagetext.h(27): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/radio.h(14): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/qrcode.h(14): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/increment.h(16): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/numtext.h(26): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/window.h(14): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\graphics/video.h(20): warning:  #1295-D: Deprecated declaration video_init - give arg types
+  bool video_init();
+..\include\graphics/video.h(21): warning:  #1295-D: Deprecated declaration video_deinit - give arg types
+  void video_deinit();
+..\include\graphics/video.h(22): warning:  #1295-D: Deprecated declaration video_flip - give arg types
+  void video_flip();
+..\include\context/guicontext.h(93): warning:  #1295-D: Deprecated declaration gui_context_get_current_page - give arg types
+  uint8_t gui_context_get_current_page();
+..\include\event/event.h(13): warning:  #1295-D: Deprecated declaration event_init - give arg types
+  bool event_init();
+..\include\event/event.h(14): warning:  #1295-D: Deprecated declaration event_deinit - give arg types
+  void event_deinit();
+..\include\event/event.h(15): warning:  #1295-D: Deprecated declaration event_poll - give arg types
+  bool event_poll();
+..\include\timer/timer.h(13): warning:  #1295-D: Deprecated declaration timer_init - give arg types
+  bool timer_init();
+..\include\timer/timer.h(14): warning:  #1295-D: Deprecated declaration timer_deinit - give arg types
+  void timer_deinit();
+..\include\timer/timer.h(15): warning:  #1295-D: Deprecated declaration timer_check - give arg types
+  void timer_check();
+..\include\context/resource.h(29): warning:  #1295-D: Deprecated declaration resource_init - give arg types
+  bool resource_init();
+..\include\context/resource.h(30): warning:  #1295-D: Deprecated declaration resource_deinit - give arg types
+  void resource_deinit();
+..\include\context/resource.h(60): warning:  #1295-D: Deprecated declaration resource_waitDMAEnd - give arg types
+  bool resource_waitDMAEnd();
+..\user\usermain.c(39): warning:  #144-D: a value of type "_Bool (*)()" cannot be used to initialize an entity of type "void (*)()"
+  	.poll_event = event_poll,
+..\user\usermain.c(120): warning:  #223-D: function "fy_flash_readid" declared implicitly
+  	flash_id = fy_flash_readid();
+..\user\usermain.c: 28 warnings, 0 errors
+linking...
+Program Size: Code=35648 RO-data=688 RW-data=168 ZI-data=5752  
+FromELF: creating hex file...
+".\Output\Project.axf" - 0 Error(s), 28 Warning(s).
+Build Time Elapsed:  00:00:02
