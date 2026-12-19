@@ -16,131 +16,11 @@
 #include "APP_ADC.h"
 #include "Key_APP.h"
 #include "ui_res_image.h"
+#include "graphics/gfx.h"
 const S_DEV* uartdev;		
 const S_DEV* uart1dev;	
 
 extern const flythings_flash	m_flash;
-
-void my_printf_null(const char *arg,...){};
-	
-const flythings_callback_t cbs={
-	.init_event = event_init,
-	.init_timer = timer_init,
-	.init_video = video_init,
-	.deinit_event = event_deinit,
-	.deinit_timer = timer_deinit,
-	.deinit_video = video_deinit,
-	.cb_on_pageopen = on_page_open,
-	.cb_on_animation_play_end = on_animation_play_end,
-	.cb_on_button_touch_event = on_button_touch_event,
-	.cb_on_progress_changed = on_progress_changed,
-	.cb_on_timer = on_timer,
-	.poll_timer = timer_check,
-	.poll_event = event_poll,
-	.flip_video = video_flip,
-	#if USER_PRINTF
-	.fly_debug = printf
-	#else
-	.fly_debug = my_printf_null
-	#endif
-	
-};
-
-
-/********************************************************************************************************
-**函数信息 :
-**功能描述 :
-**输入参数 :
-**输出参数 :
-**    备注 :
-********************************************************************************************************/
-static void P25QXX_Gpio_Init(void)
-{
-	GPIO_InitTypeDef  GPIO_InitStruct = {0};
-	
-	__HAL_RCC_GPIOA_CLK_ENABLE();
-	__HAL_RCC_GPIOB_CLK_ENABLE();                    
-	
-	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;           
-	GPIO_InitStruct.Pull = GPIO_PULLUP;                   
-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;         
-	GPIO_InitStruct.Pin = FLASH_CS_PIN;
-	HAL_GPIO_Init(FLASH_CS_PORT, &GPIO_InitStruct); 				
-	FLASH_CS_H();
-
-	GPIO_InitStruct.Pull 	   = GPIO_PULLUP;
-	GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
-	GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
-
-	GPIO_InitStruct.Pin       = FLASH_MOSI_PIN;				//SPI1 MOSI (PB5)
-	GPIO_InitStruct.Alternate = FLASH_SPI_AF;
-	HAL_GPIO_Init(FLASH_MOSI_PORT, &GPIO_InitStruct);
-
-	GPIO_InitStruct.Pin       = FLASH_MISO_PIN;				//SPI1 MISO (PB4)
-	GPIO_InitStruct.Alternate = FLASH_SPI_AF;
-	HAL_GPIO_Init(FLASH_MISO_PORT, &GPIO_InitStruct);
-
-	GPIO_InitStruct.Pin       = FLASH_CLK_PIN;				//SPI1 CLK (PB3)
-	GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
-	GPIO_InitStruct.Alternate = FLASH_SPI_AF;
-	HAL_GPIO_Init(FLASH_CLK_PORT, &GPIO_InitStruct);
-}
-
-uint32_t flash_id = 0;
-
-/**
-GUI 动态内存分配大小
-**/
-const uint32_t mem_buff_conunt = 3072; //混图不够时需调大
-uint32_t _s_mem_buf[3072 / sizeof(uint32_t)];
-
-// lcd power qe
-void user_init(void){
-
-#if USER_PRINTF	
-	uartdev = loadDev(&dev_uartupgrade);
- 	printf("load uart \r\n");
-	printf("led on\n");
-#endif	
-	HAL_Delay(100);
-
-	P25QXX_Gpio_Init();
-	APP_ADC_Init();
-	KEY_APP_Init();
-	gui_context_setspi_tft(LCD_SPI);
-	gui_context_setgpio_tftcs(LCD_CS_PORT ,LCD_CS_PIN);
-	gui_context_setgpio_tftdc(LCD_CMD_PORT, LCD_CMD_PIN);
-	
-	gui_context_setgpio_flashcs(FLASH_CS_PORT, FLASH_CS_PIN);
-
-	gui_context_setspi_flash(FLASH_SPI);
-	
-	m_flash.flash_init();
-	flash_id = fy_flash_readid();
-	
-#if USER_PRINTF		
-	printf("flash readid :%x\n",fy_flash_readid());
-#endif
-	//gui_context_setarg(E_SETARG_XINDEX,(void*)34);
-	
-	video_info_t vi = { 240, 240, 16, 0 };
-	if(gui_context_init(&vi,&cbs,&m_flash)){
-	//测试spi读取flash和写入显示屏数据
-	//rect_t full = { 0, 0, 240, 240 };
-    // g_gfx_op.fill_rect(&full, 0xF800);
-    // HAL_Delay(300);
-	//g_gfx_op.fill_bmp(0, 0, NULL, UI_RES_IMAGE_W);
-#if USER_PRINTF			
-		printf("open page");
-#endif		
-		// gui_context_open_page(0);
-		// gui_context_run();
-		// HAL_Delay(4000);
-	}
-#if USER_PRINTF		
-	printf(" init end \n");
-#endif		
-}
 //花页图片数组
 uint8_t Array_FLOWER[48] = {
     11,  // UI_RES_IMAGE_FLOWER1
@@ -337,7 +217,266 @@ uint8_t Array_BOARD_NUMBER[11]={
 	1,2,3,4,5,6,7,8,9,10,179		
 };
 uint8_t sign=0;
-void user_loop(void){
-	APP_ADC_Task();
+
+/* 总功率页测试参数 */
+#define TOTAL_PAGE_DIGIT_WIDTH      45U
+#define TOTAL_PAGE_DIGIT_Y          85
+#define TOTAL_PAGE_NUMBER_REFRESH_MS 500U
+#define TOTAL_PAGE_FRAME_COUNT      30U
+#define TOTAL_PAGE_MAX_VALUE        140U
+#define TOTAL_PAGE_SCREEN_WIDTH     240U
+#define TOTAL_PAGE_SCREEN_HEIGHT    240U
+
+/* 中间行高度取数字图片高度62；上下动态刷新带取两位数字宽度（x=75..164） */
+#define TOTAL_PAGE_SLOT_Y           TOTAL_PAGE_DIGIT_Y
+#define TOTAL_PAGE_SLOT_H           62U
+#define TOTAL_PAGE_MIDDLE_STATIC    1
+#define TOTAL_PAGE_DYNAMIC_W        (2U * TOTAL_PAGE_DIGIT_WIDTH)
+#define TOTAL_PAGE_DYNAMIC_X        ((TOTAL_PAGE_SCREEN_WIDTH - TOTAL_PAGE_DYNAMIC_W) / 2U)
+/* 背景分块：上行/中间行/下行 */
+typedef struct {
+    rect_t rc;
+    uint8_t dynamic;    /* 1：每帧刷新；0：仅首帧绘制 */
+} total_page_bg_part_t;
+
+static const total_page_bg_part_t s_total_page_bg_parts[3] = {
+    /* 上行 */
+    { { (int16_t)TOTAL_PAGE_DYNAMIC_X, 0, TOTAL_PAGE_DYNAMIC_W, TOTAL_PAGE_SLOT_Y }, 1U },
+    /* 中间行 */
+    { { 0, TOTAL_PAGE_SLOT_Y, TOTAL_PAGE_SCREEN_WIDTH, TOTAL_PAGE_SLOT_H },
+      (uint8_t)((TOTAL_PAGE_MIDDLE_STATIC != 0) ? 0U : 1U) },
+    /* 下行 */
+    { { (int16_t)TOTAL_PAGE_DYNAMIC_X, (int16_t)(TOTAL_PAGE_SLOT_Y + TOTAL_PAGE_SLOT_H),
+        TOTAL_PAGE_DYNAMIC_W,
+        (uint16_t)(TOTAL_PAGE_SCREEN_HEIGHT - TOTAL_PAGE_SLOT_Y - TOTAL_PAGE_SLOT_H) }, 1U },
+};
+
+void my_printf_null(const char *arg,...){};
 	
+const flythings_callback_t cbs={
+	.init_event = event_init,
+	.init_timer = timer_init,
+	.init_video = video_init,
+	.deinit_event = event_deinit,
+	.deinit_timer = timer_deinit,
+	.deinit_video = video_deinit,
+	.cb_on_pageopen = on_page_open,
+	.cb_on_animation_play_end = on_animation_play_end,
+	.cb_on_button_touch_event = on_button_touch_event,
+	.cb_on_progress_changed = on_progress_changed,
+	.cb_on_timer = on_timer,
+	.poll_timer = timer_check,
+	.poll_event = event_poll,
+	.flip_video = video_flip,
+	#if USER_PRINTF
+	.fly_debug = printf
+	#else
+	.fly_debug = my_printf_null
+	#endif
+	
+};
+
+
+/********************************************************************************************************
+**函数信息 :
+**功能描述 :
+**输入参数 :
+**输出参数 :
+**    备注 :
+********************************************************************************************************/
+static void P25QXX_Gpio_Init(void)
+{
+	GPIO_InitTypeDef  GPIO_InitStruct = {0};
+	
+	__HAL_RCC_GPIOA_CLK_ENABLE();
+	__HAL_RCC_GPIOB_CLK_ENABLE();                    
+	
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;           
+	GPIO_InitStruct.Pull = GPIO_PULLUP;                   
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;         
+	GPIO_InitStruct.Pin = FLASH_CS_PIN;
+	HAL_GPIO_Init(FLASH_CS_PORT, &GPIO_InitStruct); 				
+	FLASH_CS_H();
+
+	GPIO_InitStruct.Pull 	   = GPIO_PULLUP;
+	GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
+	GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
+
+	GPIO_InitStruct.Pin       = FLASH_MOSI_PIN;				//SPI1 MOSI (PB5)
+	GPIO_InitStruct.Alternate = FLASH_SPI_AF;
+	HAL_GPIO_Init(FLASH_MOSI_PORT, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin       = FLASH_MISO_PIN;				//SPI1 MISO (PB4)
+	GPIO_InitStruct.Alternate = FLASH_SPI_AF;
+	HAL_GPIO_Init(FLASH_MISO_PORT, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin       = FLASH_CLK_PIN;				//SPI1 CLK (PB3)
+	GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
+	GPIO_InitStruct.Alternate = FLASH_SPI_AF;
+	HAL_GPIO_Init(FLASH_CLK_PORT, &GPIO_InitStruct);
+}
+
+uint32_t flash_id = 0;
+
+/**
+GUI 动态内存分配大小
+**/
+const uint32_t mem_buff_conunt = 3072; //混图不够时需调大
+uint32_t _s_mem_buf[3072 / sizeof(uint32_t)];
+
+// lcd power qe
+void user_init(void){
+
+#if USER_PRINTF	
+	uartdev = loadDev(&dev_uartupgrade);
+ 	printf("load uart \r\n");
+	printf("led on\n");
+#endif	
+	HAL_Delay(100);
+
+	P25QXX_Gpio_Init();
+	//APP_ADC_Init();
+	//KEY_APP_Init();
+	gui_context_setspi_tft(LCD_SPI);
+	gui_context_setgpio_tftcs(LCD_CS_PORT ,LCD_CS_PIN);
+	gui_context_setgpio_tftdc(LCD_CMD_PORT, LCD_CMD_PIN);
+	
+	gui_context_setgpio_flashcs(FLASH_CS_PORT, FLASH_CS_PIN);
+
+	gui_context_setspi_flash(FLASH_SPI);
+	
+	m_flash.flash_init();
+	flash_id = fy_flash_readid();
+	
+#if USER_PRINTF		
+	printf("flash readid :%x\n",fy_flash_readid());
+#endif
+	//gui_context_setarg(E_SETARG_XINDEX,(void*)34);
+	
+	video_info_t vi = { 240, 240, 16, 0 };
+	if(gui_context_init(&vi,&cbs,&m_flash)){
+	//测试spi读取flash和写入显示屏数据
+	//rect_t full = { 0, 0, 240, 240 };
+    // g_gfx_op.fill_rect(&full, 0xF800);
+    // HAL_Delay(300);
+	//g_gfx_op.fill_bmp(0, 0, NULL, UI_RES_IMAGE_W);
+#if USER_PRINTF			
+		printf("open page");
+#endif		
+		// gui_context_open_page(0);
+		// gui_context_run();
+		// HAL_Delay(4000);
+	}
+#if USER_PRINTF		
+	printf(" init end \n");
+#endif		
+}
+
+
+/**
+ * @brief  总功率数字绘制：0~140 不补前导零，1~3 位按实际宽度水平居中，Y=85
+ */
+static void   total_page_draw_number(uint16_t value)
+{
+    uint8_t digits[3];
+    uint8_t count;
+    uint8_t i;
+    uint16_t total_width;
+    int16_t start_x;
+
+    if (value >= 100U)
+    {
+        digits[0] = (uint8_t)(value / 100U);
+        digits[1] = (uint8_t)((value / 10U) % 10U);
+        digits[2] = (uint8_t)(value % 10U);
+        count = 3U;
+    }
+    else if (value >= 10U)
+    {
+        digits[0] = (uint8_t)(value / 10U);
+        digits[1] = (uint8_t)(value % 10U);
+        count = 2U;
+    }
+    else
+    {
+        digits[0] = (uint8_t)value;
+        count = 1U;
+    }
+
+    total_width = (uint16_t)count * TOTAL_PAGE_DIGIT_WIDTH;
+    start_x = (int16_t)((TOTAL_PAGE_SCREEN_WIDTH - total_width) / 2U);
+
+    for (i = 0U; i < count; i++)
+    {
+        g_gfx_op.fill_bmp((int16_t)(start_x + (int16_t)(i * TOTAL_PAGE_DIGIT_WIDTH)),
+                          TOTAL_PAGE_DIGIT_Y,
+                          NULL,
+                          Array_TOTAL_NUMBER[digits[i]]);
+    }
+}
+
+
+/* 刷新上下动态窄带 */
+static void total_page_draw_bg_dynamic(uint8_t frame)
+{
+    uint8_t i;
+    const total_page_bg_part_t *part;
+    uint8_t part_count = (uint8_t)(sizeof(s_total_page_bg_parts) / sizeof(s_total_page_bg_parts[0]));
+
+    for (i = 0U; i < part_count; i++)
+    {
+        part = &s_total_page_bg_parts[i];
+        if ((part->dynamic != 0U) && (part->rc.w != 0U) && (part->rc.h != 0U))
+        {
+            g_gfx_op.fill_bmp(part->rc.x, part->rc.y, &part->rc, Array_TOTAL[frame]);
+        }
+    }
+}
+
+/* 总功率页测试任务 */
+static void total_page_test_task(void)
+{
+    static uint32_t s_number_last_tick = 0U;
+    static uint8_t s_frame_idx = 0U;
+    static uint16_t s_value = 0U;
+    static uint8_t s_full_drawn = 0U;
+    uint32_t now = HAL_GetTick();
+    uint8_t number_changed = 0U;
+
+    if (s_full_drawn == 0U)
+    {
+        /* 首帧 */
+        g_gfx_op.fill_bmp(0, 0, NULL, Array_TOTAL[0]);
+        s_full_drawn = 1U;
+        s_frame_idx = 1U;
+        s_number_last_tick = now;
+        number_changed = 1U;
+    }
+    else
+    {
+        if ((uint32_t)(now - s_number_last_tick) >= TOTAL_PAGE_NUMBER_REFRESH_MS)
+        {
+            s_number_last_tick = now;
+            if (s_value < TOTAL_PAGE_MAX_VALUE)
+            {
+                s_value++;
+                number_changed = 1U;
+            }
+        }
+
+        total_page_draw_bg_dynamic(s_frame_idx);
+
+        s_frame_idx = (uint8_t)((s_frame_idx + 1U) % TOTAL_PAGE_FRAME_COUNT);
+    }
+
+    /* 数值变化时直接覆盖绘制数字 */
+    if (number_changed)
+    {
+        total_page_draw_number(s_value);
+    }
+}
+
+void user_loop(void){
+	//APP_ADC_Task();
+	total_page_test_task();
 }
