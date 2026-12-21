@@ -14,6 +14,7 @@
 #include "context/resource.h"
 #include "usermain.h"
 #include "APP_ADC.h"
+#include "APP_I2C.h"
 #include "Key_APP.h"
 #include "ui_res_image.h"
 #include "graphics/gfx.h"
@@ -154,13 +155,13 @@ uint8_t Array_TIME_NUMBER[10] = {
 	133,  // UI_RES_IMAGE_TIME4
 	134,  // UI_RES_IMAGE_TIME5
 	135,  // UI_RES_IMAGE_TIME6
-	137,  // UI_RES_IMAGE_TIME7
-	138,  // UI_RES_IMAGE_TIME8
-	139,  // UI_RES_IMAGE_TIME9
+	136,  // UI_RES_IMAGE_TIME7
+	137,  // UI_RES_IMAGE_TIME8
+	138,  // UI_RES_IMAGE_TIME9
 };	
 //时间页图片数组
 uint8_t Array_TIME_PAGE[1] = {
-	136,  // UI_RES_IMAGE_TIME_PAGE
+	128,  // UI_RES_IMAGE_TIME_PAGE
 };
 //总功率页图片数据
 uint8_t Array_TOTAL[30] = {
@@ -233,6 +234,7 @@ uint8_t sign=0;
 #define TOTAL_PAGE_MIDDLE_STATIC    1
 #define TOTAL_PAGE_DYNAMIC_W        (2U * TOTAL_PAGE_DIGIT_WIDTH)
 #define TOTAL_PAGE_DYNAMIC_X        ((TOTAL_PAGE_SCREEN_WIDTH - TOTAL_PAGE_DYNAMIC_W) / 2U)
+static uint8_t s_full_drawn = 0U;
 /* 背景分块：上行/中间行/下行 */
 typedef struct {
     rect_t rc;
@@ -335,8 +337,9 @@ void user_init(void){
 	HAL_Delay(100);
 
 	P25QXX_Gpio_Init();
-	//APP_ADC_Init();
-	//KEY_APP_Init();
+	APP_ADC_Init();
+	APP_I2C_Init();
+	KEY_APP_Init();
 	gui_context_setspi_tft(LCD_SPI);
 	gui_context_setgpio_tftcs(LCD_CS_PORT ,LCD_CS_PIN);
 	gui_context_setgpio_tftdc(LCD_CMD_PORT, LCD_CMD_PIN);
@@ -439,10 +442,8 @@ static void total_page_test_task(void)
     static uint32_t s_number_last_tick = 0U;
     static uint8_t s_frame_idx = 0U;
     static uint16_t s_value = 0U;
-    static uint8_t s_full_drawn = 0U;
     uint32_t now = HAL_GetTick();
     uint8_t number_changed = 0U;
-
     if (s_full_drawn == 0U)
     {
         /* 首帧 */
@@ -475,8 +476,118 @@ static void total_page_test_task(void)
         total_page_draw_number(s_value);
     }
 }
-
+uint16_t sign1=0;
+//画板页对应10组底板恢复(对应调用 g_gfx_op.fill_bmp(TEMP4.x,TEMP4.y,&TEMP4,Array_BOARD[0]);)
+// rect_t TEMP1={55,5,55,35};
+//  rect_t TEMP2={175,5,55,35};
+//rect_t TEMP3={55,56,55,35};
+// rect_t TEMP4={175,56,55,35};
+// rect_t TEMP5={55,104,55,35};
+// rect_t TEMP6={175,104,55,35};
+// rect_t TEMP7={55,152,55,35};
+// rect_t TEMP8={175,152,55,35};
+// rect_t TEMP9={55,198,55,35};
+// rect_t TEMP10={175,198,55,35};
 void user_loop(void){
-	//APP_ADC_Task();
-	total_page_test_task();
+	// APP_ADC_Task();
+	// APP_I2C_Task();
+    // if(g_key_ui_mode==0)
+    // {
+    //   total_page_test_task();
+    //     if(g_key_ui_mode!=0)
+    //     {
+    //         s_full_drawn = 0U;    
+    //     } 
+    // }
+    // else if(g_key_ui_mode==1)
+    // {
+        // if(sign1==0)
+        // {
+        //     g_gfx_op.fill_bmp(0, 0, NULL,Array_BOARD[0]);
+            //画板页对应位置描黑
+            // rect_t full1 = {55,8,55,31};
+            // g_gfx_op.fill_rect(&full1, 0x0000);
+            // rect_t full2={175,8,55,31};
+            // g_gfx_op.fill_rect(&full2, 0x0000);
+
+            // rect_t full3={55,56,55,31};
+            // g_gfx_op.fill_rect(&full3, 0x0000);
+            // rect_t full4={175,56,55,31};
+            // g_gfx_op.fill_rect(&full4, 0x0000);
+
+            // rect_t full5={55,104,55,31};
+            // g_gfx_op.fill_rect(&full5, 0x0000);
+            // rect_t full6={175,104,55,31};
+            // g_gfx_op.fill_rect(&full6, 0x0000);
+
+            // rect_t full7={55,152,55,31}; 
+            // g_gfx_op.fill_rect(&full7, 0x0000);
+            // rect_t full8={175,152,55,31};
+            // g_gfx_op.fill_rect(&full8, 0x0000);
+
+            // rect_t full9={55,198,55,31};
+            // g_gfx_op.fill_rect(&full9, 0x0000);
+            // rect_t full10={175,198,55,31};
+            // g_gfx_op.fill_rect(&full10, 0x0000);
+            //画板页字母w对应位置显示
+            // g_gfx_op.fill_bmp(75,27,NULL, Array_BOARD_NUMBER[10]);
+            // g_gfx_op.fill_bmp(195,27,NULL, Array_BOARD_NUMBER[10]);
+
+            // g_gfx_op.fill_bmp(75,75,NULL, Array_BOARD_NUMBER[10]);
+            // g_gfx_op.fill_bmp(195,75,NULL, Array_BOARD_NUMBER[10]);
+
+            // g_gfx_op.fill_bmp(75,123,NULL, Array_BOARD_NUMBER[10]);
+            // g_gfx_op.fill_bmp(195,123,NULL, Array_BOARD_NUMBER[10]);
+
+            // g_gfx_op.fill_bmp(75,171,NULL, Array_BOARD_NUMBER[10]);
+            // g_gfx_op.fill_bmp(195,171,NULL, Array_BOARD_NUMBER[10]);
+
+            // g_gfx_op.fill_bmp(75,219,NULL, Array_BOARD_NUMBER[10]);
+            // g_gfx_op.fill_bmp(195,219,NULL, Array_BOARD_NUMBER[10]);
+        //     sign1=1;
+        // }
+        //画板页对应数字位置显示
+        // g_gfx_op.fill_bmp(75,8,NULL,Array_BOARD_NUMBER[9]);
+        // g_gfx_op.fill_bmp(195,8,NULL, Array_BOARD_NUMBER[8]);
+
+        // g_gfx_op.fill_bmp(75,56,NULL, Array_BOARD_NUMBER[7]);
+        // g_gfx_op.fill_bmp(195,56,NULL, Array_BOARD_NUMBER[6]);
+
+        // g_gfx_op.fill_bmp(75,104,NULL, Array_BOARD_NUMBER[5]);
+        // g_gfx_op.fill_bmp(195,104,NULL, Array_BOARD_NUMBER[4]);
+
+        // g_gfx_op.fill_bmp(75,152,NULL, Array_BOARD_NUMBER[3]);
+        // g_gfx_op.fill_bmp(195,152,NULL, Array_BOARD_NUMBER[2]);
+
+        // g_gfx_op.fill_bmp(75,198,NULL, Array_BOARD_NUMBER[1]);
+        // g_gfx_op.fill_bmp(195,198,NULL, Array_BOARD_NUMBER[0]);
+    // } 
+    // else if(g_key_ui_mode==2)
+    // {
+        if(sign1==0)
+        {
+            g_gfx_op.fill_bmp(0, 0, NULL,Array_TIME_PAGE[0]);
+            sign1=1; 
+        }
+        //时间页数字对应位置显示
+        // g_gfx_op.fill_bmp(40,64,NULL, Array_TIME_NUMBER[1]);//百位
+        // g_gfx_op.fill_bmp(74,64,NULL, Array_TIME_NUMBER[1]);//十位
+        g_gfx_op.fill_bmp(107,64,NULL, Array_TIME_NUMBER[1]);//个位
+
+        g_gfx_op.fill_bmp(40,115,NULL, Array_TIME_NUMBER[1]);//百位
+        // g_gfx_op.fill_bmp(74,115,NULL, Array_TIME_NUMBER[1]);//十位
+        // g_gfx_op.fill_bmp(107,115,NULL, Array_TIME_NUMBER[1]);//个位
+
+        
+        for(uint8_t i=0;i<47;i++)
+        {
+            g_gfx_op.fill_bmp(20, 160, NULL, Array_PROGRESS[i]);
+        }
+
+    // }
+    // else{
+    //     rect_t full = { 0, 0, 240, 240 };
+    //     g_gfx_op.fill_rect(&full, 0x0000);  
+    // } 
+                     
 }

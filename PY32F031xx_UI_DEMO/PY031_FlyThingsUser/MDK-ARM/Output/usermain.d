@@ -54,5 +54,6 @@
 .\output\usermain.o: ..\include\context/resource.h
 .\output\usermain.o: ..\user\usermain.h
 .\output\usermain.o: ..\user\APP_ADC.h
+.\output\usermain.o: ..\user\APP_I2C.h
 .\output\usermain.o: ..\user\Key_APP.h
 .\output\usermain.o: ..\uifun\ui_res_image.h

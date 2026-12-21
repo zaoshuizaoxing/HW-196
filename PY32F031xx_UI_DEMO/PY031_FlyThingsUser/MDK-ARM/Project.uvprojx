@@ -558,6 +558,11 @@
               <FilePath>..\user\APP_ADC.c</FilePath>
             </File>
             <File>
+              <FileName>APP_I2C.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\user\APP_I2C.c</FilePath>
+            </File>
+            <File>
               <FileName>Key_APP.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\user\Key_APP.c</FilePath>

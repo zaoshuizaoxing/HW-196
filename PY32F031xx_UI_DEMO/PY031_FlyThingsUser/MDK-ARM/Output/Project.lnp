@@ -26,6 +26,7 @@
 ".\output\ring.o"
 ".\output\usermain.o"
 ".\output\app_adc.o"
+".\output\app_i2c.o"
 ".\output\key_app.o"
 ".\output\uartupgradedev.o"
 --library_type=microlib --strict --scatter ".\Output\Project.sct"

@@ -22,26 +22,27 @@ Dialog DLL:      TARMCM1.DLL V1.14.4.0
  
 <h2>Project:</h2>
 c:\Users\ThinkPadX390\Desktop\HW-196\PY32F031xx_UI_DEMO\PY031_FlyThingsUser\MDK-ARM\Project.uvprojx
-Project File Date:  12/18/2026
+Project File Date:  12/21/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 7 (build 960)', folder: 'D:\Keil_5\ARM\ARMCC\Bin'
 Rebuild target 'Project'
 assembling startup_py32f031xx.s...
+compiling py32f031_hal_msp.c...
 compiling py32f031_it.c...
 ..\Src\py32f031_it.c(85): warning:  #1295-D: Deprecated declaration DataReader_DMACallback - give arg types
   extern void DataReader_DMACallback();
 ..\Src\py32f031_it.c: 1 warning, 0 errors
-compiling system_py32f031.c...
-compiling py32f031_hal_msp.c...
-compiling main.c...
 compiling py32f031_hal.c...
-compiling py32f031_hal_rcc_ex.c...
+compiling main.c...
+compiling system_py32f031.c...
 compiling py32f031_hal_rcc.c...
-compiling py32f031_hal_gpio.c...
+compiling py32f031_hal_rcc_ex.c...
 compiling py32f031_hal_dma.c...
+compiling py32f031_hal_gpio.c...
 compiling py32f031_hal_pwr.c...
 compiling py32f031_hal_cortex.c...
+compiling py32f031_hal_uart.c...
 compiling SDL_event.c...
 ..\flyport\event\event.h(13): warning:  #1295-D: Deprecated declaration event_init - give arg types
   bool event_init();
@@ -54,7 +55,6 @@ compiling SDL_event.c...
 ..\include\context/message.h(20): warning:  #1295-D: Deprecated declaration message_deinit - give arg types
   void message_deinit();
 ..\flyport\event\SDL_event.c: 5 warnings, 0 errors
-compiling py32f031_hal_uart.c...
 compiling SDL_timer.c...
 ..\include\timer/timer.h(13): warning:  #1295-D: Deprecated declaration timer_init - give arg types
   bool timer_init();
@@ -77,42 +77,6 @@ compiling ring.c...
 ..\user\ring.c(60): warning:  #177-D: variable "kx"  was declared but never referenced
   	int kx = 0;
 ..\user\ring.c: 1 warning, 0 errors
-compiling ui_context.c...
-..\include\context/message.h(19): warning:  #1295-D: Deprecated declaration message_init - give arg types
-  bool message_init();
-..\include\context/message.h(20): warning:  #1295-D: Deprecated declaration message_deinit - give arg types
-  void message_deinit();
-..\include\widget/image.h(16): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/label.h(30): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/animation.h(16): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/button.h(17): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/progress.h(17): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/imagetext.h(27): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/radio.h(14): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/qrcode.h(14): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/increment.h(16): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/numtext.h(26): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\widget/window.h(14): warning:  #381-D: extra ";" ignored
-  	WIDGET_COMMON;
-..\include\graphics/video.h(20): warning:  #1295-D: Deprecated declaration video_init - give arg types
-  bool video_init();
-..\include\graphics/video.h(21): warning:  #1295-D: Deprecated declaration video_deinit - give arg types
-  void video_deinit();
-..\include\graphics/video.h(22): warning:  #1295-D: Deprecated declaration video_flip - give arg types
-  void video_flip();
-..\include\context/guicontext.h(93): warning:  #1295-D: Deprecated declaration gui_context_get_current_page - give arg types
-  uint8_t gui_context_get_current_page();
-..\uifun\ui_context.c: 17 warnings, 0 errors
 compiling main.c...
 ..\include\context/message.h(19): warning:  #1295-D: Deprecated declaration message_init - give arg types
   bool message_init();
@@ -149,6 +113,42 @@ compiling main.c...
 ..\include\context/guicontext.h(93): warning:  #1295-D: Deprecated declaration gui_context_get_current_page - give arg types
   uint8_t gui_context_get_current_page();
 ..\uifun\logic\main.c: 17 warnings, 0 errors
+compiling ui_context.c...
+..\include\context/message.h(19): warning:  #1295-D: Deprecated declaration message_init - give arg types
+  bool message_init();
+..\include\context/message.h(20): warning:  #1295-D: Deprecated declaration message_deinit - give arg types
+  void message_deinit();
+..\include\widget/image.h(16): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/label.h(30): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/animation.h(16): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/button.h(17): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/progress.h(17): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/imagetext.h(27): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/radio.h(14): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/qrcode.h(14): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/increment.h(16): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/numtext.h(26): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\widget/window.h(14): warning:  #381-D: extra ";" ignored
+  	WIDGET_COMMON;
+..\include\graphics/video.h(20): warning:  #1295-D: Deprecated declaration video_init - give arg types
+  bool video_init();
+..\include\graphics/video.h(21): warning:  #1295-D: Deprecated declaration video_deinit - give arg types
+  void video_deinit();
+..\include\graphics/video.h(22): warning:  #1295-D: Deprecated declaration video_flip - give arg types
+  void video_flip();
+..\include\context/guicontext.h(93): warning:  #1295-D: Deprecated declaration gui_context_get_current_page - give arg types
+  uint8_t gui_context_get_current_page();
+..\uifun\ui_context.c: 17 warnings, 0 errors
 compiling video.c...
 ..\flyport\graphics\video.h(13): warning:  #1295-D: Deprecated declaration video_init - give arg types
   bool video_init();
@@ -159,7 +159,6 @@ compiling video.c...
 ..\flyport\graphics\video.c(131): warning:  #223-D: function "LCD_Fill" declared implicitly
   	LCD_Fill(0,0,LCD_width,LCD_height,color);
 ..\flyport\graphics\video.c: 4 warnings, 0 errors
-compiling devmodule.c...
 compiling SerialFlash.c...
 ..\flyport\SerialFlash.h(10): warning:  #1295-D: Deprecated declaration fy_flash_erase - give arg types
   void fy_flash_erase();
@@ -206,6 +205,7 @@ compiling SerialFlash.c...
 ..\flyport\SerialFlash.c(296): warning:  #550-D: variable "dummy"  was set but never used
   static uint8_t dummy;
 ..\flyport\SerialFlash.c: 22 warnings, 0 errors
+compiling devmodule.c...
 compiling py32f031_hal_i2c.c...
 compiling usermain.c...
 ..\include\context/message.h(19): warning:  #1295-D: Deprecated declaration message_init - give arg types
@@ -260,21 +260,24 @@ compiling usermain.c...
   void resource_deinit();
 ..\include\context/resource.h(60): warning:  #1295-D: Deprecated declaration resource_waitDMAEnd - give arg types
   bool resource_waitDMAEnd();
-..\user\usermain.c(269): warning:  #144-D: a value of type "_Bool (*)()" cannot be used to initialize an entity of type "void (*)()"
+..\user\usermain.c(271): warning:  #144-D: a value of type "_Bool (*)()" cannot be used to initialize an entity of type "void (*)()"
   	.poll_event = event_poll,
-..\user\usermain.c(349): warning:  #223-D: function "fy_flash_readid" declared implicitly
+..\user\usermain.c(352): warning:  #223-D: function "fy_flash_readid" declared implicitly
   	flash_id = fy_flash_readid();
-..\user\usermain.c: 28 warnings, 0 errors
+..\user\usermain.c(440): warning:  #177-D: function "total_page_test_task"  was declared but never referenced
+  static void total_page_test_task(void)
+..\user\usermain.c: 29 warnings, 0 errors
 compiling Key_APP.c...
 compiling APP_ADC.c...
+compiling APP_I2C.c...
 compiling uartupgradedev.c...
 ..\flyport\SerialFlash.h(10): warning:  #1295-D: Deprecated declaration fy_flash_erase - give arg types
   void fy_flash_erase();
 ..\user\uartupgradedev.c: 1 warning, 0 errors
 linking...
-Program Size: Code=22732 RO-data=568 RW-data=344 ZI-data=5152  
+Program Size: Code=24596 RO-data=568 RW-data=360 ZI-data=5448  
 FromELF: creating hex file...
-".\Output\Project.axf" - 0 Error(s), 103 Warning(s).
+".\Output\Project.axf" - 0 Error(s), 104 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -297,7 +300,7 @@ Package Vendor: Puya
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE:5.5.0
-Build Time Elapsed:  00:00:08
+Build Time Elapsed:  00:00:09
 </pre>
 </body>
 </html>

@@ -531,7 +531,7 @@ I (..\..\Drivers\CMSIS\Include\cmsis_compiler.h)(0x662F03B2)
 I (..\..\Drivers\CMSIS\Include\cmsis_armcc.h)(0x662F03B2)
 I (..\..\Drivers\CMSIS\Device\PY32F031\Include\system_py32f0xx.h)(0x662F03B2)
 I (..\uifun\logic/main.h)(0x6B249B5C)
-F (..\uifun\logic\main.c)(0x6B249B5C)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\main_1.o --omf_browse .\output\main_1.crf --depend .\output\main_1.d)
+F (..\uifun\logic\main.c)(0x6B25F02C)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\main_1.o --omf_browse .\output\main_1.crf --depend .\output\main_1.d)
 I (..\uifun\logic/main.h)(0x6B249B5C)
 I (..\include\context/guicontext.h)(0x681EFE2E)
 I (..\include\widget/image.h)(0x5FD9606F)
@@ -562,7 +562,7 @@ I (..\..\Drivers\CMSIS\Include\cmsis_compiler.h)(0x662F03B2)
 I (..\..\Drivers\CMSIS\Include\cmsis_armcc.h)(0x662F03B2)
 I (..\..\Drivers\CMSIS\Device\PY32F031\Include\system_py32f0xx.h)(0x662F03B2)
 I (..\uifun\ui_page.h)(0x6B249B5C)
-I (..\uifun\ui_res_image.h)(0x6B24CD65)
+I (..\uifun\ui_res_image.h)(0x6B2648CB)
 F (..\user\devmodule.c)(0x5F5306C4)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\devmodule.o --omf_browse .\output\devmodule.crf --depend .\output\devmodule.d)
 I (..\user\devmodule.h)(0x61E93771)
 I (..\user\common.h)(0x5FC88A5F)
@@ -596,7 +596,7 @@ I (..\..\Drivers\BSP\PY32F031xx_Start_Kit\py32f031xx_Start_Kit.h)(0x662F03B3)
 F (..\user\ring.c)(0x66559691)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\ring.o --omf_browse .\output\ring.crf --depend .\output\ring.d)
 I (..\user\ring.h)(0x6125A8FD)
 I (D:\Keil_5\ARM\ARMCC\include\string.h)(0x6025237E)
-F (..\user\usermain.c)(0x6B25E58C)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\usermain.o --omf_browse .\output\usermain.crf --depend .\output\usermain.d)
+F (..\user\usermain.c)(0x6B288EB4)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\usermain.o --omf_browse .\output\usermain.crf --depend .\output\usermain.d)
 I (..\Inc\main.h)(0x68367D26)
 I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f0xx_hal.h)(0x662F03B4)
 I (..\Inc\py32f031_hal_conf.h)(0x6B249200)
@@ -651,8 +651,9 @@ I (..\include\timer/timer.h)(0x5FED2AD6)
 I (..\include\context/resource.h)(0x681EF7BA)
 I (..\user\usermain.h)(0x6B2482EE)
 I (..\user\APP_ADC.h)(0x6B248E79)
+I (..\user\APP_I2C.h)(0x6B287A87)
 I (..\user\Key_APP.h)(0x6B24935D)
-I (..\uifun\ui_res_image.h)(0x6B24CD65)
+I (..\uifun\ui_res_image.h)(0x6B2648CB)
 F (..\user\APP_ADC.c)(0x6B248BE7)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\app_adc.o --omf_browse .\output\app_adc.crf --depend .\output\app_adc.d)
 I (..\user\APP_ADC.h)(0x6B248E79)
 I (..\Inc\main.h)(0x68367D26)
@@ -682,7 +683,36 @@ I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_pwr.h)(0x662F03B4)
 I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_spi.h)(0x662F03B4)
 I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_uart.h)(0x662F03B4)
 I (..\..\Drivers\BSP\PY32F031xx_Start_Kit\py32f031xx_Start_Kit.h)(0x662F03B3)
-F (..\user\Key_APP.c)(0x6B249580)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\key_app.o --omf_browse .\output\key_app.crf --depend .\output\key_app.d)
+F (..\user\APP_I2C.c)(0x6B287AA0)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\app_i2c.o --omf_browse .\output\app_i2c.crf --depend .\output\app_i2c.d)
+I (..\user\APP_I2C.h)(0x6B287A87)
+I (..\Inc\main.h)(0x68367D26)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f0xx_hal.h)(0x662F03B4)
+I (..\Inc\py32f031_hal_conf.h)(0x6B249200)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_rcc.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_def.h)(0x662F03B4)
+I (..\..\Drivers\CMSIS\Device\PY32F031\Include\py32f0xx.h)(0x662F03B2)
+I (..\..\Drivers\CMSIS\Device\PY32F031\Include\py32f031x8.h)(0x662F03B2)
+I (..\..\Drivers\CMSIS\Include\core_cm0plus.h)(0x662F03B2)
+I (D:\Keil_5\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (..\..\Drivers\CMSIS\Include\cmsis_version.h)(0x662F03B2)
+I (..\..\Drivers\CMSIS\Include\cmsis_compiler.h)(0x662F03B2)
+I (..\..\Drivers\CMSIS\Include\cmsis_armcc.h)(0x662F03B2)
+I (..\..\Drivers\CMSIS\Device\PY32F031\Include\system_py32f0xx.h)(0x662F03B2)
+I (D:\Keil_5\ARM\ARMCC\include\stdio.h)(0x60252374)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_rcc_ex.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_gpio.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_gpio_ex.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_cortex.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_dma.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_dma_ex.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_adc.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_flash.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_i2c.h)(0x663AEACC)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_pwr.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_spi.h)(0x662F03B4)
+I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_uart.h)(0x662F03B4)
+I (..\..\Drivers\BSP\PY32F031xx_Start_Kit\py32f031xx_Start_Kit.h)(0x662F03B3)
+F (..\user\Key_APP.c)(0x6B25EEAD)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\..\Drivers\BSP\PY32F031xx_Start_Kit -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\CMSIS\Device\PY32F031\Include -I ..\..\Drivers\PY32F031_HAL_Driver\Inc -I ..\include -I ..\flythings\ui -I ..\user -I ..\uifun -I ..\flyport-I.\RTE\_Project-ID:\Keil_5_huancun\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Drivers\CMSIS\Device\PY32F0xx\Include-ID:\Keil_5_huancun\Puya\PY32F0xx_DFP\1.2.15\Device\Include-D__UVISION_VERSION="527" -D_RTE_ -DUSE_HAL_DRIVER -DPY32F031x8-o .\output\key_app.o --omf_browse .\output\key_app.crf --depend .\output\key_app.d)
 I (..\user\Key_APP.h)(0x6B24935D)
 I (..\Inc\main.h)(0x68367D26)
 I (..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f0xx_hal.h)(0x662F03B4)

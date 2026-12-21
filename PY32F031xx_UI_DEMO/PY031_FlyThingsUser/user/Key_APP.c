@@ -50,7 +50,14 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
         if ((uint32_t)(now - s_last_key_tick) >= KEY_APP_DEBOUNCE_MS)
         {
             s_last_key_tick = now;
-            g_key_ui_mode++;
+            if(g_key_ui_mode<=2)
+            {
+                g_key_ui_mode++;
+            }
+            else
+            {
+                g_key_ui_mode=0;
+            }
         }
     }
 }

@@ -340,7 +340,7 @@ Section Cross References
     py32f031_hal_i2c.o(i.HAL_I2C_IRQHandler) refers to py32f031_hal_i2c.o(i.I2C_SlaveReceive_BTF) for I2C_SlaveReceive_BTF
     py32f031_hal_i2c.o(i.HAL_I2C_IRQHandler) refers to py32f031_hal_i2c.o(i.I2C_Slave_AF) for I2C_Slave_AF
     py32f031_hal_i2c.o(i.HAL_I2C_IRQHandler) refers to py32f031_hal_i2c.o(i.I2C_ITError) for I2C_ITError
-    py32f031_hal_i2c.o(i.HAL_I2C_Init) refers to py32f031_hal_i2c.o(i.HAL_I2C_MspInit) for HAL_I2C_MspInit
+    py32f031_hal_i2c.o(i.HAL_I2C_Init) refers to app_i2c.o(i.HAL_I2C_MspInit) for HAL_I2C_MspInit
     py32f031_hal_i2c.o(i.HAL_I2C_Init) refers to py32f031_hal_rcc.o(i.HAL_RCC_GetPCLK1Freq) for HAL_RCC_GetPCLK1Freq
     py32f031_hal_i2c.o(i.HAL_I2C_Init) refers to uidiv.o(.text) for __aeabi_uidivmod
     py32f031_hal_i2c.o(i.HAL_I2C_IsDeviceReady) refers to py32f031_hal.o(i.HAL_GetTick) for HAL_GetTick
@@ -618,6 +618,9 @@ Section Cross References
     usermain.o(i.total_page_test_task) refers to gfx.o(.constdata) for g_gfx_op
     usermain.o(i.user_init) refers to py32f031_hal.o(i.HAL_Delay) for HAL_Delay
     usermain.o(i.user_init) refers to usermain.o(i.P25QXX_Gpio_Init) for P25QXX_Gpio_Init
+    usermain.o(i.user_init) refers to app_adc.o(i.APP_ADC_Init) for APP_ADC_Init
+    usermain.o(i.user_init) refers to app_i2c.o(i.APP_I2C_Init) for APP_I2C_Init
+    usermain.o(i.user_init) refers to key_app.o(i.KEY_APP_Init) for KEY_APP_Init
     usermain.o(i.user_init) refers to guicontext.o(i.gui_context_setspi_tft) for gui_context_setspi_tft
     usermain.o(i.user_init) refers to guicontext.o(i.gui_context_setgpio_tftcs) for gui_context_setgpio_tftcs
     usermain.o(i.user_init) refers to guicontext.o(i.gui_context_setgpio_tftdc) for gui_context_setgpio_tftdc
@@ -628,7 +631,8 @@ Section Cross References
     usermain.o(i.user_init) refers to serialflash.o(.constdata) for m_flash
     usermain.o(i.user_init) refers to usermain.o(.data) for flash_id
     usermain.o(i.user_init) refers to usermain.o(.constdata) for .constdata
-    usermain.o(i.user_loop) refers to usermain.o(i.total_page_test_task) for total_page_test_task
+    usermain.o(i.user_loop) refers to usermain.o(.data) for sign1
+    usermain.o(i.user_loop) refers to gfx.o(.constdata) for g_gfx_op
     usermain.o(.constdata) refers to video.o(i.video_init) for video_init
     usermain.o(.constdata) refers to sdl_timer.o(i.timer_init) for timer_init
     usermain.o(.constdata) refers to sdl_event.o(i.event_init) for event_init
@@ -669,6 +673,36 @@ Section Cross References
     app_adc.o(i.app_adc_read_single) refers to py32f031_hal_adc.o(i.HAL_ADC_Stop) for HAL_ADC_Stop
     app_adc.o(i.app_adc_read_single) refers to py32f031_hal_adc.o(i.HAL_ADC_GetValue) for HAL_ADC_GetValue
     app_adc.o(i.app_adc_read_single) refers to app_adc.o(.bss) for s_adc_handle
+    app_i2c.o(i.APP_I2C_Init) refers to py32f031_hal.o(i.HAL_GetTick) for HAL_GetTick
+    app_i2c.o(i.APP_I2C_Init) refers to py32f031_hal_i2c.o(i.HAL_I2C_Init) for HAL_I2C_Init
+    app_i2c.o(i.APP_I2C_Init) refers to app_i2c.o(.data) for s_i2c_ready
+    app_i2c.o(i.APP_I2C_Init) refers to app_i2c.o(.bss) for g_app_i2c_data
+    app_i2c.o(i.APP_I2C_Task) refers to py32f031_hal.o(i.HAL_GetTick) for HAL_GetTick
+    app_i2c.o(i.APP_I2C_Task) refers to app_i2c.o(i.app_i2c_handle_read_step) for app_i2c_handle_read_step
+    app_i2c.o(i.APP_I2C_Task) refers to app_i2c.o(i.app_i2c_handle_write_step) for app_i2c_handle_write_step
+    app_i2c.o(i.APP_I2C_Task) refers to app_i2c.o(.data) for s_i2c_ready
+    app_i2c.o(i.HAL_I2C_MspInit) refers to memseta.o(.text) for __aeabi_memclr4
+    app_i2c.o(i.HAL_I2C_MspInit) refers to py32f031_hal_gpio.o(i.HAL_GPIO_Init) for HAL_GPIO_Init
+    app_i2c.o(i.app_i2c_clear_samples) refers to app_i2c.o(.bss) for s_raw
+    app_i2c.o(i.app_i2c_commit) refers to app_i2c.o(i.app_i2c_filter_u16) for app_i2c_filter_u16
+    app_i2c.o(i.app_i2c_commit) refers to app_i2c.o(.bss) for s_raw
+    app_i2c.o(i.app_i2c_filter_u16) refers to uidiv.o(.text) for __aeabi_uidivmod
+    app_i2c.o(i.app_i2c_handle_read_step) refers to uidiv.o(.text) for __aeabi_uidivmod
+    app_i2c.o(i.app_i2c_handle_read_step) refers to app_i2c.o(i.app_i2c_mem_read_retry) for app_i2c_mem_read_retry
+    app_i2c.o(i.app_i2c_handle_read_step) refers to app_i2c.o(i.app_i2c_le16) for app_i2c_le16
+    app_i2c.o(i.app_i2c_handle_read_step) refers to app_i2c.o(i.app_i2c_commit) for app_i2c_commit
+    app_i2c.o(i.app_i2c_handle_read_step) refers to app_i2c.o(.data) for s_read_step
+    app_i2c.o(i.app_i2c_handle_read_step) refers to app_i2c.o(.constdata) for s_slave_addr
+    app_i2c.o(i.app_i2c_handle_read_step) refers to app_i2c.o(.bss) for s_raw
+    app_i2c.o(i.app_i2c_handle_write_step) refers to app_i2c.o(i.app_i2c_mem_write_retry) for app_i2c_mem_write_retry
+    app_i2c.o(i.app_i2c_handle_write_step) refers to app_i2c.o(i.app_i2c_clear_samples) for app_i2c_clear_samples
+    app_i2c.o(i.app_i2c_handle_write_step) refers to app_i2c.o(.data) for s_write_index
+    app_i2c.o(i.app_i2c_handle_write_step) refers to app_i2c.o(.bss) for s_raw
+    app_i2c.o(i.app_i2c_handle_write_step) refers to app_i2c.o(.constdata) for s_slave_addr
+    app_i2c.o(i.app_i2c_mem_read_retry) refers to py32f031_hal_i2c.o(i.HAL_I2C_Mem_Read) for HAL_I2C_Mem_Read
+    app_i2c.o(i.app_i2c_mem_read_retry) refers to app_i2c.o(.bss) for s_i2c_handle
+    app_i2c.o(i.app_i2c_mem_write_retry) refers to py32f031_hal_i2c.o(i.HAL_I2C_Mem_Write) for HAL_I2C_Mem_Write
+    app_i2c.o(i.app_i2c_mem_write_retry) refers to app_i2c.o(.bss) for s_i2c_handle
     key_app.o(i.EXTI2_3_IRQHandler) refers to py32f031_hal_gpio.o(i.HAL_GPIO_EXTI_IRQHandler) for HAL_GPIO_EXTI_IRQHandler
     key_app.o(i.HAL_GPIO_EXTI_Callback) refers to py32f031_hal.o(i.HAL_GetTick) for HAL_GetTick
     key_app.o(i.HAL_GPIO_EXTI_Callback) refers to key_app.o(.data) for s_last_key_tick
@@ -1458,9 +1492,7 @@ Removing Unused input sections from the image.
     Removing py32f031_hal_rcc.o(i.HAL_RCC_EnableCSS), (20 bytes).
     Removing py32f031_hal_rcc.o(i.HAL_RCC_EnableLSECSS), (20 bytes).
     Removing py32f031_hal_rcc.o(i.HAL_RCC_GetClockConfig), (60 bytes).
-    Removing py32f031_hal_rcc.o(i.HAL_RCC_GetHCLKFreq), (12 bytes).
     Removing py32f031_hal_rcc.o(i.HAL_RCC_GetOscConfig), (232 bytes).
-    Removing py32f031_hal_rcc.o(i.HAL_RCC_GetPCLK1Freq), (40 bytes).
     Removing py32f031_hal_rcc.o(i.HAL_RCC_LSECSSCallback), (2 bytes).
     Removing py32f031_hal_rcc.o(i.HAL_RCC_MCOConfig), (456 bytes).
     Removing py32f031_hal_rcc.o(i.HAL_RCC_NMI_IRQHandler), (48 bytes).
@@ -1644,7 +1676,6 @@ Removing Unused input sections from the image.
     Removing py32f031_hal_adc.o(i.HAL_ADC_AnalogWDGConfig), (212 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_Calibration_GetStatus), (132 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_Calibration_SetAndStart), (196 bytes).
-    Removing py32f031_hal_adc.o(i.HAL_ADC_Calibration_Start), (158 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_ConfigChannel), (364 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_ConfigVrefBuf), (56 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_ConvCpltCallback), (2 bytes).
@@ -1655,7 +1686,6 @@ Removing Unused input sections from the image.
     Removing py32f031_hal_adc.o(i.HAL_ADC_GetState), (6 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_GetValue), (8 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_IRQHandler), (278 bytes).
-    Removing py32f031_hal_adc.o(i.HAL_ADC_Init), (336 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_LevelOutOfWindowCallback), (2 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_MspDeInit), (2 bytes).
     Removing py32f031_hal_adc.o(i.HAL_ADC_MspInit), (2 bytes).
@@ -1681,7 +1711,6 @@ Removing Unused input sections from the image.
     Removing py32f031_hal_i2c.o(i.HAL_I2C_GetMode), (8 bytes).
     Removing py32f031_hal_i2c.o(i.HAL_I2C_GetState), (8 bytes).
     Removing py32f031_hal_i2c.o(i.HAL_I2C_IRQHandler), (944 bytes).
-    Removing py32f031_hal_i2c.o(i.HAL_I2C_Init), (704 bytes).
     Removing py32f031_hal_i2c.o(i.HAL_I2C_IsDeviceReady), (464 bytes).
     Removing py32f031_hal_i2c.o(i.HAL_I2C_ListenCpltCallback), (2 bytes).
     Removing py32f031_hal_i2c.o(i.HAL_I2C_MasterRxCpltCallback), (2 bytes).
@@ -1791,22 +1820,32 @@ Removing Unused input sections from the image.
     Removing ring.o(i.RemainByte), (10 bytes).
     Removing usermain.o(.rev16_text), (4 bytes).
     Removing usermain.o(.revsh_text), (4 bytes).
+    Removing usermain.o(i.total_page_draw_bg_dynamic), (84 bytes).
+    Removing usermain.o(i.total_page_draw_number), (176 bytes).
+    Removing usermain.o(i.total_page_test_task), (152 bytes).
     Removing app_adc.o(.rev16_text), (4 bytes).
     Removing app_adc.o(.revsh_text), (4 bytes).
-    Removing app_adc.o(i.APP_ADC_Init), (164 bytes).
     Removing app_adc.o(i.APP_ADC_Sample), (128 bytes).
     Removing app_adc.o(i.APP_ADC_Task), (32 bytes).
-    Removing app_adc.o(i.HAL_ADC_MspInit), (164 bytes).
     Removing app_adc.o(i.app_adc_measure_filtered), (142 bytes).
     Removing app_adc.o(i.app_adc_mv_to_ma), (20 bytes).
     Removing app_adc.o(i.app_adc_raw_to_mv), (36 bytes).
     Removing app_adc.o(i.app_adc_read_single), (92 bytes).
-    Removing app_adc.o(.bss), (92 bytes).
     Removing app_adc.o(.constdata), (36 bytes).
-    Removing app_adc.o(.data), (8 bytes).
+    Removing app_i2c.o(.rev16_text), (4 bytes).
+    Removing app_i2c.o(.revsh_text), (4 bytes).
+    Removing app_i2c.o(i.APP_I2C_Task), (136 bytes).
+    Removing app_i2c.o(i.app_i2c_clear_samples), (124 bytes).
+    Removing app_i2c.o(i.app_i2c_commit), (252 bytes).
+    Removing app_i2c.o(i.app_i2c_filter_u16), (220 bytes).
+    Removing app_i2c.o(i.app_i2c_handle_read_step), (304 bytes).
+    Removing app_i2c.o(i.app_i2c_handle_write_step), (120 bytes).
+    Removing app_i2c.o(i.app_i2c_le16), (12 bytes).
+    Removing app_i2c.o(i.app_i2c_mem_read_retry), (60 bytes).
+    Removing app_i2c.o(i.app_i2c_mem_write_retry), (68 bytes).
+    Removing app_i2c.o(.constdata), (4 bytes).
     Removing key_app.o(.rev16_text), (4 bytes).
     Removing key_app.o(.revsh_text), (4 bytes).
-    Removing key_app.o(i.KEY_APP_Init), (132 bytes).
     Removing uartupgradedev.o(.rev16_text), (4 bytes).
     Removing uartupgradedev.o(.revsh_text), (4 bytes).
     Removing guicontext.o(.rev16_text), (4 bytes).
@@ -1934,7 +1973,7 @@ Removing Unused input sections from the image.
     Removing py32f031_hal_rcc.o(i.__ARM_common_switch8), (28 bytes).
     Removing depilogue.o(i.__ARM_clz), (46 bytes).
 
-536 unused section(s) (total 59858 bytes) removed from the image.
+541 unused section(s) (total 59768 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1948,40 +1987,40 @@ Image Symbol Table
     ../clib/microlib/division.c              0x00000000   Number         0  idiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
-    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloc.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloca.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocr.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocra.o ABSOLUTE
     ../clib/microlib/malloc/mvars.c          0x00000000   Number         0  mvars.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
     ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/stdio/fputc.c           0x00000000   Number         0  fputc.o ABSOLUTE
     ../clib/microlib/stdio/semi.s            0x00000000   Number         0  semi.o ABSOLUTE
@@ -2046,6 +2085,7 @@ Image Symbol Table
     ..\\uifun\\logic\\main.c                 0x00000000   Number         0  main_1.o ABSOLUTE
     ..\\uifun\\ui_context.c                  0x00000000   Number         0  ui_context.o ABSOLUTE
     ..\\user\\APP_ADC.c                      0x00000000   Number         0  app_adc.o ABSOLUTE
+    ..\\user\\APP_I2C.c                      0x00000000   Number         0  app_i2c.o ABSOLUTE
     ..\\user\\Key_APP.c                      0x00000000   Number         0  key_app.o ABSOLUTE
     ..\\user\\devmodule.c                    0x00000000   Number         0  devmodule.o ABSOLUTE
     ..\\user\\uartupgradedev.c               0x00000000   Number         0  uartupgradedev.o ABSOLUTE
@@ -2073,6 +2113,7 @@ Image Symbol Table
     ..\uifun\logic\main.c                    0x00000000   Number         0  main_1.o ABSOLUTE
     ..\uifun\ui_context.c                    0x00000000   Number         0  ui_context.o ABSOLUTE
     ..\user\APP_ADC.c                        0x00000000   Number         0  app_adc.o ABSOLUTE
+    ..\user\APP_I2C.c                        0x00000000   Number         0  app_i2c.o ABSOLUTE
     ..\user\Key_APP.c                        0x00000000   Number         0  key_app.o ABSOLUTE
     ..\user\devmodule.c                      0x00000000   Number         0  devmodule.o ABSOLUTE
     ..\user\ring.c                           0x00000000   Number         0  ring.o ABSOLUTE
@@ -2110,179 +2151,183 @@ Image Symbol Table
     .text                                    0x08000270   Section        0  llushr.o(.text)
     .text                                    0x08000292   Section        0  __dczerorl.o(.text)
     .text                                    0x08000292   Section        0  iusesemip.o(.text)
-    i.APP_ErrorHandler                       0x080002cc   Section        0  main.o(i.APP_ErrorHandler)
-    i.APP_SystemClockConfig                  0x080002d0   Section        0  main.o(i.APP_SystemClockConfig)
-    APP_SystemClockConfig                    0x080002d1   Thumb Code   120  main.o(i.APP_SystemClockConfig)
-    i.DMA1_Channel2_3_IRQHandler             0x0800034c   Section        0  py32f031_it.o(i.DMA1_Channel2_3_IRQHandler)
-    i.DataReader_DMACallback                 0x08000354   Section        0  serialflash.o(i.DataReader_DMACallback)
-    i.EXTI2_3_IRQHandler                     0x08000438   Section        0  key_app.o(i.EXTI2_3_IRQHandler)
-    i.FyG6GBeJ0lVg                           0x08000442   Section        0  resource.o(i.FyG6GBeJ0lVg)
-    FyG6GBeJ0lVg                             0x08000443   Thumb Code    78  resource.o(i.FyG6GBeJ0lVg)
-    i.HAL_DMA_ChannelMap                     0x08000490   Section        0  py32f031_hal_dma.o(i.HAL_DMA_ChannelMap)
-    i.HAL_DMA_Init                           0x080004ec   Section        0  py32f031_hal_dma.o(i.HAL_DMA_Init)
-    i.HAL_Delay                              0x0800055c   Section        0  py32f031_hal.o(i.HAL_Delay)
-    i.HAL_GPIO_EXTI_Callback                 0x08000588   Section        0  key_app.o(i.HAL_GPIO_EXTI_Callback)
-    i.HAL_GPIO_EXTI_IRQHandler               0x080005b8   Section        0  py32f031_hal_gpio.o(i.HAL_GPIO_EXTI_IRQHandler)
-    i.HAL_GPIO_Init                          0x080005d8   Section        0  py32f031_hal_gpio.o(i.HAL_GPIO_Init)
-    i.HAL_GPIO_WritePin                      0x0800078c   Section        0  py32f031_hal_gpio.o(i.HAL_GPIO_WritePin)
-    i.HAL_GetTick                            0x08000798   Section        0  py32f031_hal.o(i.HAL_GetTick)
-    i.HAL_IncTick                            0x080007a4   Section        0  py32f031_hal.o(i.HAL_IncTick)
-    i.HAL_Init                               0x080007bc   Section        0  py32f031_hal.o(i.HAL_Init)
-    i.HAL_InitTick                           0x080007d8   Section        0  py32f031_hal.o(i.HAL_InitTick)
-    i.HAL_MspInit                            0x08000838   Section        0  py32f031_hal_msp.o(i.HAL_MspInit)
-    i.HAL_NVIC_EnableIRQ                     0x0800087c   Section        0  py32f031_hal_cortex.o(i.HAL_NVIC_EnableIRQ)
-    i.HAL_NVIC_SetPriority                   0x080008a0   Section        0  py32f031_hal_cortex.o(i.HAL_NVIC_SetPriority)
-    i.HAL_RCC_ClockConfig                    0x080008b4   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_ClockConfig)
-    i.HAL_RCC_GetSysClockFreq                0x08000a88   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_GetSysClockFreq)
-    i.HAL_RCC_OscConfig                      0x08000b84   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_OscConfig)
-    i.HAL_SPI_DeInit                         0x0800116c   Section        0  py32f031_hal_spi.o(i.HAL_SPI_DeInit)
-    i.HAL_SPI_Init                           0x080011a6   Section        0  py32f031_hal_spi.o(i.HAL_SPI_Init)
-    i.HAL_SPI_MspDeInit                      0x08001278   Section        0  py32f031_hal_spi.o(i.HAL_SPI_MspDeInit)
-    i.HAL_SPI_MspInit                        0x0800127a   Section        0  py32f031_hal_spi.o(i.HAL_SPI_MspInit)
-    i.HAL_SYSTICK_Config                     0x0800127c   Section        0  py32f031_hal_cortex.o(i.HAL_SYSTICK_Config)
-    i.HardFault_Handler                      0x080012b4   Section        0  py32f031_it.o(i.HardFault_Handler)
-    i.LCD_SPI_DMA_Init                       0x080012b8   Section        0  video.o(i.LCD_SPI_DMA_Init)
-    LCD_SPI_DMA_Init                         0x080012b9   Thumb Code   110  video.o(i.LCD_SPI_DMA_Init)
-    i.LCD_Set_Window                         0x08001334   Section        0  gfx.o(i.LCD_Set_Window)
-    LCD_Set_Window                           0x08001335   Thumb Code   398  gfx.o(i.LCD_Set_Window)
-    i.LCD_WR_DATA                            0x080014e0   Section        0  video.o(i.LCD_WR_DATA)
-    i.LCD_WR_DATA16                          0x08001530   Section        0  gfx.o(i.LCD_WR_DATA16)
-    LCD_WR_DATA16                            0x08001531   Thumb Code   110  gfx.o(i.LCD_WR_DATA16)
-    i.LCD_WR_REG                             0x080015b4   Section        0  video.o(i.LCD_WR_REG)
-    i.LCD_WR_REG                             0x08001608   Section        0  gfx.o(i.LCD_WR_REG)
-    LCD_WR_REG                               0x08001609   Thumb Code    70  gfx.o(i.LCD_WR_REG)
-    i.LCD_endWriteMutileData                 0x08001664   Section        0  gfx.o(i.LCD_endWriteMutileData)
-    LCD_endWriteMutileData                   0x08001665   Thumb Code   126  gfx.o(i.LCD_endWriteMutileData)
-    i.LCD_startWriteMutileData               0x080016f0   Section        0  gfx.o(i.LCD_startWriteMutileData)
-    LCD_startWriteMutileData                 0x080016f1   Thumb Code   146  gfx.o(i.LCD_startWriteMutileData)
-    i.LcdDMASend                             0x08001798   Section        0  gfx.o(i.LcdDMASend)
-    i.LcdGPIOInit                            0x080017bc   Section        0  video.o(i.LcdGPIOInit)
-    LcdGPIOInit                              0x080017bd   Thumb Code   234  video.o(i.LcdGPIOInit)
-    i.NMI_Handler                            0x080018ac   Section        0  py32f031_it.o(i.NMI_Handler)
-    i.P25QXX_Gpio_Init                       0x080018b0   Section        0  usermain.o(i.P25QXX_Gpio_Init)
-    P25QXX_Gpio_Init                         0x080018b1   Thumb Code   168  usermain.o(i.P25QXX_Gpio_Init)
-    i.P25QXX_SPI_DMA_Init                    0x08001960   Section        0  serialflash.o(i.P25QXX_SPI_DMA_Init)
-    P25QXX_SPI_DMA_Init                      0x08001961   Thumb Code   336  serialflash.o(i.P25QXX_SPI_DMA_Init)
-    i.PendSV_Handler                         0x08001acc   Section        0  py32f031_it.o(i.PendSV_Handler)
-    i.RCC_GetHSIFreq                         0x08001ad0   Section        0  py32f031_hal_rcc.o(i.RCC_GetHSIFreq)
-    RCC_GetHSIFreq                           0x08001ad1   Thumb Code    20  py32f031_hal_rcc.o(i.RCC_GetHSIFreq)
-    i.SHA1Transform                          0x08001aec   Section        0  sha1.o(i.SHA1Transform)
-    i.SVC_Handler                            0x08003128   Section        0  py32f031_it.o(i.SVC_Handler)
-    i.SerialFlash_IsReceivingData            0x0800312c   Section        0  serialflash.o(i.SerialFlash_IsReceivingData)
-    i.SerialFlash_WaitForReceiveDone         0x08003138   Section        0  serialflash.o(i.SerialFlash_WaitForReceiveDone)
-    i.SysTick_Handler                        0x080031dc   Section        0  py32f031_it.o(i.SysTick_Handler)
-    i.SystemInit                             0x080031e4   Section        0  system_py32f031.o(i.SystemInit)
-    i.UmF2CSKI1zR                            0x08003210   Section        0  gfx.o(i.UmF2CSKI1zR)
-    UmF2CSKI1zR                              0x08003211   Thumb Code    24  gfx.o(i.UmF2CSKI1zR)
-    i.YYYuV3R1FCn                            0x0800322c   Section        0  gfx.o(i.YYYuV3R1FCn)
-    YYYuV3R1FCn                              0x0800322d   Thumb Code    26  gfx.o(i.YYYuV3R1FCn)
-    i.ZPJKw6l0679                            0x0800324c   Section        0  resource.o(i.ZPJKw6l0679)
-    ZPJKw6l0679                              0x0800324d   Thumb Code    24  resource.o(i.ZPJKw6l0679)
-    i.ZPJKw6l0680                            0x08003268   Section        0  resource.o(i.ZPJKw6l0680)
-    ZPJKw6l0680                              0x08003269   Thumb Code    24  resource.o(i.ZPJKw6l0680)
-    i._SDL_draw_pixel                        0x08003284   Section        0  gfx.o(i._SDL_draw_pixel)
-    _SDL_draw_pixel                          0x08003285   Thumb Code    34  gfx.o(i._SDL_draw_pixel)
-    i._SDL_fill_rect                         0x080032a8   Section        0  gfx.o(i._SDL_fill_rect)
-    _SDL_fill_rect                           0x080032a9   Thumb Code    72  gfx.o(i._SDL_fill_rect)
-    i.__0printf$5                            0x080032f4   Section        0  printf5.o(i.__0printf$5)
-    i.__0sprintf$5                           0x08003314   Section        0  printf5.o(i.__0sprintf$5)
-    i.__NVIC_SetPriority                     0x0800333c   Section        0  py32f031_hal_cortex.o(i.__NVIC_SetPriority)
-    __NVIC_SetPriority                       0x0800333d   Thumb Code   110  py32f031_hal_cortex.o(i.__NVIC_SetPriority)
-    i.__fill_bmp_16bp_alpha                  0x080033b4   Section        0  gfx.o(i.__fill_bmp_16bp_alpha)
-    i.__fill_bmp_newRegion_16bp              0x0800353c   Section        0  gfx.o(i.__fill_bmp_newRegion_16bp)
-    i.__readoutBMPHead                       0x08003678   Section        0  gfx.o(i.__readoutBMPHead)
-    i.__scatterload_copy                     0x0800373c   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x0800374a   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x0800374c   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i._print_bmp_info                        0x0800375a   Section        0  gfx.o(i._print_bmp_info)
-    _print_bmp_info                          0x0800375b   Thumb Code     2  gfx.o(i._print_bmp_info)
-    i._printf_core                           0x0800375c   Section        0  printf5.o(i._printf_core)
-    _printf_core                             0x0800375d   Thumb Code   680  printf5.o(i._printf_core)
-    i._sputc                                 0x08003a30   Section        0  printf5.o(i._sputc)
-    _sputc                                   0x08003a31   Thumb Code    10  printf5.o(i._sputc)
-    i.block_alloc                            0x08003a3a   Section        0  fy_mem.o(i.block_alloc)
-    block_alloc                              0x08003a3b   Thumb Code    50  fy_mem.o(i.block_alloc)
-    i.block_get_next                         0x08003a6c   Section        0  fy_mem.o(i.block_get_next)
-    block_get_next                           0x08003a6d   Thumb Code    50  fy_mem.o(i.block_get_next)
-    i.block_trunc                            0x08003aa8   Section        0  fy_mem.o(i.block_trunc)
-    block_trunc                              0x08003aa9   Thumb Code    94  fy_mem.o(i.block_trunc)
-    i.e5J6QCXqR2XLAN                         0x08003b06   Section        0  sha1.o(i.e5J6QCXqR2XLAN)
-    i.event_deinit                           0x08003b7c   Section        0  sdl_event.o(i.event_deinit)
-    i.event_init                             0x08003b7e   Section        0  sdl_event.o(i.event_init)
-    i.event_poll                             0x08003b82   Section        0  sdl_event.o(i.event_poll)
-    i.fly_flash_init                         0x08003b86   Section        0  serialflash.o(i.fly_flash_init)
-    i.fputc                                  0x08003b8e   Section        0  fputc.o(i.fputc)
-    i.fy_flash_dmainit                       0x08003ba0   Section        0  serialflash.o(i.fy_flash_dmainit)
-    i.fy_flash_isreceiveing                  0x08003ba2   Section        0  serialflash.o(i.fy_flash_isreceiveing)
-    i.fy_flash_read                          0x08003baa   Section        0  serialflash.o(i.fy_flash_read)
-    i.fy_flash_readdma                       0x08003bc6   Section        0  serialflash.o(i.fy_flash_readdma)
-    i.fy_flash_readid                        0x08003be2   Section        0  serialflash.o(i.fy_flash_readid)
-    i.fy_flash_waitreceive_done              0x08003bea   Section        0  serialflash.o(i.fy_flash_waitreceive_done)
-    i.fy_mem_alloc                           0x08003bf4   Section        0  fy_mem.o(i.fy_mem_alloc)
-    i.fy_mem_defrag                          0x08003c58   Section        0  fy_mem.o(i.fy_mem_defrag)
-    i.fy_mem_free                            0x08003cd4   Section        0  fy_mem.o(i.fy_mem_free)
-    i.fy_mem_init                            0x08003d50   Section        0  fy_mem.o(i.fy_mem_init)
-    i.gui_context_get_current_page           0x08003d98   Section        0  guicontext.o(i.gui_context_get_current_page)
-    i.gui_context_init                       0x08003da4   Section        0  guicontext.o(i.gui_context_init)
-    i.gui_context_setgpio_flashcs            0x080040a0   Section        0  guicontext.o(i.gui_context_setgpio_flashcs)
-    i.gui_context_setgpio_tftcs              0x080040b4   Section        0  guicontext.o(i.gui_context_setgpio_tftcs)
-    i.gui_context_setgpio_tftdc              0x080040c8   Section        0  guicontext.o(i.gui_context_setgpio_tftdc)
-    i.gui_context_setspi_flash               0x080040dc   Section        0  guicontext.o(i.gui_context_setspi_flash)
-    i.gui_context_setspi_tft                 0x080040e8   Section        0  guicontext.o(i.gui_context_setspi_tft)
-    i.hook_uiupdateLoop                      0x080040f4   Section        0  gfx.o(i.hook_uiupdateLoop)
-    i.lGOfqKnANZ_                            0x080040f8   Section        0  gfx.o(i.lGOfqKnANZ_)
-    i.main                                   0x08004844   Section        0  main.o(i.main)
-    i.message_enqueue                        0x08004858   Section        0  message.o(i.message_enqueue)
-    i.message_init                           0x08004894   Section        0  message.o(i.message_init)
-    i.mw9VZnDHubl3                           0x080048a8   Section        0  sha1.o(i.mw9VZnDHubl3)
-    i.my_printf_null                         0x08004940   Section        0  usermain.o(i.my_printf_null)
-    i.on_animation_play_end                  0x08004944   Section        0  ui_context.o(i.on_animation_play_end)
-    i.on_button_touch_event                  0x0800496c   Section        0  ui_context.o(i.on_button_touch_event)
-    i.on_page_open                           0x08004998   Section        0  ui_context.o(i.on_page_open)
-    i.on_progress_changed                    0x080049bc   Section        0  ui_context.o(i.on_progress_changed)
-    i.on_timer                               0x080049e8   Section        0  ui_context.o(i.on_timer)
-    i.pKKFrMQUHba                            0x08004a14   Section        0  resource.o(i.pKKFrMQUHba)
-    i.readData                               0x08004bd8   Section        0  serialflash.o(i.readData)
-    i.readDataDMA                            0x08004e24   Section        0  serialflash.o(i.readDataDMA)
-    i.readDeviceId                           0x08004ff8   Section        0  serialflash.o(i.readDeviceId)
-    i.readoutBMPHead                         0x080050dc   Section        0  gfx.o(i.readoutBMPHead)
-    i.readoutDMAInfo                         0x080050ec   Section        0  gfx.o(i.readoutDMAInfo)
-    i.rect_intersect                         0x080051c4   Section        0  rect.o(i.rect_intersect)
-    i.resource_read                          0x08005240   Section        0  resource.o(i.resource_read)
-    i.resource_readFromDMA                   0x08005290   Section        0  resource.o(i.resource_readFromDMA)
-    i.resource_waitDMAEnd                    0x080052d8   Section        0  resource.o(i.resource_waitDMAEnd)
-    i.t10XvwH7qRu                            0x080052e8   Section        0  resource.o(i.t10XvwH7qRu)
-    i.timer_check                            0x080052ec   Section        0  sdl_timer.o(i.timer_check)
-    i.timer_deinit                           0x08005330   Section        0  sdl_timer.o(i.timer_deinit)
-    i.timer_init                             0x08005334   Section        0  sdl_timer.o(i.timer_init)
-    i.total_page_draw_bg_dynamic             0x08005350   Section        0  usermain.o(i.total_page_draw_bg_dynamic)
-    total_page_draw_bg_dynamic               0x08005351   Thumb Code    70  usermain.o(i.total_page_draw_bg_dynamic)
-    i.total_page_draw_number                 0x080053a4   Section        0  usermain.o(i.total_page_draw_number)
-    total_page_draw_number                   0x080053a5   Thumb Code   168  usermain.o(i.total_page_draw_number)
-    i.total_page_test_task                   0x08005454   Section        0  usermain.o(i.total_page_test_task)
-    total_page_test_task                     0x08005455   Thumb Code   128  usermain.o(i.total_page_test_task)
-    i.uQki_ZgP32i                            0x080054ec   Section        0  resource.o(i.uQki_ZgP32i)
-    uQki_ZgP32i                              0x080054ed   Thumb Code    68  resource.o(i.uQki_ZgP32i)
-    i.ui_main_on_animation_play_end          0x08005530   Section        0  main_1.o(i.ui_main_on_animation_play_end)
-    i.ui_main_on_button_touch_event          0x08005532   Section        0  main_1.o(i.ui_main_on_button_touch_event)
-    i.ui_main_on_page_open                   0x08005534   Section        0  main_1.o(i.ui_main_on_page_open)
-    i.ui_main_on_progress_changed            0x08005536   Section        0  main_1.o(i.ui_main_on_progress_changed)
-    i.ui_main_on_timer                       0x08005538   Section        0  main_1.o(i.ui_main_on_timer)
-    i.user_init                              0x0800553c   Section        0  usermain.o(i.user_init)
-    i.user_loop                              0x080055b4   Section        0  usermain.o(i.user_loop)
-    i.video_deinit                           0x080055bc   Section        0  video.o(i.video_deinit)
-    i.video_flip                             0x080055be   Section        0  video.o(i.video_flip)
-    i.video_init                             0x080055c0   Section        0  video.o(i.video_init)
-    i.waitDmaSendEnd                         0x0800595c   Section        0  gfx.o(i.waitDmaSendEnd)
-    i.xmyYUhnoR49                            0x08005960   Section        0  sha1.o(i.xmyYUhnoR49)
-    .constdata                               0x0800598c   Section      128  system_py32f031.o(.constdata)
-    .constdata                               0x08005a0c   Section       36  py32f031_hal_rcc.o(.constdata)
-    .constdata                               0x08005a30   Section        8  sdl_timer.o(.constdata)
-    .constdata                               0x08005a38   Section       28  serialflash.o(.constdata)
-    .constdata                               0x08005a54   Section       20  ui_context.o(.constdata)
-    .constdata                               0x08005a68   Section      108  usermain.o(.constdata)
-    s_total_page_bg_parts                    0x08005a68   Data          30  usermain.o(.constdata)
-    .constdata                               0x08005ad4   Section       16  gfx.o(.constdata)
+    i.APP_ADC_Init                           0x080002cc   Section        0  app_adc.o(i.APP_ADC_Init)
+    i.APP_ErrorHandler                       0x08000370   Section        0  main.o(i.APP_ErrorHandler)
+    i.APP_I2C_Init                           0x08000374   Section        0  app_i2c.o(i.APP_I2C_Init)
+    i.APP_SystemClockConfig                  0x080004a4   Section        0  main.o(i.APP_SystemClockConfig)
+    APP_SystemClockConfig                    0x080004a5   Thumb Code   120  main.o(i.APP_SystemClockConfig)
+    i.DMA1_Channel2_3_IRQHandler             0x08000520   Section        0  py32f031_it.o(i.DMA1_Channel2_3_IRQHandler)
+    i.DataReader_DMACallback                 0x08000528   Section        0  serialflash.o(i.DataReader_DMACallback)
+    i.EXTI2_3_IRQHandler                     0x0800060c   Section        0  key_app.o(i.EXTI2_3_IRQHandler)
+    i.FyG6GBeJ0lVg                           0x08000616   Section        0  resource.o(i.FyG6GBeJ0lVg)
+    FyG6GBeJ0lVg                             0x08000617   Thumb Code    78  resource.o(i.FyG6GBeJ0lVg)
+    i.HAL_ADC_Calibration_Start              0x08000664   Section        0  py32f031_hal_adc.o(i.HAL_ADC_Calibration_Start)
+    i.HAL_ADC_Init                           0x08000704   Section        0  py32f031_hal_adc.o(i.HAL_ADC_Init)
+    i.HAL_ADC_MspInit                        0x08000854   Section        0  app_adc.o(i.HAL_ADC_MspInit)
+    i.HAL_DMA_ChannelMap                     0x080008f8   Section        0  py32f031_hal_dma.o(i.HAL_DMA_ChannelMap)
+    i.HAL_DMA_Init                           0x08000954   Section        0  py32f031_hal_dma.o(i.HAL_DMA_Init)
+    i.HAL_Delay                              0x080009c4   Section        0  py32f031_hal.o(i.HAL_Delay)
+    i.HAL_GPIO_EXTI_Callback                 0x080009f0   Section        0  key_app.o(i.HAL_GPIO_EXTI_Callback)
+    i.HAL_GPIO_EXTI_IRQHandler               0x08000a30   Section        0  py32f031_hal_gpio.o(i.HAL_GPIO_EXTI_IRQHandler)
+    i.HAL_GPIO_Init                          0x08000a50   Section        0  py32f031_hal_gpio.o(i.HAL_GPIO_Init)
+    i.HAL_GPIO_WritePin                      0x08000c04   Section        0  py32f031_hal_gpio.o(i.HAL_GPIO_WritePin)
+    i.HAL_GetTick                            0x08000c10   Section        0  py32f031_hal.o(i.HAL_GetTick)
+    i.HAL_I2C_Init                           0x08000c1c   Section        0  py32f031_hal_i2c.o(i.HAL_I2C_Init)
+    i.HAL_I2C_MspInit                        0x08000edc   Section        0  app_i2c.o(i.HAL_I2C_MspInit)
+    i.HAL_IncTick                            0x08000f58   Section        0  py32f031_hal.o(i.HAL_IncTick)
+    i.HAL_Init                               0x08000f70   Section        0  py32f031_hal.o(i.HAL_Init)
+    i.HAL_InitTick                           0x08000f8c   Section        0  py32f031_hal.o(i.HAL_InitTick)
+    i.HAL_MspInit                            0x08000fec   Section        0  py32f031_hal_msp.o(i.HAL_MspInit)
+    i.HAL_NVIC_EnableIRQ                     0x08001030   Section        0  py32f031_hal_cortex.o(i.HAL_NVIC_EnableIRQ)
+    i.HAL_NVIC_SetPriority                   0x08001054   Section        0  py32f031_hal_cortex.o(i.HAL_NVIC_SetPriority)
+    i.HAL_RCC_ClockConfig                    0x08001068   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_ClockConfig)
+    i.HAL_RCC_GetHCLKFreq                    0x0800123c   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_GetHCLKFreq)
+    i.HAL_RCC_GetPCLK1Freq                   0x08001248   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_GetPCLK1Freq)
+    i.HAL_RCC_GetSysClockFreq                0x08001270   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_GetSysClockFreq)
+    i.HAL_RCC_OscConfig                      0x0800136c   Section        0  py32f031_hal_rcc.o(i.HAL_RCC_OscConfig)
+    i.HAL_SPI_DeInit                         0x08001954   Section        0  py32f031_hal_spi.o(i.HAL_SPI_DeInit)
+    i.HAL_SPI_Init                           0x0800198e   Section        0  py32f031_hal_spi.o(i.HAL_SPI_Init)
+    i.HAL_SPI_MspDeInit                      0x08001a60   Section        0  py32f031_hal_spi.o(i.HAL_SPI_MspDeInit)
+    i.HAL_SPI_MspInit                        0x08001a62   Section        0  py32f031_hal_spi.o(i.HAL_SPI_MspInit)
+    i.HAL_SYSTICK_Config                     0x08001a64   Section        0  py32f031_hal_cortex.o(i.HAL_SYSTICK_Config)
+    i.HardFault_Handler                      0x08001a9c   Section        0  py32f031_it.o(i.HardFault_Handler)
+    i.KEY_APP_Init                           0x08001aa0   Section        0  key_app.o(i.KEY_APP_Init)
+    i.LCD_SPI_DMA_Init                       0x08001b24   Section        0  video.o(i.LCD_SPI_DMA_Init)
+    LCD_SPI_DMA_Init                         0x08001b25   Thumb Code   110  video.o(i.LCD_SPI_DMA_Init)
+    i.LCD_Set_Window                         0x08001ba0   Section        0  gfx.o(i.LCD_Set_Window)
+    LCD_Set_Window                           0x08001ba1   Thumb Code   398  gfx.o(i.LCD_Set_Window)
+    i.LCD_WR_DATA                            0x08001d4c   Section        0  video.o(i.LCD_WR_DATA)
+    i.LCD_WR_DATA16                          0x08001d9c   Section        0  gfx.o(i.LCD_WR_DATA16)
+    LCD_WR_DATA16                            0x08001d9d   Thumb Code   110  gfx.o(i.LCD_WR_DATA16)
+    i.LCD_WR_REG                             0x08001e20   Section        0  video.o(i.LCD_WR_REG)
+    i.LCD_WR_REG                             0x08001e74   Section        0  gfx.o(i.LCD_WR_REG)
+    LCD_WR_REG                               0x08001e75   Thumb Code    70  gfx.o(i.LCD_WR_REG)
+    i.LCD_endWriteMutileData                 0x08001ed0   Section        0  gfx.o(i.LCD_endWriteMutileData)
+    LCD_endWriteMutileData                   0x08001ed1   Thumb Code   126  gfx.o(i.LCD_endWriteMutileData)
+    i.LCD_startWriteMutileData               0x08001f5c   Section        0  gfx.o(i.LCD_startWriteMutileData)
+    LCD_startWriteMutileData                 0x08001f5d   Thumb Code   146  gfx.o(i.LCD_startWriteMutileData)
+    i.LcdDMASend                             0x08002004   Section        0  gfx.o(i.LcdDMASend)
+    i.LcdGPIOInit                            0x08002028   Section        0  video.o(i.LcdGPIOInit)
+    LcdGPIOInit                              0x08002029   Thumb Code   234  video.o(i.LcdGPIOInit)
+    i.NMI_Handler                            0x08002118   Section        0  py32f031_it.o(i.NMI_Handler)
+    i.P25QXX_Gpio_Init                       0x0800211c   Section        0  usermain.o(i.P25QXX_Gpio_Init)
+    P25QXX_Gpio_Init                         0x0800211d   Thumb Code   168  usermain.o(i.P25QXX_Gpio_Init)
+    i.P25QXX_SPI_DMA_Init                    0x080021cc   Section        0  serialflash.o(i.P25QXX_SPI_DMA_Init)
+    P25QXX_SPI_DMA_Init                      0x080021cd   Thumb Code   336  serialflash.o(i.P25QXX_SPI_DMA_Init)
+    i.PendSV_Handler                         0x08002338   Section        0  py32f031_it.o(i.PendSV_Handler)
+    i.RCC_GetHSIFreq                         0x0800233c   Section        0  py32f031_hal_rcc.o(i.RCC_GetHSIFreq)
+    RCC_GetHSIFreq                           0x0800233d   Thumb Code    20  py32f031_hal_rcc.o(i.RCC_GetHSIFreq)
+    i.SHA1Transform                          0x08002358   Section        0  sha1.o(i.SHA1Transform)
+    i.SVC_Handler                            0x08003994   Section        0  py32f031_it.o(i.SVC_Handler)
+    i.SerialFlash_IsReceivingData            0x08003998   Section        0  serialflash.o(i.SerialFlash_IsReceivingData)
+    i.SerialFlash_WaitForReceiveDone         0x080039a4   Section        0  serialflash.o(i.SerialFlash_WaitForReceiveDone)
+    i.SysTick_Handler                        0x08003a48   Section        0  py32f031_it.o(i.SysTick_Handler)
+    i.SystemInit                             0x08003a50   Section        0  system_py32f031.o(i.SystemInit)
+    i.UmF2CSKI1zR                            0x08003a7c   Section        0  gfx.o(i.UmF2CSKI1zR)
+    UmF2CSKI1zR                              0x08003a7d   Thumb Code    24  gfx.o(i.UmF2CSKI1zR)
+    i.YYYuV3R1FCn                            0x08003a98   Section        0  gfx.o(i.YYYuV3R1FCn)
+    YYYuV3R1FCn                              0x08003a99   Thumb Code    26  gfx.o(i.YYYuV3R1FCn)
+    i.ZPJKw6l0679                            0x08003ab8   Section        0  resource.o(i.ZPJKw6l0679)
+    ZPJKw6l0679                              0x08003ab9   Thumb Code    24  resource.o(i.ZPJKw6l0679)
+    i.ZPJKw6l0680                            0x08003ad4   Section        0  resource.o(i.ZPJKw6l0680)
+    ZPJKw6l0680                              0x08003ad5   Thumb Code    24  resource.o(i.ZPJKw6l0680)
+    i._SDL_draw_pixel                        0x08003af0   Section        0  gfx.o(i._SDL_draw_pixel)
+    _SDL_draw_pixel                          0x08003af1   Thumb Code    34  gfx.o(i._SDL_draw_pixel)
+    i._SDL_fill_rect                         0x08003b14   Section        0  gfx.o(i._SDL_fill_rect)
+    _SDL_fill_rect                           0x08003b15   Thumb Code    72  gfx.o(i._SDL_fill_rect)
+    i.__0printf$5                            0x08003b60   Section        0  printf5.o(i.__0printf$5)
+    i.__0sprintf$5                           0x08003b80   Section        0  printf5.o(i.__0sprintf$5)
+    i.__NVIC_SetPriority                     0x08003ba8   Section        0  py32f031_hal_cortex.o(i.__NVIC_SetPriority)
+    __NVIC_SetPriority                       0x08003ba9   Thumb Code   110  py32f031_hal_cortex.o(i.__NVIC_SetPriority)
+    i.__fill_bmp_16bp_alpha                  0x08003c20   Section        0  gfx.o(i.__fill_bmp_16bp_alpha)
+    i.__fill_bmp_newRegion_16bp              0x08003da8   Section        0  gfx.o(i.__fill_bmp_newRegion_16bp)
+    i.__readoutBMPHead                       0x08003ee4   Section        0  gfx.o(i.__readoutBMPHead)
+    i.__scatterload_copy                     0x08003fa8   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08003fb6   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08003fb8   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i._print_bmp_info                        0x08003fc6   Section        0  gfx.o(i._print_bmp_info)
+    _print_bmp_info                          0x08003fc7   Thumb Code     2  gfx.o(i._print_bmp_info)
+    i._printf_core                           0x08003fc8   Section        0  printf5.o(i._printf_core)
+    _printf_core                             0x08003fc9   Thumb Code   680  printf5.o(i._printf_core)
+    i._sputc                                 0x0800429c   Section        0  printf5.o(i._sputc)
+    _sputc                                   0x0800429d   Thumb Code    10  printf5.o(i._sputc)
+    i.block_alloc                            0x080042a6   Section        0  fy_mem.o(i.block_alloc)
+    block_alloc                              0x080042a7   Thumb Code    50  fy_mem.o(i.block_alloc)
+    i.block_get_next                         0x080042d8   Section        0  fy_mem.o(i.block_get_next)
+    block_get_next                           0x080042d9   Thumb Code    50  fy_mem.o(i.block_get_next)
+    i.block_trunc                            0x08004314   Section        0  fy_mem.o(i.block_trunc)
+    block_trunc                              0x08004315   Thumb Code    94  fy_mem.o(i.block_trunc)
+    i.e5J6QCXqR2XLAN                         0x08004372   Section        0  sha1.o(i.e5J6QCXqR2XLAN)
+    i.event_deinit                           0x080043e8   Section        0  sdl_event.o(i.event_deinit)
+    i.event_init                             0x080043ea   Section        0  sdl_event.o(i.event_init)
+    i.event_poll                             0x080043ee   Section        0  sdl_event.o(i.event_poll)
+    i.fly_flash_init                         0x080043f2   Section        0  serialflash.o(i.fly_flash_init)
+    i.fputc                                  0x080043fa   Section        0  fputc.o(i.fputc)
+    i.fy_flash_dmainit                       0x0800440c   Section        0  serialflash.o(i.fy_flash_dmainit)
+    i.fy_flash_isreceiveing                  0x0800440e   Section        0  serialflash.o(i.fy_flash_isreceiveing)
+    i.fy_flash_read                          0x08004416   Section        0  serialflash.o(i.fy_flash_read)
+    i.fy_flash_readdma                       0x08004432   Section        0  serialflash.o(i.fy_flash_readdma)
+    i.fy_flash_readid                        0x0800444e   Section        0  serialflash.o(i.fy_flash_readid)
+    i.fy_flash_waitreceive_done              0x08004456   Section        0  serialflash.o(i.fy_flash_waitreceive_done)
+    i.fy_mem_alloc                           0x08004460   Section        0  fy_mem.o(i.fy_mem_alloc)
+    i.fy_mem_defrag                          0x080044c4   Section        0  fy_mem.o(i.fy_mem_defrag)
+    i.fy_mem_free                            0x08004540   Section        0  fy_mem.o(i.fy_mem_free)
+    i.fy_mem_init                            0x080045bc   Section        0  fy_mem.o(i.fy_mem_init)
+    i.gui_context_get_current_page           0x08004604   Section        0  guicontext.o(i.gui_context_get_current_page)
+    i.gui_context_init                       0x08004610   Section        0  guicontext.o(i.gui_context_init)
+    i.gui_context_setgpio_flashcs            0x0800490c   Section        0  guicontext.o(i.gui_context_setgpio_flashcs)
+    i.gui_context_setgpio_tftcs              0x08004920   Section        0  guicontext.o(i.gui_context_setgpio_tftcs)
+    i.gui_context_setgpio_tftdc              0x08004934   Section        0  guicontext.o(i.gui_context_setgpio_tftdc)
+    i.gui_context_setspi_flash               0x08004948   Section        0  guicontext.o(i.gui_context_setspi_flash)
+    i.gui_context_setspi_tft                 0x08004954   Section        0  guicontext.o(i.gui_context_setspi_tft)
+    i.hook_uiupdateLoop                      0x08004960   Section        0  gfx.o(i.hook_uiupdateLoop)
+    i.lGOfqKnANZ_                            0x08004964   Section        0  gfx.o(i.lGOfqKnANZ_)
+    i.main                                   0x080050b0   Section        0  main.o(i.main)
+    i.message_enqueue                        0x080050c4   Section        0  message.o(i.message_enqueue)
+    i.message_init                           0x08005100   Section        0  message.o(i.message_init)
+    i.mw9VZnDHubl3                           0x08005114   Section        0  sha1.o(i.mw9VZnDHubl3)
+    i.my_printf_null                         0x080051ac   Section        0  usermain.o(i.my_printf_null)
+    i.on_animation_play_end                  0x080051b0   Section        0  ui_context.o(i.on_animation_play_end)
+    i.on_button_touch_event                  0x080051d8   Section        0  ui_context.o(i.on_button_touch_event)
+    i.on_page_open                           0x08005204   Section        0  ui_context.o(i.on_page_open)
+    i.on_progress_changed                    0x08005228   Section        0  ui_context.o(i.on_progress_changed)
+    i.on_timer                               0x08005254   Section        0  ui_context.o(i.on_timer)
+    i.pKKFrMQUHba                            0x08005280   Section        0  resource.o(i.pKKFrMQUHba)
+    i.readData                               0x08005444   Section        0  serialflash.o(i.readData)
+    i.readDataDMA                            0x08005690   Section        0  serialflash.o(i.readDataDMA)
+    i.readDeviceId                           0x08005864   Section        0  serialflash.o(i.readDeviceId)
+    i.readoutBMPHead                         0x08005948   Section        0  gfx.o(i.readoutBMPHead)
+    i.readoutDMAInfo                         0x08005958   Section        0  gfx.o(i.readoutDMAInfo)
+    i.rect_intersect                         0x08005a30   Section        0  rect.o(i.rect_intersect)
+    i.resource_read                          0x08005aac   Section        0  resource.o(i.resource_read)
+    i.resource_readFromDMA                   0x08005afc   Section        0  resource.o(i.resource_readFromDMA)
+    i.resource_waitDMAEnd                    0x08005b44   Section        0  resource.o(i.resource_waitDMAEnd)
+    i.t10XvwH7qRu                            0x08005b54   Section        0  resource.o(i.t10XvwH7qRu)
+    i.timer_check                            0x08005b58   Section        0  sdl_timer.o(i.timer_check)
+    i.timer_deinit                           0x08005b9c   Section        0  sdl_timer.o(i.timer_deinit)
+    i.timer_init                             0x08005ba0   Section        0  sdl_timer.o(i.timer_init)
+    i.uQki_ZgP32i                            0x08005bbc   Section        0  resource.o(i.uQki_ZgP32i)
+    uQki_ZgP32i                              0x08005bbd   Thumb Code    68  resource.o(i.uQki_ZgP32i)
+    i.ui_main_on_animation_play_end          0x08005c00   Section        0  main_1.o(i.ui_main_on_animation_play_end)
+    i.ui_main_on_button_touch_event          0x08005c02   Section        0  main_1.o(i.ui_main_on_button_touch_event)
+    i.ui_main_on_page_open                   0x08005c04   Section        0  main_1.o(i.ui_main_on_page_open)
+    i.ui_main_on_progress_changed            0x08005c06   Section        0  main_1.o(i.ui_main_on_progress_changed)
+    i.ui_main_on_timer                       0x08005c08   Section        0  main_1.o(i.ui_main_on_timer)
+    i.user_init                              0x08005c0c   Section        0  usermain.o(i.user_init)
+    i.user_loop                              0x08005c90   Section        0  usermain.o(i.user_loop)
+    i.video_deinit                           0x08005d04   Section        0  video.o(i.video_deinit)
+    i.video_flip                             0x08005d06   Section        0  video.o(i.video_flip)
+    i.video_init                             0x08005d08   Section        0  video.o(i.video_init)
+    i.waitDmaSendEnd                         0x080060a4   Section        0  gfx.o(i.waitDmaSendEnd)
+    i.xmyYUhnoR49                            0x080060a8   Section        0  sha1.o(i.xmyYUhnoR49)
+    .constdata                               0x080060d4   Section      128  system_py32f031.o(.constdata)
+    .constdata                               0x08006154   Section       36  py32f031_hal_rcc.o(.constdata)
+    .constdata                               0x08006178   Section        8  sdl_timer.o(.constdata)
+    .constdata                               0x08006180   Section       28  serialflash.o(.constdata)
+    .constdata                               0x0800619c   Section       20  ui_context.o(.constdata)
+    .constdata                               0x080061b0   Section      108  usermain.o(.constdata)
+    s_total_page_bg_parts                    0x080061b0   Data          30  usermain.o(.constdata)
+    .constdata                               0x0800621c   Section       16  gfx.o(.constdata)
     .data                                    0x20000000   Section        4  system_py32f031.o(.data)
     .data                                    0x20000004   Section       12  py32f031_hal.o(.data)
     .data                                    0x20000010   Section        8  sdl_timer.o(.data)
@@ -2292,35 +2337,49 @@ Image Symbol Table
     isReceivingData                          0x20000018   Data           1  serialflash.o(.data)
     dummy                                    0x20000019   Data           1  serialflash.o(.data)
     dumydata                                 0x2000001a   Data           1  serialflash.o(.data)
-    .data                                    0x20000020   Section      201  usermain.o(.data)
-    s_number_last_tick                       0x200000e0   Data           4  usermain.o(.data)
-    s_frame_idx                              0x200000e4   Data           1  usermain.o(.data)
-    s_value                                  0x200000e6   Data           2  usermain.o(.data)
-    s_full_drawn                             0x200000e8   Data           1  usermain.o(.data)
-    .data                                    0x200000ec   Section        8  key_app.o(.data)
-    s_last_key_tick                          0x200000f0   Data           4  key_app.o(.data)
-    .data                                    0x200000f4   Section       37  guicontext.o(.data)
-    s_cur_page                               0x2000010e   Data           1  guicontext.o(.data)
-    s_root_window                            0x20000110   Data           4  guicontext.o(.data)
-    s_touch_widget                           0x20000114   Data           4  guicontext.o(.data)
-    .data                                    0x2000011c   Section        8  message.o(.data)
-    s_mq                                     0x2000011c   Data           8  message.o(.data)
-    .data                                    0x20000124   Section       36  gfx.o(.data)
-    looptick                                 0x2000013c   Data           4  gfx.o(.data)
-    calltimers                               0x20000144   Data           4  gfx.o(.data)
-    .data                                    0x20000148   Section        5  fy_mem.o(.data)
-    _s_mem_ptr                               0x20000148   Data           4  fy_mem.o(.data)
-    full_defrag_cnt                          0x2000014c   Data           1  fy_mem.o(.data)
-    .data                                    0x20000150   Section        4  resource.o(.data)
-    .data                                    0x20000154   Section        4  stdout.o(.data)
-    .bss                                     0x20000158   Section       88  video.o(.bss)
-    .bss                                     0x200001b0   Section      224  serialflash.o(.bss)
-    .bss                                     0x20000290   Section     3072  usermain.o(.bss)
-    .bss                                     0x20000e90   Section       96  guicontext.o(.bss)
-    .bss                                     0x20000ef0   Section     1028  gfx.o(.bss)
-    .bss                                     0x200012f4   Section      128  resource.o(.bss)
-    ilofjUfaTGA                              0x200012f4   Data         128  resource.o(.bss)
-    STACK                                    0x20001378   Section      512  startup_py32f031xx.o(STACK)
+    .data                                    0x20000020   Section      204  usermain.o(.data)
+    s_full_drawn                             0x200000db   Data           1  usermain.o(.data)
+    s_number_last_tick                       0x200000e4   Data           4  usermain.o(.data)
+    s_frame_idx                              0x200000e8   Data           1  usermain.o(.data)
+    s_value                                  0x200000ea   Data           2  usermain.o(.data)
+    .data                                    0x200000ec   Section        8  app_adc.o(.data)
+    s_adc_ready                              0x200000ec   Data           1  app_adc.o(.data)
+    s_last_sample_tick                       0x200000f0   Data           4  app_adc.o(.data)
+    .data                                    0x200000f4   Section        8  app_i2c.o(.data)
+    s_i2c_ready                              0x200000f4   Data           1  app_i2c.o(.data)
+    s_state                                  0x200000f5   Data           1  app_i2c.o(.data)
+    s_read_step                              0x200000f6   Data           1  app_i2c.o(.data)
+    s_write_index                            0x200000f7   Data           1  app_i2c.o(.data)
+    s_state_tick                             0x200000f8   Data           4  app_i2c.o(.data)
+    .data                                    0x200000fc   Section        8  key_app.o(.data)
+    s_last_key_tick                          0x20000100   Data           4  key_app.o(.data)
+    .data                                    0x20000104   Section       37  guicontext.o(.data)
+    s_cur_page                               0x2000011e   Data           1  guicontext.o(.data)
+    s_root_window                            0x20000120   Data           4  guicontext.o(.data)
+    s_touch_widget                           0x20000124   Data           4  guicontext.o(.data)
+    .data                                    0x2000012c   Section        8  message.o(.data)
+    s_mq                                     0x2000012c   Data           8  message.o(.data)
+    .data                                    0x20000134   Section       36  gfx.o(.data)
+    looptick                                 0x2000014c   Data           4  gfx.o(.data)
+    calltimers                               0x20000154   Data           4  gfx.o(.data)
+    .data                                    0x20000158   Section        5  fy_mem.o(.data)
+    _s_mem_ptr                               0x20000158   Data           4  fy_mem.o(.data)
+    full_defrag_cnt                          0x2000015c   Data           1  fy_mem.o(.data)
+    .data                                    0x20000160   Section        4  resource.o(.data)
+    .data                                    0x20000164   Section        4  stdout.o(.data)
+    .bss                                     0x20000168   Section       88  video.o(.bss)
+    .bss                                     0x200001c0   Section      224  serialflash.o(.bss)
+    .bss                                     0x200002a0   Section     3072  usermain.o(.bss)
+    .bss                                     0x20000ea0   Section       92  app_adc.o(.bss)
+    s_adc_handle                             0x20000ec0   Data          60  app_adc.o(.bss)
+    .bss                                     0x20000efc   Section      208  app_i2c.o(.bss)
+    s_i2c_handle                             0x20000f18   Data          76  app_i2c.o(.bss)
+    s_raw                                    0x20000f64   Data         104  app_i2c.o(.bss)
+    .bss                                     0x20000fcc   Section       96  guicontext.o(.bss)
+    .bss                                     0x2000102c   Section     1028  gfx.o(.bss)
+    .bss                                     0x20001430   Section      128  resource.o(.bss)
+    ilofjUfaTGA                              0x20001430   Data         128  resource.o(.bss)
+    STACK                                    0x200014b0   Section      512  startup_py32f031xx.o(STACK)
 
     Global Symbols
 
@@ -2444,127 +2503,137 @@ Image Symbol Table
     __I$use$semihosting$fputc                0x08000293   Thumb Code     0  iusesemip.o(.text)
     __decompress                             0x08000293   Thumb Code     0  __dczerorl.o(.text)
     __decompress0                            0x08000293   Thumb Code    58  __dczerorl.o(.text)
-    APP_ErrorHandler                         0x080002cd   Thumb Code     4  main.o(i.APP_ErrorHandler)
-    DMA1_Channel2_3_IRQHandler               0x0800034d   Thumb Code     8  py32f031_it.o(i.DMA1_Channel2_3_IRQHandler)
-    DataReader_DMACallback                   0x08000355   Thumb Code   204  serialflash.o(i.DataReader_DMACallback)
-    EXTI2_3_IRQHandler                       0x08000439   Thumb Code    10  key_app.o(i.EXTI2_3_IRQHandler)
-    HAL_DMA_ChannelMap                       0x08000491   Thumb Code    80  py32f031_hal_dma.o(i.HAL_DMA_ChannelMap)
-    HAL_DMA_Init                             0x080004ed   Thumb Code   102  py32f031_hal_dma.o(i.HAL_DMA_Init)
-    HAL_Delay                                0x0800055d   Thumb Code    38  py32f031_hal.o(i.HAL_Delay)
-    HAL_GPIO_EXTI_Callback                   0x08000589   Thumb Code    38  key_app.o(i.HAL_GPIO_EXTI_Callback)
-    HAL_GPIO_EXTI_IRQHandler                 0x080005b9   Thumb Code    26  py32f031_hal_gpio.o(i.HAL_GPIO_EXTI_IRQHandler)
-    HAL_GPIO_Init                            0x080005d9   Thumb Code   428  py32f031_hal_gpio.o(i.HAL_GPIO_Init)
-    HAL_GPIO_WritePin                        0x0800078d   Thumb Code    12  py32f031_hal_gpio.o(i.HAL_GPIO_WritePin)
-    HAL_GetTick                              0x08000799   Thumb Code     6  py32f031_hal.o(i.HAL_GetTick)
-    HAL_IncTick                              0x080007a5   Thumb Code    16  py32f031_hal.o(i.HAL_IncTick)
-    HAL_Init                                 0x080007bd   Thumb Code    26  py32f031_hal.o(i.HAL_Init)
-    HAL_InitTick                             0x080007d9   Thumb Code    82  py32f031_hal.o(i.HAL_InitTick)
-    HAL_MspInit                              0x08000839   Thumb Code    64  py32f031_hal_msp.o(i.HAL_MspInit)
-    HAL_NVIC_EnableIRQ                       0x0800087d   Thumb Code    30  py32f031_hal_cortex.o(i.HAL_NVIC_EnableIRQ)
-    HAL_NVIC_SetPriority                     0x080008a1   Thumb Code    18  py32f031_hal_cortex.o(i.HAL_NVIC_SetPriority)
-    HAL_RCC_ClockConfig                      0x080008b5   Thumb Code   442  py32f031_hal_rcc.o(i.HAL_RCC_ClockConfig)
-    HAL_RCC_GetSysClockFreq                  0x08000a89   Thumb Code   238  py32f031_hal_rcc.o(i.HAL_RCC_GetSysClockFreq)
-    HAL_RCC_OscConfig                        0x08000b85   Thumb Code  1498  py32f031_hal_rcc.o(i.HAL_RCC_OscConfig)
-    HAL_SPI_DeInit                           0x0800116d   Thumb Code    58  py32f031_hal_spi.o(i.HAL_SPI_DeInit)
-    HAL_SPI_Init                             0x080011a7   Thumb Code   210  py32f031_hal_spi.o(i.HAL_SPI_Init)
-    HAL_SPI_MspDeInit                        0x08001279   Thumb Code     2  py32f031_hal_spi.o(i.HAL_SPI_MspDeInit)
-    HAL_SPI_MspInit                          0x0800127b   Thumb Code     2  py32f031_hal_spi.o(i.HAL_SPI_MspInit)
-    HAL_SYSTICK_Config                       0x0800127d   Thumb Code    46  py32f031_hal_cortex.o(i.HAL_SYSTICK_Config)
-    HardFault_Handler                        0x080012b5   Thumb Code     4  py32f031_it.o(i.HardFault_Handler)
-    LCD_WR_DATA                              0x080014e1   Thumb Code    76  video.o(i.LCD_WR_DATA)
-    LCD_WR_REG                               0x080015b5   Thumb Code    78  video.o(i.LCD_WR_REG)
-    LcdDMASend                               0x08001799   Thumb Code    30  gfx.o(i.LcdDMASend)
-    NMI_Handler                              0x080018ad   Thumb Code     2  py32f031_it.o(i.NMI_Handler)
-    PendSV_Handler                           0x08001acd   Thumb Code     2  py32f031_it.o(i.PendSV_Handler)
-    SHA1Transform                            0x08001aed   Thumb Code  5686  sha1.o(i.SHA1Transform)
-    SVC_Handler                              0x08003129   Thumb Code     2  py32f031_it.o(i.SVC_Handler)
-    SerialFlash_IsReceivingData              0x0800312d   Thumb Code     6  serialflash.o(i.SerialFlash_IsReceivingData)
-    SerialFlash_WaitForReceiveDone           0x08003139   Thumb Code   140  serialflash.o(i.SerialFlash_WaitForReceiveDone)
-    SysTick_Handler                          0x080031dd   Thumb Code     8  py32f031_it.o(i.SysTick_Handler)
-    SystemInit                               0x080031e5   Thumb Code    32  system_py32f031.o(i.SystemInit)
-    __0printf$5                              0x080032f5   Thumb Code    24  printf5.o(i.__0printf$5)
-    __1printf$5                              0x080032f5   Thumb Code     0  printf5.o(i.__0printf$5)
-    __2printf                                0x080032f5   Thumb Code     0  printf5.o(i.__0printf$5)
-    __0sprintf$5                             0x08003315   Thumb Code    36  printf5.o(i.__0sprintf$5)
-    __1sprintf$5                             0x08003315   Thumb Code     0  printf5.o(i.__0sprintf$5)
-    __2sprintf                               0x08003315   Thumb Code     0  printf5.o(i.__0sprintf$5)
-    __fill_bmp_16bp_alpha                    0x080033b5   Thumb Code   380  gfx.o(i.__fill_bmp_16bp_alpha)
-    __fill_bmp_newRegion_16bp                0x0800353d   Thumb Code   262  gfx.o(i.__fill_bmp_newRegion_16bp)
-    __readoutBMPHead                         0x08003679   Thumb Code   176  gfx.o(i.__readoutBMPHead)
-    __scatterload_copy                       0x0800373d   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x0800374b   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x0800374d   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    e5J6QCXqR2XLAN                           0x08003b07   Thumb Code   118  sha1.o(i.e5J6QCXqR2XLAN)
-    event_deinit                             0x08003b7d   Thumb Code     2  sdl_event.o(i.event_deinit)
-    event_init                               0x08003b7f   Thumb Code     4  sdl_event.o(i.event_init)
-    event_poll                               0x08003b83   Thumb Code     4  sdl_event.o(i.event_poll)
-    fly_flash_init                           0x08003b87   Thumb Code     8  serialflash.o(i.fly_flash_init)
-    fputc                                    0x08003b8f   Thumb Code    18  fputc.o(i.fputc)
-    fy_flash_dmainit                         0x08003ba1   Thumb Code     2  serialflash.o(i.fy_flash_dmainit)
-    fy_flash_isreceiveing                    0x08003ba3   Thumb Code     8  serialflash.o(i.fy_flash_isreceiveing)
-    fy_flash_read                            0x08003bab   Thumb Code    28  serialflash.o(i.fy_flash_read)
-    fy_flash_readdma                         0x08003bc7   Thumb Code    28  serialflash.o(i.fy_flash_readdma)
-    fy_flash_readid                          0x08003be3   Thumb Code     8  serialflash.o(i.fy_flash_readid)
-    fy_flash_waitreceive_done                0x08003beb   Thumb Code     8  serialflash.o(i.fy_flash_waitreceive_done)
-    fy_mem_alloc                             0x08003bf5   Thumb Code    68  fy_mem.o(i.fy_mem_alloc)
-    fy_mem_defrag                            0x08003c59   Thumb Code   124  fy_mem.o(i.fy_mem_defrag)
-    fy_mem_free                              0x08003cd5   Thumb Code   120  fy_mem.o(i.fy_mem_free)
-    fy_mem_init                              0x08003d51   Thumb Code    58  fy_mem.o(i.fy_mem_init)
-    gui_context_get_current_page             0x08003d99   Thumb Code     6  guicontext.o(i.gui_context_get_current_page)
-    gui_context_init                         0x08003da5   Thumb Code   348  guicontext.o(i.gui_context_init)
-    gui_context_setgpio_flashcs              0x080040a1   Thumb Code    10  guicontext.o(i.gui_context_setgpio_flashcs)
-    gui_context_setgpio_tftcs                0x080040b5   Thumb Code    10  guicontext.o(i.gui_context_setgpio_tftcs)
-    gui_context_setgpio_tftdc                0x080040c9   Thumb Code    10  guicontext.o(i.gui_context_setgpio_tftdc)
-    gui_context_setspi_flash                 0x080040dd   Thumb Code     6  guicontext.o(i.gui_context_setspi_flash)
-    gui_context_setspi_tft                   0x080040e9   Thumb Code     6  guicontext.o(i.gui_context_setspi_tft)
-    hook_uiupdateLoop                        0x080040f5   Thumb Code     2  gfx.o(i.hook_uiupdateLoop)
-    lGOfqKnANZ_                              0x080040f9   Thumb Code  1850  gfx.o(i.lGOfqKnANZ_)
-    main                                     0x08004845   Thumb Code    20  main.o(i.main)
-    message_enqueue                          0x08004859   Thumb Code    54  message.o(i.message_enqueue)
-    message_init                             0x08004895   Thumb Code    16  message.o(i.message_init)
-    mw9VZnDHubl3                             0x080048a9   Thumb Code   152  sha1.o(i.mw9VZnDHubl3)
-    my_printf_null                           0x08004941   Thumb Code     2  usermain.o(i.my_printf_null)
-    on_animation_play_end                    0x08004945   Thumb Code    34  ui_context.o(i.on_animation_play_end)
-    on_button_touch_event                    0x0800496d   Thumb Code    38  ui_context.o(i.on_button_touch_event)
-    on_page_open                             0x08004999   Thumb Code    30  ui_context.o(i.on_page_open)
-    on_progress_changed                      0x080049bd   Thumb Code    38  ui_context.o(i.on_progress_changed)
-    on_timer                                 0x080049e9   Thumb Code    38  ui_context.o(i.on_timer)
-    pKKFrMQUHba                              0x08004a15   Thumb Code   242  resource.o(i.pKKFrMQUHba)
-    readData                                 0x08004bd9   Thumb Code   566  serialflash.o(i.readData)
-    readDataDMA                              0x08004e25   Thumb Code   430  serialflash.o(i.readDataDMA)
-    readDeviceId                             0x08004ff9   Thumb Code   216  serialflash.o(i.readDeviceId)
-    readoutBMPHead                           0x080050dd   Thumb Code    14  gfx.o(i.readoutBMPHead)
-    readoutDMAInfo                           0x080050ed   Thumb Code   194  gfx.o(i.readoutDMAInfo)
-    rect_intersect                           0x080051c5   Thumb Code   122  rect.o(i.rect_intersect)
-    resource_read                            0x08005241   Thumb Code    76  resource.o(i.resource_read)
-    resource_readFromDMA                     0x08005291   Thumb Code    68  resource.o(i.resource_readFromDMA)
-    resource_waitDMAEnd                      0x080052d9   Thumb Code    12  resource.o(i.resource_waitDMAEnd)
-    t10XvwH7qRu                              0x080052e9   Thumb Code     2  resource.o(i.t10XvwH7qRu)
-    timer_check                              0x080052ed   Thumb Code    56  sdl_timer.o(i.timer_check)
-    timer_deinit                             0x08005331   Thumb Code     2  sdl_timer.o(i.timer_deinit)
-    timer_init                               0x08005335   Thumb Code    20  sdl_timer.o(i.timer_init)
-    ui_main_on_animation_play_end            0x08005531   Thumb Code     2  main_1.o(i.ui_main_on_animation_play_end)
-    ui_main_on_button_touch_event            0x08005533   Thumb Code     2  main_1.o(i.ui_main_on_button_touch_event)
-    ui_main_on_page_open                     0x08005535   Thumb Code     2  main_1.o(i.ui_main_on_page_open)
-    ui_main_on_progress_changed              0x08005537   Thumb Code     2  main_1.o(i.ui_main_on_progress_changed)
-    ui_main_on_timer                         0x08005539   Thumb Code     2  main_1.o(i.ui_main_on_timer)
-    user_init                                0x0800553d   Thumb Code    90  usermain.o(i.user_init)
-    user_loop                                0x080055b5   Thumb Code     8  usermain.o(i.user_loop)
-    video_deinit                             0x080055bd   Thumb Code     2  video.o(i.video_deinit)
-    video_flip                               0x080055bf   Thumb Code     2  video.o(i.video_flip)
-    video_init                               0x080055c1   Thumb Code   924  video.o(i.video_init)
-    waitDmaSendEnd                           0x0800595d   Thumb Code     2  gfx.o(i.waitDmaSendEnd)
-    xmyYUhnoR49                              0x08005961   Thumb Code    32  sha1.o(i.xmyYUhnoR49)
-    AHBPrescTable                            0x0800598c   Data          64  system_py32f031.o(.constdata)
-    APBPrescTable                            0x080059cc   Data          32  system_py32f031.o(.constdata)
-    HSIFreqTable                             0x080059ec   Data          32  system_py32f031.o(.constdata)
-    addr128MB                                0x08005a38   Data           4  serialflash.o(.constdata)
-    m_flash                                  0x08005a3c   Data          24  serialflash.o(.constdata)
-    cbs                                      0x08005a88   Data          60  usermain.o(.constdata)
-    mem_buff_conunt                          0x08005ac4   Data           4  usermain.o(.constdata)
-    g_gfx_op                                 0x08005ad4   Data          16  gfx.o(.constdata)
-    Region$$Table$$Base                      0x08005ae4   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08005b04   Number         0  anon$$obj.o(Region$$Table)
+    APP_ADC_Init                             0x080002cd   Thumb Code   144  app_adc.o(i.APP_ADC_Init)
+    APP_ErrorHandler                         0x08000371   Thumb Code     4  main.o(i.APP_ErrorHandler)
+    APP_I2C_Init                             0x08000375   Thumb Code   264  app_i2c.o(i.APP_I2C_Init)
+    DMA1_Channel2_3_IRQHandler               0x08000521   Thumb Code     8  py32f031_it.o(i.DMA1_Channel2_3_IRQHandler)
+    DataReader_DMACallback                   0x08000529   Thumb Code   204  serialflash.o(i.DataReader_DMACallback)
+    EXTI2_3_IRQHandler                       0x0800060d   Thumb Code    10  key_app.o(i.EXTI2_3_IRQHandler)
+    HAL_ADC_Calibration_Start                0x08000665   Thumb Code   158  py32f031_hal_adc.o(i.HAL_ADC_Calibration_Start)
+    HAL_ADC_Init                             0x08000705   Thumb Code   326  py32f031_hal_adc.o(i.HAL_ADC_Init)
+    HAL_ADC_MspInit                          0x08000855   Thumb Code   152  app_adc.o(i.HAL_ADC_MspInit)
+    HAL_DMA_ChannelMap                       0x080008f9   Thumb Code    80  py32f031_hal_dma.o(i.HAL_DMA_ChannelMap)
+    HAL_DMA_Init                             0x08000955   Thumb Code   102  py32f031_hal_dma.o(i.HAL_DMA_Init)
+    HAL_Delay                                0x080009c5   Thumb Code    38  py32f031_hal.o(i.HAL_Delay)
+    HAL_GPIO_EXTI_Callback                   0x080009f1   Thumb Code    54  key_app.o(i.HAL_GPIO_EXTI_Callback)
+    HAL_GPIO_EXTI_IRQHandler                 0x08000a31   Thumb Code    26  py32f031_hal_gpio.o(i.HAL_GPIO_EXTI_IRQHandler)
+    HAL_GPIO_Init                            0x08000a51   Thumb Code   428  py32f031_hal_gpio.o(i.HAL_GPIO_Init)
+    HAL_GPIO_WritePin                        0x08000c05   Thumb Code    12  py32f031_hal_gpio.o(i.HAL_GPIO_WritePin)
+    HAL_GetTick                              0x08000c11   Thumb Code     6  py32f031_hal.o(i.HAL_GetTick)
+    HAL_I2C_Init                             0x08000c1d   Thumb Code   676  py32f031_hal_i2c.o(i.HAL_I2C_Init)
+    HAL_I2C_MspInit                          0x08000edd   Thumb Code   112  app_i2c.o(i.HAL_I2C_MspInit)
+    HAL_IncTick                              0x08000f59   Thumb Code    16  py32f031_hal.o(i.HAL_IncTick)
+    HAL_Init                                 0x08000f71   Thumb Code    26  py32f031_hal.o(i.HAL_Init)
+    HAL_InitTick                             0x08000f8d   Thumb Code    82  py32f031_hal.o(i.HAL_InitTick)
+    HAL_MspInit                              0x08000fed   Thumb Code    64  py32f031_hal_msp.o(i.HAL_MspInit)
+    HAL_NVIC_EnableIRQ                       0x08001031   Thumb Code    30  py32f031_hal_cortex.o(i.HAL_NVIC_EnableIRQ)
+    HAL_NVIC_SetPriority                     0x08001055   Thumb Code    18  py32f031_hal_cortex.o(i.HAL_NVIC_SetPriority)
+    HAL_RCC_ClockConfig                      0x08001069   Thumb Code   442  py32f031_hal_rcc.o(i.HAL_RCC_ClockConfig)
+    HAL_RCC_GetHCLKFreq                      0x0800123d   Thumb Code     6  py32f031_hal_rcc.o(i.HAL_RCC_GetHCLKFreq)
+    HAL_RCC_GetPCLK1Freq                     0x08001249   Thumb Code    32  py32f031_hal_rcc.o(i.HAL_RCC_GetPCLK1Freq)
+    HAL_RCC_GetSysClockFreq                  0x08001271   Thumb Code   238  py32f031_hal_rcc.o(i.HAL_RCC_GetSysClockFreq)
+    HAL_RCC_OscConfig                        0x0800136d   Thumb Code  1498  py32f031_hal_rcc.o(i.HAL_RCC_OscConfig)
+    HAL_SPI_DeInit                           0x08001955   Thumb Code    58  py32f031_hal_spi.o(i.HAL_SPI_DeInit)
+    HAL_SPI_Init                             0x0800198f   Thumb Code   210  py32f031_hal_spi.o(i.HAL_SPI_Init)
+    HAL_SPI_MspDeInit                        0x08001a61   Thumb Code     2  py32f031_hal_spi.o(i.HAL_SPI_MspDeInit)
+    HAL_SPI_MspInit                          0x08001a63   Thumb Code     2  py32f031_hal_spi.o(i.HAL_SPI_MspInit)
+    HAL_SYSTICK_Config                       0x08001a65   Thumb Code    46  py32f031_hal_cortex.o(i.HAL_SYSTICK_Config)
+    HardFault_Handler                        0x08001a9d   Thumb Code     4  py32f031_it.o(i.HardFault_Handler)
+    KEY_APP_Init                             0x08001aa1   Thumb Code   106  key_app.o(i.KEY_APP_Init)
+    LCD_WR_DATA                              0x08001d4d   Thumb Code    76  video.o(i.LCD_WR_DATA)
+    LCD_WR_REG                               0x08001e21   Thumb Code    78  video.o(i.LCD_WR_REG)
+    LcdDMASend                               0x08002005   Thumb Code    30  gfx.o(i.LcdDMASend)
+    NMI_Handler                              0x08002119   Thumb Code     2  py32f031_it.o(i.NMI_Handler)
+    PendSV_Handler                           0x08002339   Thumb Code     2  py32f031_it.o(i.PendSV_Handler)
+    SHA1Transform                            0x08002359   Thumb Code  5686  sha1.o(i.SHA1Transform)
+    SVC_Handler                              0x08003995   Thumb Code     2  py32f031_it.o(i.SVC_Handler)
+    SerialFlash_IsReceivingData              0x08003999   Thumb Code     6  serialflash.o(i.SerialFlash_IsReceivingData)
+    SerialFlash_WaitForReceiveDone           0x080039a5   Thumb Code   140  serialflash.o(i.SerialFlash_WaitForReceiveDone)
+    SysTick_Handler                          0x08003a49   Thumb Code     8  py32f031_it.o(i.SysTick_Handler)
+    SystemInit                               0x08003a51   Thumb Code    32  system_py32f031.o(i.SystemInit)
+    __0printf$5                              0x08003b61   Thumb Code    24  printf5.o(i.__0printf$5)
+    __1printf$5                              0x08003b61   Thumb Code     0  printf5.o(i.__0printf$5)
+    __2printf                                0x08003b61   Thumb Code     0  printf5.o(i.__0printf$5)
+    __0sprintf$5                             0x08003b81   Thumb Code    36  printf5.o(i.__0sprintf$5)
+    __1sprintf$5                             0x08003b81   Thumb Code     0  printf5.o(i.__0sprintf$5)
+    __2sprintf                               0x08003b81   Thumb Code     0  printf5.o(i.__0sprintf$5)
+    __fill_bmp_16bp_alpha                    0x08003c21   Thumb Code   380  gfx.o(i.__fill_bmp_16bp_alpha)
+    __fill_bmp_newRegion_16bp                0x08003da9   Thumb Code   262  gfx.o(i.__fill_bmp_newRegion_16bp)
+    __readoutBMPHead                         0x08003ee5   Thumb Code   176  gfx.o(i.__readoutBMPHead)
+    __scatterload_copy                       0x08003fa9   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08003fb7   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08003fb9   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    e5J6QCXqR2XLAN                           0x08004373   Thumb Code   118  sha1.o(i.e5J6QCXqR2XLAN)
+    event_deinit                             0x080043e9   Thumb Code     2  sdl_event.o(i.event_deinit)
+    event_init                               0x080043eb   Thumb Code     4  sdl_event.o(i.event_init)
+    event_poll                               0x080043ef   Thumb Code     4  sdl_event.o(i.event_poll)
+    fly_flash_init                           0x080043f3   Thumb Code     8  serialflash.o(i.fly_flash_init)
+    fputc                                    0x080043fb   Thumb Code    18  fputc.o(i.fputc)
+    fy_flash_dmainit                         0x0800440d   Thumb Code     2  serialflash.o(i.fy_flash_dmainit)
+    fy_flash_isreceiveing                    0x0800440f   Thumb Code     8  serialflash.o(i.fy_flash_isreceiveing)
+    fy_flash_read                            0x08004417   Thumb Code    28  serialflash.o(i.fy_flash_read)
+    fy_flash_readdma                         0x08004433   Thumb Code    28  serialflash.o(i.fy_flash_readdma)
+    fy_flash_readid                          0x0800444f   Thumb Code     8  serialflash.o(i.fy_flash_readid)
+    fy_flash_waitreceive_done                0x08004457   Thumb Code     8  serialflash.o(i.fy_flash_waitreceive_done)
+    fy_mem_alloc                             0x08004461   Thumb Code    68  fy_mem.o(i.fy_mem_alloc)
+    fy_mem_defrag                            0x080044c5   Thumb Code   124  fy_mem.o(i.fy_mem_defrag)
+    fy_mem_free                              0x08004541   Thumb Code   120  fy_mem.o(i.fy_mem_free)
+    fy_mem_init                              0x080045bd   Thumb Code    58  fy_mem.o(i.fy_mem_init)
+    gui_context_get_current_page             0x08004605   Thumb Code     6  guicontext.o(i.gui_context_get_current_page)
+    gui_context_init                         0x08004611   Thumb Code   348  guicontext.o(i.gui_context_init)
+    gui_context_setgpio_flashcs              0x0800490d   Thumb Code    10  guicontext.o(i.gui_context_setgpio_flashcs)
+    gui_context_setgpio_tftcs                0x08004921   Thumb Code    10  guicontext.o(i.gui_context_setgpio_tftcs)
+    gui_context_setgpio_tftdc                0x08004935   Thumb Code    10  guicontext.o(i.gui_context_setgpio_tftdc)
+    gui_context_setspi_flash                 0x08004949   Thumb Code     6  guicontext.o(i.gui_context_setspi_flash)
+    gui_context_setspi_tft                   0x08004955   Thumb Code     6  guicontext.o(i.gui_context_setspi_tft)
+    hook_uiupdateLoop                        0x08004961   Thumb Code     2  gfx.o(i.hook_uiupdateLoop)
+    lGOfqKnANZ_                              0x08004965   Thumb Code  1850  gfx.o(i.lGOfqKnANZ_)
+    main                                     0x080050b1   Thumb Code    20  main.o(i.main)
+    message_enqueue                          0x080050c5   Thumb Code    54  message.o(i.message_enqueue)
+    message_init                             0x08005101   Thumb Code    16  message.o(i.message_init)
+    mw9VZnDHubl3                             0x08005115   Thumb Code   152  sha1.o(i.mw9VZnDHubl3)
+    my_printf_null                           0x080051ad   Thumb Code     2  usermain.o(i.my_printf_null)
+    on_animation_play_end                    0x080051b1   Thumb Code    34  ui_context.o(i.on_animation_play_end)
+    on_button_touch_event                    0x080051d9   Thumb Code    38  ui_context.o(i.on_button_touch_event)
+    on_page_open                             0x08005205   Thumb Code    30  ui_context.o(i.on_page_open)
+    on_progress_changed                      0x08005229   Thumb Code    38  ui_context.o(i.on_progress_changed)
+    on_timer                                 0x08005255   Thumb Code    38  ui_context.o(i.on_timer)
+    pKKFrMQUHba                              0x08005281   Thumb Code   242  resource.o(i.pKKFrMQUHba)
+    readData                                 0x08005445   Thumb Code   566  serialflash.o(i.readData)
+    readDataDMA                              0x08005691   Thumb Code   430  serialflash.o(i.readDataDMA)
+    readDeviceId                             0x08005865   Thumb Code   216  serialflash.o(i.readDeviceId)
+    readoutBMPHead                           0x08005949   Thumb Code    14  gfx.o(i.readoutBMPHead)
+    readoutDMAInfo                           0x08005959   Thumb Code   194  gfx.o(i.readoutDMAInfo)
+    rect_intersect                           0x08005a31   Thumb Code   122  rect.o(i.rect_intersect)
+    resource_read                            0x08005aad   Thumb Code    76  resource.o(i.resource_read)
+    resource_readFromDMA                     0x08005afd   Thumb Code    68  resource.o(i.resource_readFromDMA)
+    resource_waitDMAEnd                      0x08005b45   Thumb Code    12  resource.o(i.resource_waitDMAEnd)
+    t10XvwH7qRu                              0x08005b55   Thumb Code     2  resource.o(i.t10XvwH7qRu)
+    timer_check                              0x08005b59   Thumb Code    56  sdl_timer.o(i.timer_check)
+    timer_deinit                             0x08005b9d   Thumb Code     2  sdl_timer.o(i.timer_deinit)
+    timer_init                               0x08005ba1   Thumb Code    20  sdl_timer.o(i.timer_init)
+    ui_main_on_animation_play_end            0x08005c01   Thumb Code     2  main_1.o(i.ui_main_on_animation_play_end)
+    ui_main_on_button_touch_event            0x08005c03   Thumb Code     2  main_1.o(i.ui_main_on_button_touch_event)
+    ui_main_on_page_open                     0x08005c05   Thumb Code     2  main_1.o(i.ui_main_on_page_open)
+    ui_main_on_progress_changed              0x08005c07   Thumb Code     2  main_1.o(i.ui_main_on_progress_changed)
+    ui_main_on_timer                         0x08005c09   Thumb Code     2  main_1.o(i.ui_main_on_timer)
+    user_init                                0x08005c0d   Thumb Code   102  usermain.o(i.user_init)
+    user_loop                                0x08005c91   Thumb Code    94  usermain.o(i.user_loop)
+    video_deinit                             0x08005d05   Thumb Code     2  video.o(i.video_deinit)
+    video_flip                               0x08005d07   Thumb Code     2  video.o(i.video_flip)
+    video_init                               0x08005d09   Thumb Code   924  video.o(i.video_init)
+    waitDmaSendEnd                           0x080060a5   Thumb Code     2  gfx.o(i.waitDmaSendEnd)
+    xmyYUhnoR49                              0x080060a9   Thumb Code    32  sha1.o(i.xmyYUhnoR49)
+    AHBPrescTable                            0x080060d4   Data          64  system_py32f031.o(.constdata)
+    APBPrescTable                            0x08006114   Data          32  system_py32f031.o(.constdata)
+    HSIFreqTable                             0x08006134   Data          32  system_py32f031.o(.constdata)
+    addr128MB                                0x08006180   Data           4  serialflash.o(.constdata)
+    m_flash                                  0x08006184   Data          24  serialflash.o(.constdata)
+    cbs                                      0x080061d0   Data          60  usermain.o(.constdata)
+    mem_buff_conunt                          0x0800620c   Data           4  usermain.o(.constdata)
+    g_gfx_op                                 0x0800621c   Data          16  gfx.o(.constdata)
+    Region$$Table$$Base                      0x0800622c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0800624c   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_py32f031.o(.data)
     uwTick                                   0x20000004   Data           4  py32f031_hal.o(.data)
     uwTickPrio                               0x20000008   Data           4  py32f031_hal.o(.data)
@@ -2583,38 +2652,41 @@ Image Symbol Table
     Array_BOARD_NUMBER                       0x200000cf   Data          11  usermain.o(.data)
     sign                                     0x200000da   Data           1  usermain.o(.data)
     flash_id                                 0x200000dc   Data           4  usermain.o(.data)
-    g_key_ui_mode                            0x200000ec   Data           1  key_app.o(.data)
-    TFTCS_GPIO                               0x200000f4   Data           4  guicontext.o(.data)
-    TFTDC_GPIO                               0x200000f8   Data           4  guicontext.o(.data)
-    FLASHCS_GPIO                             0x200000fc   Data           4  guicontext.o(.data)
-    FlashSPI                                 0x20000100   Data           4  guicontext.o(.data)
-    LcdSPI                                   0x20000104   Data           4  guicontext.o(.data)
-    TFTCS_PIN                                0x20000108   Data           2  guicontext.o(.data)
-    TFTDC_PIN                                0x2000010a   Data           2  guicontext.o(.data)
-    FLASHCS_PIN                              0x2000010c   Data           2  guicontext.o(.data)
-    x200000C                                 0x2000010f   Data           1  guicontext.o(.data)
-    bRefreshAllWideget                       0x20000118   Data           1  guicontext.o(.data)
-    uihooktimer                              0x20000124   Data           1  gfx.o(.data)
-    colorid                                  0x20000128   Data           4  gfx.o(.data)
-    swappage                                 0x2000012c   Data           1  gfx.o(.data)
-    readoutsize                              0x20000130   Data           4  gfx.o(.data)
-    readoutstatus                            0x20000134   Data           1  gfx.o(.data)
-    preadout                                 0x20000138   Data           4  gfx.o(.data)
-    winxoffset                               0x20000140   Data           2  gfx.o(.data)
-    winyoffset                               0x20000142   Data           2  gfx.o(.data)
-    tlqXvwH7qRu                              0x20000150   Data           4  resource.o(.data)
-    __stdout                                 0x20000154   Data           4  stdout.o(.data)
-    SpiLcdHandle                             0x20000158   Data          88  video.o(.bss)
-    FlashSpiHandle                           0x200001b0   Data          88  serialflash.o(.bss)
-    HdmaCh2                                  0x20000208   Data          68  serialflash.o(.bss)
-    HdmaCh3                                  0x2000024c   Data          68  serialflash.o(.bss)
-    _s_mem_buf                               0x20000290   Data        3072  usermain.o(.bss)
-    g_user_cb                                0x20000e90   Data          60  guicontext.o(.bss)
-    g_video_info                             0x20000ecc   Data          12  guicontext.o(.bss)
-    m_user_flash                             0x20000ed8   Data          24  guicontext.o(.bss)
-    colortab                                 0x20000ef0   Data         512  gfx.o(.bss)
-    readout                                  0x200010f0   Data         516  gfx.o(.bss)
-    __initial_sp                             0x20001578   Data           0  startup_py32f031xx.o(STACK)
+    sign1                                    0x200000e0   Data           2  usermain.o(.data)
+    g_key_ui_mode                            0x200000fc   Data           1  key_app.o(.data)
+    TFTCS_GPIO                               0x20000104   Data           4  guicontext.o(.data)
+    TFTDC_GPIO                               0x20000108   Data           4  guicontext.o(.data)
+    FLASHCS_GPIO                             0x2000010c   Data           4  guicontext.o(.data)
+    FlashSPI                                 0x20000110   Data           4  guicontext.o(.data)
+    LcdSPI                                   0x20000114   Data           4  guicontext.o(.data)
+    TFTCS_PIN                                0x20000118   Data           2  guicontext.o(.data)
+    TFTDC_PIN                                0x2000011a   Data           2  guicontext.o(.data)
+    FLASHCS_PIN                              0x2000011c   Data           2  guicontext.o(.data)
+    x200000C                                 0x2000011f   Data           1  guicontext.o(.data)
+    bRefreshAllWideget                       0x20000128   Data           1  guicontext.o(.data)
+    uihooktimer                              0x20000134   Data           1  gfx.o(.data)
+    colorid                                  0x20000138   Data           4  gfx.o(.data)
+    swappage                                 0x2000013c   Data           1  gfx.o(.data)
+    readoutsize                              0x20000140   Data           4  gfx.o(.data)
+    readoutstatus                            0x20000144   Data           1  gfx.o(.data)
+    preadout                                 0x20000148   Data           4  gfx.o(.data)
+    winxoffset                               0x20000150   Data           2  gfx.o(.data)
+    winyoffset                               0x20000152   Data           2  gfx.o(.data)
+    tlqXvwH7qRu                              0x20000160   Data           4  resource.o(.data)
+    __stdout                                 0x20000164   Data           4  stdout.o(.data)
+    SpiLcdHandle                             0x20000168   Data          88  video.o(.bss)
+    FlashSpiHandle                           0x200001c0   Data          88  serialflash.o(.bss)
+    HdmaCh2                                  0x20000218   Data          68  serialflash.o(.bss)
+    HdmaCh3                                  0x2000025c   Data          68  serialflash.o(.bss)
+    _s_mem_buf                               0x200002a0   Data        3072  usermain.o(.bss)
+    g_app_adc_data                           0x20000ea0   Data          32  app_adc.o(.bss)
+    g_app_i2c_data                           0x20000efc   Data          28  app_i2c.o(.bss)
+    g_user_cb                                0x20000fcc   Data          60  guicontext.o(.bss)
+    g_video_info                             0x20001008   Data          12  guicontext.o(.bss)
+    m_user_flash                             0x20001014   Data          24  guicontext.o(.bss)
+    colortab                                 0x2000102c   Data         512  gfx.o(.bss)
+    readout                                  0x2000122c   Data         516  gfx.o(.bss)
+    __initial_sp                             0x200016b0   Data           0  startup_py32f031xx.o(STACK)
 
 
 
@@ -2624,200 +2696,208 @@ Memory Map of the image
 
   Image Entry point : 0x080000c1
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00005c5c, Max: 0x00010000, ABSOLUTE, COMPRESSED[0x00005bd4])
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000063b4, Max: 0x00010000, ABSOLUTE, COMPRESSED[0x0000631c])
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00005b04, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0000624c, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000c0   Data   RO            3    RESET               startup_py32f031xx.o
-    0x080000c0   0x080000c0   0x00000000   Code   RO         3516  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
-    0x080000c0   0x080000c0   0x00000004   Code   RO         3826    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
-    0x080000c4   0x080000c4   0x00000004   Code   RO         3829    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         3831    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         3833    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
-    0x080000c8   0x080000c8   0x00000008   Code   RO         3834    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
-    0x080000d0   0x080000d0   0x00000004   Code   RO         3841    .ARM.Collect$$$$0000000E  mc_p.l(entry12b.o)
-    0x080000d4   0x080000d4   0x00000000   Code   RO         3836    .ARM.Collect$$$$0000000F  mc_p.l(entry10a.o)
-    0x080000d4   0x080000d4   0x00000000   Code   RO         3838    .ARM.Collect$$$$00000011  mc_p.l(entry11a.o)
-    0x080000d4   0x080000d4   0x00000004   Code   RO         3827    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
+    0x080000c0   0x080000c0   0x00000000   Code   RO         3600  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
+    0x080000c0   0x080000c0   0x00000004   Code   RO         3910    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
+    0x080000c4   0x080000c4   0x00000004   Code   RO         3913    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         3915    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         3917    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
+    0x080000c8   0x080000c8   0x00000008   Code   RO         3918    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
+    0x080000d0   0x080000d0   0x00000004   Code   RO         3925    .ARM.Collect$$$$0000000E  mc_p.l(entry12b.o)
+    0x080000d4   0x080000d4   0x00000000   Code   RO         3920    .ARM.Collect$$$$0000000F  mc_p.l(entry10a.o)
+    0x080000d4   0x080000d4   0x00000000   Code   RO         3922    .ARM.Collect$$$$00000011  mc_p.l(entry11a.o)
+    0x080000d4   0x080000d4   0x00000004   Code   RO         3911    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
     0x080000d8   0x080000d8   0x0000001c   Code   RO            4    .text               startup_py32f031xx.o
-    0x080000f4   0x080000f4   0x0000002c   Code   RO         3519    .text               mc_p.l(uidiv.o)
-    0x08000120   0x08000120   0x00000028   Code   RO         3521    .text               mc_p.l(idiv.o)
-    0x08000148   0x08000148   0x00000024   Code   RO         3523    .text               mc_p.l(memcpya.o)
-    0x0800016c   0x0800016c   0x00000024   Code   RO         3525    .text               mc_p.l(memseta.o)
-    0x08000190   0x08000190   0x0000000e   Code   RO         3527    .text               mc_p.l(strlen.o)
-    0x0800019e   0x0800019e   0x0000001a   Code   RO         3529    .text               mc_p.l(memcmp.o)
-    0x080001b8   0x080001b8   0x00000014   Code   RO         3824    .text               mc_p.l(uread4.o)
-    0x080001cc   0x080001cc   0x00000060   Code   RO         3845    .text               mc_p.l(uldiv.o)
-    0x0800022c   0x0800022c   0x00000024   Code   RO         3860    .text               mc_p.l(init.o)
-    0x08000250   0x08000250   0x00000000   Code   RO         3862    .text               mc_p.l(semi.o)
-    0x08000250   0x08000250   0x00000020   Code   RO         3863    .text               mc_p.l(llshl.o)
-    0x08000270   0x08000270   0x00000022   Code   RO         3865    .text               mc_p.l(llushr.o)
-    0x08000292   0x08000292   0x00000000   Code   RO         3869    .text               mc_p.l(iusesemip.o)
-    0x08000292   0x08000292   0x0000003a   Code   RO         3882    .text               mc_p.l(__dczerorl.o)
-    0x080002cc   0x080002cc   0x00000004   Code   RO          121    i.APP_ErrorHandler  main.o
-    0x080002d0   0x080002d0   0x0000007c   Code   RO          122    i.APP_SystemClockConfig  main.o
-    0x0800034c   0x0800034c   0x00000008   Code   RO          183    i.DMA1_Channel2_3_IRQHandler  py32f031_it.o
-    0x08000354   0x08000354   0x000000e4   Code   RO         2538    i.DataReader_DMACallback  serialflash.o
-    0x08000438   0x08000438   0x0000000a   Code   RO         3130    i.EXTI2_3_IRQHandler  key_app.o
-    0x08000442   0x08000442   0x0000004e   Code   RO         3415    i.FyG6GBeJ0lVg      PY031_FlyThingslib.lib(resource.o)
-    0x08000490   0x08000490   0x0000005c   Code   RO          754    i.HAL_DMA_ChannelMap  py32f031_hal_dma.o
-    0x080004ec   0x080004ec   0x00000070   Code   RO          759    i.HAL_DMA_Init      py32f031_hal_dma.o
-    0x0800055c   0x0800055c   0x0000002c   Code   RO          242    i.HAL_Delay         py32f031_hal.o
-    0x08000588   0x08000588   0x00000030   Code   RO         3131    i.HAL_GPIO_EXTI_Callback  key_app.o
-    0x080005b8   0x080005b8   0x00000020   Code   RO          691    i.HAL_GPIO_EXTI_IRQHandler  py32f031_hal_gpio.o
-    0x080005d8   0x080005d8   0x000001b4   Code   RO          692    i.HAL_GPIO_Init     py32f031_hal_gpio.o
-    0x0800078c   0x0800078c   0x0000000c   Code   RO          696    i.HAL_GPIO_WritePin  py32f031_hal_gpio.o
-    0x08000798   0x08000798   0x0000000c   Code   RO          245    i.HAL_GetTick       py32f031_hal.o
-    0x080007a4   0x080007a4   0x00000018   Code   RO          251    i.HAL_IncTick       py32f031_hal.o
-    0x080007bc   0x080007bc   0x0000001a   Code   RO          252    i.HAL_Init          py32f031_hal.o
-    0x080007d6   0x080007d6   0x00000002   PAD
-    0x080007d8   0x080007d8   0x00000060   Code   RO          253    i.HAL_InitTick      py32f031_hal.o
-    0x08000838   0x08000838   0x00000044   Code   RO          163    i.HAL_MspInit       py32f031_hal_msp.o
-    0x0800087c   0x0800087c   0x00000024   Code   RO         1292    i.HAL_NVIC_EnableIRQ  py32f031_hal_cortex.o
-    0x080008a0   0x080008a0   0x00000012   Code   RO         1296    i.HAL_NVIC_SetPriority  py32f031_hal_cortex.o
-    0x080008b2   0x080008b2   0x00000002   PAD
-    0x080008b4   0x080008b4   0x000001d4   Code   RO          534    i.HAL_RCC_ClockConfig  py32f031_hal_rcc.o
-    0x08000a88   0x08000a88   0x000000fc   Code   RO          543    i.HAL_RCC_GetSysClockFreq  py32f031_hal_rcc.o
-    0x08000b84   0x08000b84   0x000005e8   Code   RO          547    i.HAL_RCC_OscConfig  py32f031_hal_rcc.o
-    0x0800116c   0x0800116c   0x0000003a   Code   RO         1390    i.HAL_SPI_DeInit    py32f031_hal_spi.o
-    0x080011a6   0x080011a6   0x000000d2   Code   RO         1395    i.HAL_SPI_Init      py32f031_hal_spi.o
-    0x08001278   0x08001278   0x00000002   Code   RO         1396    i.HAL_SPI_MspDeInit  py32f031_hal_spi.o
-    0x0800127a   0x0800127a   0x00000002   Code   RO         1397    i.HAL_SPI_MspInit   py32f031_hal_spi.o
-    0x0800127c   0x0800127c   0x00000038   Code   RO         1300    i.HAL_SYSTICK_Config  py32f031_hal_cortex.o
-    0x080012b4   0x080012b4   0x00000004   Code   RO          184    i.HardFault_Handler  py32f031_it.o
-    0x080012b8   0x080012b8   0x0000007c   Code   RO         2418    i.LCD_SPI_DMA_Init  video.o
-    0x08001334   0x08001334   0x000001ac   Code   RO         3245    i.LCD_Set_Window    PY031_FlyThingslib.lib(gfx.o)
-    0x080014e0   0x080014e0   0x00000050   Code   RO         2419    i.LCD_WR_DATA       video.o
-    0x08001530   0x08001530   0x00000084   Code   RO         3247    i.LCD_WR_DATA16     PY031_FlyThingslib.lib(gfx.o)
-    0x080015b4   0x080015b4   0x00000054   Code   RO         2421    i.LCD_WR_REG        video.o
-    0x08001608   0x08001608   0x0000005c   Code   RO         3248    i.LCD_WR_REG        PY031_FlyThingslib.lib(gfx.o)
-    0x08001664   0x08001664   0x0000008c   Code   RO         3249    i.LCD_endWriteMutileData  PY031_FlyThingslib.lib(gfx.o)
-    0x080016f0   0x080016f0   0x000000a8   Code   RO         3250    i.LCD_startWriteMutileData  PY031_FlyThingslib.lib(gfx.o)
-    0x08001798   0x08001798   0x00000024   Code   RO         3251    i.LcdDMASend        PY031_FlyThingslib.lib(gfx.o)
-    0x080017bc   0x080017bc   0x000000f0   Code   RO         2422    i.LcdGPIOInit       video.o
-    0x080018ac   0x080018ac   0x00000002   Code   RO          185    i.NMI_Handler       py32f031_it.o
-    0x080018ae   0x080018ae   0x00000002   PAD
-    0x080018b0   0x080018b0   0x000000b0   Code   RO         2984    i.P25QXX_Gpio_Init  usermain.o
-    0x08001960   0x08001960   0x0000016c   Code   RO         2539    i.P25QXX_SPI_DMA_Init  serialflash.o
-    0x08001acc   0x08001acc   0x00000002   Code   RO          186    i.PendSV_Handler    py32f031_it.o
-    0x08001ace   0x08001ace   0x00000002   PAD
-    0x08001ad0   0x08001ad0   0x0000001c   Code   RO          548    i.RCC_GetHSIFreq    py32f031_hal_rcc.o
-    0x08001aec   0x08001aec   0x0000163c   Code   RO         3507    i.SHA1Transform     PY031_FlyThingslib.lib(sha1.o)
-    0x08003128   0x08003128   0x00000002   Code   RO          187    i.SVC_Handler       py32f031_it.o
-    0x0800312a   0x0800312a   0x00000002   PAD
-    0x0800312c   0x0800312c   0x0000000c   Code   RO         2542    i.SerialFlash_IsReceivingData  serialflash.o
-    0x08003138   0x08003138   0x000000a4   Code   RO         2544    i.SerialFlash_WaitForReceiveDone  serialflash.o
-    0x080031dc   0x080031dc   0x00000008   Code   RO          188    i.SysTick_Handler   py32f031_it.o
-    0x080031e4   0x080031e4   0x0000002c   Code   RO           13    i.SystemInit        system_py32f031.o
-    0x08003210   0x08003210   0x0000001c   Code   RO         3252    i.UmF2CSKI1zR       PY031_FlyThingslib.lib(gfx.o)
-    0x0800322c   0x0800322c   0x00000020   Code   RO         3253    i.YYYuV3R1FCn       PY031_FlyThingslib.lib(gfx.o)
-    0x0800324c   0x0800324c   0x0000001c   Code   RO         3416    i.ZPJKw6l0679       PY031_FlyThingslib.lib(resource.o)
-    0x08003268   0x08003268   0x0000001c   Code   RO         3417    i.ZPJKw6l0680       PY031_FlyThingslib.lib(resource.o)
-    0x08003284   0x08003284   0x00000022   Code   RO         3254    i._SDL_draw_pixel   PY031_FlyThingslib.lib(gfx.o)
-    0x080032a6   0x080032a6   0x00000002   PAD
-    0x080032a8   0x080032a8   0x0000004c   Code   RO         3255    i._SDL_fill_rect    PY031_FlyThingslib.lib(gfx.o)
-    0x080032f4   0x080032f4   0x00000020   Code   RO         3668    i.__0printf$5       mc_p.l(printf5.o)
-    0x08003314   0x08003314   0x00000028   Code   RO         3670    i.__0sprintf$5      mc_p.l(printf5.o)
-    0x0800333c   0x0800333c   0x00000078   Code   RO         1302    i.__NVIC_SetPriority  py32f031_hal_cortex.o
-    0x080033b4   0x080033b4   0x00000188   Code   RO         3258    i.__fill_bmp_16bp_alpha  PY031_FlyThingslib.lib(gfx.o)
-    0x0800353c   0x0800353c   0x0000013c   Code   RO         3259    i.__fill_bmp_newRegion_16bp  PY031_FlyThingslib.lib(gfx.o)
-    0x08003678   0x08003678   0x000000c4   Code   RO         3260    i.__readoutBMPHead  PY031_FlyThingslib.lib(gfx.o)
-    0x0800373c   0x0800373c   0x0000000e   Code   RO         3876    i.__scatterload_copy  mc_p.l(handlers.o)
-    0x0800374a   0x0800374a   0x00000002   Code   RO         3877    i.__scatterload_null  mc_p.l(handlers.o)
-    0x0800374c   0x0800374c   0x0000000e   Code   RO         3878    i.__scatterload_zeroinit  mc_p.l(handlers.o)
-    0x0800375a   0x0800375a   0x00000002   Code   RO         3261    i._print_bmp_info   PY031_FlyThingslib.lib(gfx.o)
-    0x0800375c   0x0800375c   0x000002d4   Code   RO         3675    i._printf_core      mc_p.l(printf5.o)
-    0x08003a30   0x08003a30   0x0000000a   Code   RO         3677    i._sputc            mc_p.l(printf5.o)
-    0x08003a3a   0x08003a3a   0x00000032   Code   RO         3307    i.block_alloc       PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003a6c   0x08003a6c   0x0000003c   Code   RO         3308    i.block_get_next    PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003aa8   0x08003aa8   0x0000005e   Code   RO         3309    i.block_trunc       PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003b06   0x08003b06   0x00000076   Code   RO         3508    i.e5J6QCXqR2XLAN    PY031_FlyThingslib.lib(sha1.o)
-    0x08003b7c   0x08003b7c   0x00000002   Code   RO         2369    i.event_deinit      sdl_event.o
-    0x08003b7e   0x08003b7e   0x00000004   Code   RO         2370    i.event_init        sdl_event.o
-    0x08003b82   0x08003b82   0x00000004   Code   RO         2371    i.event_poll        sdl_event.o
-    0x08003b86   0x08003b86   0x00000008   Code   RO         2548    i.fly_flash_init    serialflash.o
-    0x08003b8e   0x08003b8e   0x00000012   Code   RO         3842    i.fputc             mc_p.l(fputc.o)
-    0x08003ba0   0x08003ba0   0x00000002   Code   RO         2549    i.fy_flash_dmainit  serialflash.o
-    0x08003ba2   0x08003ba2   0x00000008   Code   RO         2552    i.fy_flash_isreceiveing  serialflash.o
-    0x08003baa   0x08003baa   0x0000001c   Code   RO         2554    i.fy_flash_read     serialflash.o
-    0x08003bc6   0x08003bc6   0x0000001c   Code   RO         2555    i.fy_flash_readdma  serialflash.o
-    0x08003be2   0x08003be2   0x00000008   Code   RO         2556    i.fy_flash_readid   serialflash.o
-    0x08003bea   0x08003bea   0x00000008   Code   RO         2557    i.fy_flash_waitreceive_done  serialflash.o
-    0x08003bf2   0x08003bf2   0x00000002   PAD
-    0x08003bf4   0x08003bf4   0x00000064   Code   RO         3310    i.fy_mem_alloc      PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003c58   0x08003c58   0x0000007c   Code   RO         3311    i.fy_mem_defrag     PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003cd4   0x08003cd4   0x0000007c   Code   RO         3313    i.fy_mem_free       PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003d50   0x08003d50   0x00000048   Code   RO         3314    i.fy_mem_init       PY031_FlyThingslib.lib(fy_mem.o)
-    0x08003d98   0x08003d98   0x0000000c   Code   RO         3193    i.gui_context_get_current_page  PY031_FlyThingslib.lib(guicontext.o)
-    0x08003da4   0x08003da4   0x000002fc   Code   RO         3194    i.gui_context_init  PY031_FlyThingslib.lib(guicontext.o)
-    0x080040a0   0x080040a0   0x00000014   Code   RO         3200    i.gui_context_setgpio_flashcs  PY031_FlyThingslib.lib(guicontext.o)
-    0x080040b4   0x080040b4   0x00000014   Code   RO         3201    i.gui_context_setgpio_tftcs  PY031_FlyThingslib.lib(guicontext.o)
-    0x080040c8   0x080040c8   0x00000014   Code   RO         3202    i.gui_context_setgpio_tftdc  PY031_FlyThingslib.lib(guicontext.o)
-    0x080040dc   0x080040dc   0x0000000c   Code   RO         3203    i.gui_context_setspi_flash  PY031_FlyThingslib.lib(guicontext.o)
-    0x080040e8   0x080040e8   0x0000000c   Code   RO         3204    i.gui_context_setspi_tft  PY031_FlyThingslib.lib(guicontext.o)
-    0x080040f4   0x080040f4   0x00000002   Code   RO         3265    i.hook_uiupdateLoop  PY031_FlyThingslib.lib(gfx.o)
-    0x080040f6   0x080040f6   0x00000002   PAD
-    0x080040f8   0x080040f8   0x0000074c   Code   RO         3266    i.lGOfqKnANZ_       PY031_FlyThingslib.lib(gfx.o)
-    0x08004844   0x08004844   0x00000014   Code   RO          123    i.main              main.o
-    0x08004858   0x08004858   0x0000003c   Code   RO         3235    i.message_enqueue   PY031_FlyThingslib.lib(message.o)
-    0x08004894   0x08004894   0x00000014   Code   RO         3236    i.message_init      PY031_FlyThingslib.lib(message.o)
-    0x080048a8   0x080048a8   0x00000098   Code   RO         3509    i.mw9VZnDHubl3      PY031_FlyThingslib.lib(sha1.o)
-    0x08004940   0x08004940   0x00000002   Code   RO         2985    i.my_printf_null    usermain.o
-    0x08004942   0x08004942   0x00000002   PAD
-    0x08004944   0x08004944   0x00000028   Code   RO         2768    i.on_animation_play_end  ui_context.o
-    0x0800496c   0x0800496c   0x0000002c   Code   RO         2769    i.on_button_touch_event  ui_context.o
-    0x08004998   0x08004998   0x00000024   Code   RO         2770    i.on_page_open      ui_context.o
-    0x080049bc   0x080049bc   0x0000002c   Code   RO         2771    i.on_progress_changed  ui_context.o
-    0x080049e8   0x080049e8   0x0000002c   Code   RO         2772    i.on_timer          ui_context.o
-    0x08004a14   0x08004a14   0x000001c4   Code   RO         3418    i.pKKFrMQUHba       PY031_FlyThingslib.lib(resource.o)
-    0x08004bd8   0x08004bd8   0x0000024c   Code   RO         2558    i.readData          serialflash.o
-    0x08004e24   0x08004e24   0x000001d4   Code   RO         2559    i.readDataDMA       serialflash.o
-    0x08004ff8   0x08004ff8   0x000000e4   Code   RO         2560    i.readDeviceId      serialflash.o
-    0x080050dc   0x080050dc   0x0000000e   Code   RO         3268    i.readoutBMPHead    PY031_FlyThingslib.lib(gfx.o)
-    0x080050ea   0x080050ea   0x00000002   PAD
-    0x080050ec   0x080050ec   0x000000d8   Code   RO         3269    i.readoutDMAInfo    PY031_FlyThingslib.lib(gfx.o)
-    0x080051c4   0x080051c4   0x0000007a   Code   RO         3329    i.rect_intersect    PY031_FlyThingslib.lib(rect.o)
-    0x0800523e   0x0800523e   0x00000002   PAD
-    0x08005240   0x08005240   0x00000050   Code   RO         3420    i.resource_read     PY031_FlyThingslib.lib(resource.o)
-    0x08005290   0x08005290   0x00000048   Code   RO         3421    i.resource_readFromDMA  PY031_FlyThingslib.lib(resource.o)
-    0x080052d8   0x080052d8   0x00000010   Code   RO         3422    i.resource_waitDMAEnd  PY031_FlyThingslib.lib(resource.o)
-    0x080052e8   0x080052e8   0x00000002   Code   RO         3424    i.t10XvwH7qRu       PY031_FlyThingslib.lib(resource.o)
-    0x080052ea   0x080052ea   0x00000002   PAD
-    0x080052ec   0x080052ec   0x00000044   Code   RO         2503    i.timer_check       sdl_timer.o
-    0x08005330   0x08005330   0x00000002   Code   RO         2504    i.timer_deinit      sdl_timer.o
-    0x08005332   0x08005332   0x00000002   PAD
-    0x08005334   0x08005334   0x0000001c   Code   RO         2505    i.timer_init        sdl_timer.o
-    0x08005350   0x08005350   0x00000054   Code   RO         2986    i.total_page_draw_bg_dynamic  usermain.o
-    0x080053a4   0x080053a4   0x000000b0   Code   RO         2987    i.total_page_draw_number  usermain.o
-    0x08005454   0x08005454   0x00000098   Code   RO         2988    i.total_page_test_task  usermain.o
-    0x080054ec   0x080054ec   0x00000044   Code   RO         3425    i.uQki_ZgP32i       PY031_FlyThingslib.lib(resource.o)
-    0x08005530   0x08005530   0x00000002   Code   RO         2816    i.ui_main_on_animation_play_end  main_1.o
-    0x08005532   0x08005532   0x00000002   Code   RO         2817    i.ui_main_on_button_touch_event  main_1.o
-    0x08005534   0x08005534   0x00000002   Code   RO         2818    i.ui_main_on_page_open  main_1.o
-    0x08005536   0x08005536   0x00000002   Code   RO         2819    i.ui_main_on_progress_changed  main_1.o
-    0x08005538   0x08005538   0x00000002   Code   RO         2820    i.ui_main_on_timer  main_1.o
-    0x0800553a   0x0800553a   0x00000002   PAD
-    0x0800553c   0x0800553c   0x00000078   Code   RO         2989    i.user_init         usermain.o
-    0x080055b4   0x080055b4   0x00000008   Code   RO         2990    i.user_loop         usermain.o
-    0x080055bc   0x080055bc   0x00000002   Code   RO         2423    i.video_deinit      video.o
-    0x080055be   0x080055be   0x00000002   Code   RO         2424    i.video_flip        video.o
-    0x080055c0   0x080055c0   0x0000039c   Code   RO         2425    i.video_init        video.o
-    0x0800595c   0x0800595c   0x00000002   Code   RO         3271    i.waitDmaSendEnd    PY031_FlyThingslib.lib(gfx.o)
-    0x0800595e   0x0800595e   0x00000002   PAD
-    0x08005960   0x08005960   0x0000002c   Code   RO         3510    i.xmyYUhnoR49       PY031_FlyThingslib.lib(sha1.o)
-    0x0800598c   0x0800598c   0x00000080   Data   RO           14    .constdata          system_py32f031.o
-    0x08005a0c   0x08005a0c   0x00000024   Data   RO          549    .constdata          py32f031_hal_rcc.o
-    0x08005a30   0x08005a30   0x00000008   Data   RO         2506    .constdata          sdl_timer.o
-    0x08005a38   0x08005a38   0x0000001c   Data   RO         2567    .constdata          serialflash.o
-    0x08005a54   0x08005a54   0x00000014   Data   RO         2773    .constdata          ui_context.o
-    0x08005a68   0x08005a68   0x0000006c   Data   RO         2992    .constdata          usermain.o
-    0x08005ad4   0x08005ad4   0x00000010   Data   RO         3273    .constdata          PY031_FlyThingslib.lib(gfx.o)
-    0x08005ae4   0x08005ae4   0x00000020   Data   RO         3874    Region$$Table       anon$$obj.o
+    0x080000f4   0x080000f4   0x0000002c   Code   RO         3603    .text               mc_p.l(uidiv.o)
+    0x08000120   0x08000120   0x00000028   Code   RO         3605    .text               mc_p.l(idiv.o)
+    0x08000148   0x08000148   0x00000024   Code   RO         3607    .text               mc_p.l(memcpya.o)
+    0x0800016c   0x0800016c   0x00000024   Code   RO         3609    .text               mc_p.l(memseta.o)
+    0x08000190   0x08000190   0x0000000e   Code   RO         3611    .text               mc_p.l(strlen.o)
+    0x0800019e   0x0800019e   0x0000001a   Code   RO         3613    .text               mc_p.l(memcmp.o)
+    0x080001b8   0x080001b8   0x00000014   Code   RO         3908    .text               mc_p.l(uread4.o)
+    0x080001cc   0x080001cc   0x00000060   Code   RO         3929    .text               mc_p.l(uldiv.o)
+    0x0800022c   0x0800022c   0x00000024   Code   RO         3944    .text               mc_p.l(init.o)
+    0x08000250   0x08000250   0x00000000   Code   RO         3946    .text               mc_p.l(semi.o)
+    0x08000250   0x08000250   0x00000020   Code   RO         3947    .text               mc_p.l(llshl.o)
+    0x08000270   0x08000270   0x00000022   Code   RO         3949    .text               mc_p.l(llushr.o)
+    0x08000292   0x08000292   0x00000000   Code   RO         3953    .text               mc_p.l(iusesemip.o)
+    0x08000292   0x08000292   0x0000003a   Code   RO         3966    .text               mc_p.l(__dczerorl.o)
+    0x080002cc   0x080002cc   0x000000a4   Code   RO         3068    i.APP_ADC_Init      app_adc.o
+    0x08000370   0x08000370   0x00000004   Code   RO          121    i.APP_ErrorHandler  main.o
+    0x08000374   0x08000374   0x00000130   Code   RO         3134    i.APP_I2C_Init      app_i2c.o
+    0x080004a4   0x080004a4   0x0000007c   Code   RO          122    i.APP_SystemClockConfig  main.o
+    0x08000520   0x08000520   0x00000008   Code   RO          183    i.DMA1_Channel2_3_IRQHandler  py32f031_it.o
+    0x08000528   0x08000528   0x000000e4   Code   RO         2538    i.DataReader_DMACallback  serialflash.o
+    0x0800060c   0x0800060c   0x0000000a   Code   RO         3214    i.EXTI2_3_IRQHandler  key_app.o
+    0x08000616   0x08000616   0x0000004e   Code   RO         3499    i.FyG6GBeJ0lVg      PY031_FlyThingslib.lib(resource.o)
+    0x08000664   0x08000664   0x0000009e   Code   RO         1716    i.HAL_ADC_Calibration_Start  py32f031_hal_adc.o
+    0x08000702   0x08000702   0x00000002   PAD
+    0x08000704   0x08000704   0x00000150   Code   RO         1727    i.HAL_ADC_Init      py32f031_hal_adc.o
+    0x08000854   0x08000854   0x000000a4   Code   RO         3071    i.HAL_ADC_MspInit   app_adc.o
+    0x080008f8   0x080008f8   0x0000005c   Code   RO          754    i.HAL_DMA_ChannelMap  py32f031_hal_dma.o
+    0x08000954   0x08000954   0x00000070   Code   RO          759    i.HAL_DMA_Init      py32f031_hal_dma.o
+    0x080009c4   0x080009c4   0x0000002c   Code   RO          242    i.HAL_Delay         py32f031_hal.o
+    0x080009f0   0x080009f0   0x00000040   Code   RO         3215    i.HAL_GPIO_EXTI_Callback  key_app.o
+    0x08000a30   0x08000a30   0x00000020   Code   RO          691    i.HAL_GPIO_EXTI_IRQHandler  py32f031_hal_gpio.o
+    0x08000a50   0x08000a50   0x000001b4   Code   RO          692    i.HAL_GPIO_Init     py32f031_hal_gpio.o
+    0x08000c04   0x08000c04   0x0000000c   Code   RO          696    i.HAL_GPIO_WritePin  py32f031_hal_gpio.o
+    0x08000c10   0x08000c10   0x0000000c   Code   RO          245    i.HAL_GetTick       py32f031_hal.o
+    0x08000c1c   0x08000c1c   0x000002c0   Code   RO         1919    i.HAL_I2C_Init      py32f031_hal_i2c.o
+    0x08000edc   0x08000edc   0x0000007c   Code   RO         3136    i.HAL_I2C_MspInit   app_i2c.o
+    0x08000f58   0x08000f58   0x00000018   Code   RO          251    i.HAL_IncTick       py32f031_hal.o
+    0x08000f70   0x08000f70   0x0000001a   Code   RO          252    i.HAL_Init          py32f031_hal.o
+    0x08000f8a   0x08000f8a   0x00000002   PAD
+    0x08000f8c   0x08000f8c   0x00000060   Code   RO          253    i.HAL_InitTick      py32f031_hal.o
+    0x08000fec   0x08000fec   0x00000044   Code   RO          163    i.HAL_MspInit       py32f031_hal_msp.o
+    0x08001030   0x08001030   0x00000024   Code   RO         1292    i.HAL_NVIC_EnableIRQ  py32f031_hal_cortex.o
+    0x08001054   0x08001054   0x00000012   Code   RO         1296    i.HAL_NVIC_SetPriority  py32f031_hal_cortex.o
+    0x08001066   0x08001066   0x00000002   PAD
+    0x08001068   0x08001068   0x000001d4   Code   RO          534    i.HAL_RCC_ClockConfig  py32f031_hal_rcc.o
+    0x0800123c   0x0800123c   0x0000000c   Code   RO          540    i.HAL_RCC_GetHCLKFreq  py32f031_hal_rcc.o
+    0x08001248   0x08001248   0x00000028   Code   RO          542    i.HAL_RCC_GetPCLK1Freq  py32f031_hal_rcc.o
+    0x08001270   0x08001270   0x000000fc   Code   RO          543    i.HAL_RCC_GetSysClockFreq  py32f031_hal_rcc.o
+    0x0800136c   0x0800136c   0x000005e8   Code   RO          547    i.HAL_RCC_OscConfig  py32f031_hal_rcc.o
+    0x08001954   0x08001954   0x0000003a   Code   RO         1390    i.HAL_SPI_DeInit    py32f031_hal_spi.o
+    0x0800198e   0x0800198e   0x000000d2   Code   RO         1395    i.HAL_SPI_Init      py32f031_hal_spi.o
+    0x08001a60   0x08001a60   0x00000002   Code   RO         1396    i.HAL_SPI_MspDeInit  py32f031_hal_spi.o
+    0x08001a62   0x08001a62   0x00000002   Code   RO         1397    i.HAL_SPI_MspInit   py32f031_hal_spi.o
+    0x08001a64   0x08001a64   0x00000038   Code   RO         1300    i.HAL_SYSTICK_Config  py32f031_hal_cortex.o
+    0x08001a9c   0x08001a9c   0x00000004   Code   RO          184    i.HardFault_Handler  py32f031_it.o
+    0x08001aa0   0x08001aa0   0x00000084   Code   RO         3216    i.KEY_APP_Init      key_app.o
+    0x08001b24   0x08001b24   0x0000007c   Code   RO         2418    i.LCD_SPI_DMA_Init  video.o
+    0x08001ba0   0x08001ba0   0x000001ac   Code   RO         3329    i.LCD_Set_Window    PY031_FlyThingslib.lib(gfx.o)
+    0x08001d4c   0x08001d4c   0x00000050   Code   RO         2419    i.LCD_WR_DATA       video.o
+    0x08001d9c   0x08001d9c   0x00000084   Code   RO         3331    i.LCD_WR_DATA16     PY031_FlyThingslib.lib(gfx.o)
+    0x08001e20   0x08001e20   0x00000054   Code   RO         2421    i.LCD_WR_REG        video.o
+    0x08001e74   0x08001e74   0x0000005c   Code   RO         3332    i.LCD_WR_REG        PY031_FlyThingslib.lib(gfx.o)
+    0x08001ed0   0x08001ed0   0x0000008c   Code   RO         3333    i.LCD_endWriteMutileData  PY031_FlyThingslib.lib(gfx.o)
+    0x08001f5c   0x08001f5c   0x000000a8   Code   RO         3334    i.LCD_startWriteMutileData  PY031_FlyThingslib.lib(gfx.o)
+    0x08002004   0x08002004   0x00000024   Code   RO         3335    i.LcdDMASend        PY031_FlyThingslib.lib(gfx.o)
+    0x08002028   0x08002028   0x000000f0   Code   RO         2422    i.LcdGPIOInit       video.o
+    0x08002118   0x08002118   0x00000002   Code   RO          185    i.NMI_Handler       py32f031_it.o
+    0x0800211a   0x0800211a   0x00000002   PAD
+    0x0800211c   0x0800211c   0x000000b0   Code   RO         2984    i.P25QXX_Gpio_Init  usermain.o
+    0x080021cc   0x080021cc   0x0000016c   Code   RO         2539    i.P25QXX_SPI_DMA_Init  serialflash.o
+    0x08002338   0x08002338   0x00000002   Code   RO          186    i.PendSV_Handler    py32f031_it.o
+    0x0800233a   0x0800233a   0x00000002   PAD
+    0x0800233c   0x0800233c   0x0000001c   Code   RO          548    i.RCC_GetHSIFreq    py32f031_hal_rcc.o
+    0x08002358   0x08002358   0x0000163c   Code   RO         3591    i.SHA1Transform     PY031_FlyThingslib.lib(sha1.o)
+    0x08003994   0x08003994   0x00000002   Code   RO          187    i.SVC_Handler       py32f031_it.o
+    0x08003996   0x08003996   0x00000002   PAD
+    0x08003998   0x08003998   0x0000000c   Code   RO         2542    i.SerialFlash_IsReceivingData  serialflash.o
+    0x080039a4   0x080039a4   0x000000a4   Code   RO         2544    i.SerialFlash_WaitForReceiveDone  serialflash.o
+    0x08003a48   0x08003a48   0x00000008   Code   RO          188    i.SysTick_Handler   py32f031_it.o
+    0x08003a50   0x08003a50   0x0000002c   Code   RO           13    i.SystemInit        system_py32f031.o
+    0x08003a7c   0x08003a7c   0x0000001c   Code   RO         3336    i.UmF2CSKI1zR       PY031_FlyThingslib.lib(gfx.o)
+    0x08003a98   0x08003a98   0x00000020   Code   RO         3337    i.YYYuV3R1FCn       PY031_FlyThingslib.lib(gfx.o)
+    0x08003ab8   0x08003ab8   0x0000001c   Code   RO         3500    i.ZPJKw6l0679       PY031_FlyThingslib.lib(resource.o)
+    0x08003ad4   0x08003ad4   0x0000001c   Code   RO         3501    i.ZPJKw6l0680       PY031_FlyThingslib.lib(resource.o)
+    0x08003af0   0x08003af0   0x00000022   Code   RO         3338    i._SDL_draw_pixel   PY031_FlyThingslib.lib(gfx.o)
+    0x08003b12   0x08003b12   0x00000002   PAD
+    0x08003b14   0x08003b14   0x0000004c   Code   RO         3339    i._SDL_fill_rect    PY031_FlyThingslib.lib(gfx.o)
+    0x08003b60   0x08003b60   0x00000020   Code   RO         3752    i.__0printf$5       mc_p.l(printf5.o)
+    0x08003b80   0x08003b80   0x00000028   Code   RO         3754    i.__0sprintf$5      mc_p.l(printf5.o)
+    0x08003ba8   0x08003ba8   0x00000078   Code   RO         1302    i.__NVIC_SetPriority  py32f031_hal_cortex.o
+    0x08003c20   0x08003c20   0x00000188   Code   RO         3342    i.__fill_bmp_16bp_alpha  PY031_FlyThingslib.lib(gfx.o)
+    0x08003da8   0x08003da8   0x0000013c   Code   RO         3343    i.__fill_bmp_newRegion_16bp  PY031_FlyThingslib.lib(gfx.o)
+    0x08003ee4   0x08003ee4   0x000000c4   Code   RO         3344    i.__readoutBMPHead  PY031_FlyThingslib.lib(gfx.o)
+    0x08003fa8   0x08003fa8   0x0000000e   Code   RO         3960    i.__scatterload_copy  mc_p.l(handlers.o)
+    0x08003fb6   0x08003fb6   0x00000002   Code   RO         3961    i.__scatterload_null  mc_p.l(handlers.o)
+    0x08003fb8   0x08003fb8   0x0000000e   Code   RO         3962    i.__scatterload_zeroinit  mc_p.l(handlers.o)
+    0x08003fc6   0x08003fc6   0x00000002   Code   RO         3345    i._print_bmp_info   PY031_FlyThingslib.lib(gfx.o)
+    0x08003fc8   0x08003fc8   0x000002d4   Code   RO         3759    i._printf_core      mc_p.l(printf5.o)
+    0x0800429c   0x0800429c   0x0000000a   Code   RO         3761    i._sputc            mc_p.l(printf5.o)
+    0x080042a6   0x080042a6   0x00000032   Code   RO         3391    i.block_alloc       PY031_FlyThingslib.lib(fy_mem.o)
+    0x080042d8   0x080042d8   0x0000003c   Code   RO         3392    i.block_get_next    PY031_FlyThingslib.lib(fy_mem.o)
+    0x08004314   0x08004314   0x0000005e   Code   RO         3393    i.block_trunc       PY031_FlyThingslib.lib(fy_mem.o)
+    0x08004372   0x08004372   0x00000076   Code   RO         3592    i.e5J6QCXqR2XLAN    PY031_FlyThingslib.lib(sha1.o)
+    0x080043e8   0x080043e8   0x00000002   Code   RO         2369    i.event_deinit      sdl_event.o
+    0x080043ea   0x080043ea   0x00000004   Code   RO         2370    i.event_init        sdl_event.o
+    0x080043ee   0x080043ee   0x00000004   Code   RO         2371    i.event_poll        sdl_event.o
+    0x080043f2   0x080043f2   0x00000008   Code   RO         2548    i.fly_flash_init    serialflash.o
+    0x080043fa   0x080043fa   0x00000012   Code   RO         3926    i.fputc             mc_p.l(fputc.o)
+    0x0800440c   0x0800440c   0x00000002   Code   RO         2549    i.fy_flash_dmainit  serialflash.o
+    0x0800440e   0x0800440e   0x00000008   Code   RO         2552    i.fy_flash_isreceiveing  serialflash.o
+    0x08004416   0x08004416   0x0000001c   Code   RO         2554    i.fy_flash_read     serialflash.o
+    0x08004432   0x08004432   0x0000001c   Code   RO         2555    i.fy_flash_readdma  serialflash.o
+    0x0800444e   0x0800444e   0x00000008   Code   RO         2556    i.fy_flash_readid   serialflash.o
+    0x08004456   0x08004456   0x00000008   Code   RO         2557    i.fy_flash_waitreceive_done  serialflash.o
+    0x0800445e   0x0800445e   0x00000002   PAD
+    0x08004460   0x08004460   0x00000064   Code   RO         3394    i.fy_mem_alloc      PY031_FlyThingslib.lib(fy_mem.o)
+    0x080044c4   0x080044c4   0x0000007c   Code   RO         3395    i.fy_mem_defrag     PY031_FlyThingslib.lib(fy_mem.o)
+    0x08004540   0x08004540   0x0000007c   Code   RO         3397    i.fy_mem_free       PY031_FlyThingslib.lib(fy_mem.o)
+    0x080045bc   0x080045bc   0x00000048   Code   RO         3398    i.fy_mem_init       PY031_FlyThingslib.lib(fy_mem.o)
+    0x08004604   0x08004604   0x0000000c   Code   RO         3277    i.gui_context_get_current_page  PY031_FlyThingslib.lib(guicontext.o)
+    0x08004610   0x08004610   0x000002fc   Code   RO         3278    i.gui_context_init  PY031_FlyThingslib.lib(guicontext.o)
+    0x0800490c   0x0800490c   0x00000014   Code   RO         3284    i.gui_context_setgpio_flashcs  PY031_FlyThingslib.lib(guicontext.o)
+    0x08004920   0x08004920   0x00000014   Code   RO         3285    i.gui_context_setgpio_tftcs  PY031_FlyThingslib.lib(guicontext.o)
+    0x08004934   0x08004934   0x00000014   Code   RO         3286    i.gui_context_setgpio_tftdc  PY031_FlyThingslib.lib(guicontext.o)
+    0x08004948   0x08004948   0x0000000c   Code   RO         3287    i.gui_context_setspi_flash  PY031_FlyThingslib.lib(guicontext.o)
+    0x08004954   0x08004954   0x0000000c   Code   RO         3288    i.gui_context_setspi_tft  PY031_FlyThingslib.lib(guicontext.o)
+    0x08004960   0x08004960   0x00000002   Code   RO         3349    i.hook_uiupdateLoop  PY031_FlyThingslib.lib(gfx.o)
+    0x08004962   0x08004962   0x00000002   PAD
+    0x08004964   0x08004964   0x0000074c   Code   RO         3350    i.lGOfqKnANZ_       PY031_FlyThingslib.lib(gfx.o)
+    0x080050b0   0x080050b0   0x00000014   Code   RO          123    i.main              main.o
+    0x080050c4   0x080050c4   0x0000003c   Code   RO         3319    i.message_enqueue   PY031_FlyThingslib.lib(message.o)
+    0x08005100   0x08005100   0x00000014   Code   RO         3320    i.message_init      PY031_FlyThingslib.lib(message.o)
+    0x08005114   0x08005114   0x00000098   Code   RO         3593    i.mw9VZnDHubl3      PY031_FlyThingslib.lib(sha1.o)
+    0x080051ac   0x080051ac   0x00000002   Code   RO         2985    i.my_printf_null    usermain.o
+    0x080051ae   0x080051ae   0x00000002   PAD
+    0x080051b0   0x080051b0   0x00000028   Code   RO         2768    i.on_animation_play_end  ui_context.o
+    0x080051d8   0x080051d8   0x0000002c   Code   RO         2769    i.on_button_touch_event  ui_context.o
+    0x08005204   0x08005204   0x00000024   Code   RO         2770    i.on_page_open      ui_context.o
+    0x08005228   0x08005228   0x0000002c   Code   RO         2771    i.on_progress_changed  ui_context.o
+    0x08005254   0x08005254   0x0000002c   Code   RO         2772    i.on_timer          ui_context.o
+    0x08005280   0x08005280   0x000001c4   Code   RO         3502    i.pKKFrMQUHba       PY031_FlyThingslib.lib(resource.o)
+    0x08005444   0x08005444   0x0000024c   Code   RO         2558    i.readData          serialflash.o
+    0x08005690   0x08005690   0x000001d4   Code   RO         2559    i.readDataDMA       serialflash.o
+    0x08005864   0x08005864   0x000000e4   Code   RO         2560    i.readDeviceId      serialflash.o
+    0x08005948   0x08005948   0x0000000e   Code   RO         3352    i.readoutBMPHead    PY031_FlyThingslib.lib(gfx.o)
+    0x08005956   0x08005956   0x00000002   PAD
+    0x08005958   0x08005958   0x000000d8   Code   RO         3353    i.readoutDMAInfo    PY031_FlyThingslib.lib(gfx.o)
+    0x08005a30   0x08005a30   0x0000007a   Code   RO         3413    i.rect_intersect    PY031_FlyThingslib.lib(rect.o)
+    0x08005aaa   0x08005aaa   0x00000002   PAD
+    0x08005aac   0x08005aac   0x00000050   Code   RO         3504    i.resource_read     PY031_FlyThingslib.lib(resource.o)
+    0x08005afc   0x08005afc   0x00000048   Code   RO         3505    i.resource_readFromDMA  PY031_FlyThingslib.lib(resource.o)
+    0x08005b44   0x08005b44   0x00000010   Code   RO         3506    i.resource_waitDMAEnd  PY031_FlyThingslib.lib(resource.o)
+    0x08005b54   0x08005b54   0x00000002   Code   RO         3508    i.t10XvwH7qRu       PY031_FlyThingslib.lib(resource.o)
+    0x08005b56   0x08005b56   0x00000002   PAD
+    0x08005b58   0x08005b58   0x00000044   Code   RO         2503    i.timer_check       sdl_timer.o
+    0x08005b9c   0x08005b9c   0x00000002   Code   RO         2504    i.timer_deinit      sdl_timer.o
+    0x08005b9e   0x08005b9e   0x00000002   PAD
+    0x08005ba0   0x08005ba0   0x0000001c   Code   RO         2505    i.timer_init        sdl_timer.o
+    0x08005bbc   0x08005bbc   0x00000044   Code   RO         3509    i.uQki_ZgP32i       PY031_FlyThingslib.lib(resource.o)
+    0x08005c00   0x08005c00   0x00000002   Code   RO         2816    i.ui_main_on_animation_play_end  main_1.o
+    0x08005c02   0x08005c02   0x00000002   Code   RO         2817    i.ui_main_on_button_touch_event  main_1.o
+    0x08005c04   0x08005c04   0x00000002   Code   RO         2818    i.ui_main_on_page_open  main_1.o
+    0x08005c06   0x08005c06   0x00000002   Code   RO         2819    i.ui_main_on_progress_changed  main_1.o
+    0x08005c08   0x08005c08   0x00000002   Code   RO         2820    i.ui_main_on_timer  main_1.o
+    0x08005c0a   0x08005c0a   0x00000002   PAD
+    0x08005c0c   0x08005c0c   0x00000084   Code   RO         2989    i.user_init         usermain.o
+    0x08005c90   0x08005c90   0x00000074   Code   RO         2990    i.user_loop         usermain.o
+    0x08005d04   0x08005d04   0x00000002   Code   RO         2423    i.video_deinit      video.o
+    0x08005d06   0x08005d06   0x00000002   Code   RO         2424    i.video_flip        video.o
+    0x08005d08   0x08005d08   0x0000039c   Code   RO         2425    i.video_init        video.o
+    0x080060a4   0x080060a4   0x00000002   Code   RO         3355    i.waitDmaSendEnd    PY031_FlyThingslib.lib(gfx.o)
+    0x080060a6   0x080060a6   0x00000002   PAD
+    0x080060a8   0x080060a8   0x0000002c   Code   RO         3594    i.xmyYUhnoR49       PY031_FlyThingslib.lib(sha1.o)
+    0x080060d4   0x080060d4   0x00000080   Data   RO           14    .constdata          system_py32f031.o
+    0x08006154   0x08006154   0x00000024   Data   RO          549    .constdata          py32f031_hal_rcc.o
+    0x08006178   0x08006178   0x00000008   Data   RO         2506    .constdata          sdl_timer.o
+    0x08006180   0x08006180   0x0000001c   Data   RO         2567    .constdata          serialflash.o
+    0x0800619c   0x0800619c   0x00000014   Data   RO         2773    .constdata          ui_context.o
+    0x080061b0   0x080061b0   0x0000006c   Data   RO         2992    .constdata          usermain.o
+    0x0800621c   0x0800621c   0x00000010   Data   RO         3357    .constdata          PY031_FlyThingslib.lib(gfx.o)
+    0x0800622c   0x0800622c   0x00000020   Data   RO         3958    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08005b04, Size: 0x00001578, Max: 0x00002000, ABSOLUTE, COMPRESSED[0x000000d0])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0800624c, Size: 0x000016b0, Max: 0x00002000, ABSOLUTE, COMPRESSED[0x000000d0])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -2825,25 +2905,27 @@ Memory Map of the image
     0x20000004   COMPRESSED   0x0000000c   Data   RW          283    .data               py32f031_hal.o
     0x20000010   COMPRESSED   0x00000008   Data   RW         2507    .data               sdl_timer.o
     0x20000018   COMPRESSED   0x00000008   Data   RW         2568    .data               serialflash.o
-    0x20000020   COMPRESSED   0x000000c9   Data   RW         2993    .data               usermain.o
-    0x200000e9   COMPRESSED   0x00000003   PAD
-    0x200000ec   COMPRESSED   0x00000008   Data   RW         3133    .data               key_app.o
-    0x200000f4   COMPRESSED   0x00000025   Data   RW         3207    .data               PY031_FlyThingslib.lib(guicontext.o)
-    0x20000119   COMPRESSED   0x00000003   PAD
-    0x2000011c   COMPRESSED   0x00000008   Data   RW         3237    .data               PY031_FlyThingslib.lib(message.o)
-    0x20000124   COMPRESSED   0x00000024   Data   RW         3274    .data               PY031_FlyThingslib.lib(gfx.o)
-    0x20000148   COMPRESSED   0x00000005   Data   RW         3316    .data               PY031_FlyThingslib.lib(fy_mem.o)
-    0x2000014d   COMPRESSED   0x00000003   PAD
-    0x20000150   COMPRESSED   0x00000004   Data   RW         3427    .data               PY031_FlyThingslib.lib(resource.o)
-    0x20000154   COMPRESSED   0x00000004   Data   RW         3844    .data               mc_p.l(stdout.o)
-    0x20000158        -       0x00000058   Zero   RW         2426    .bss                video.o
-    0x200001b0        -       0x000000e0   Zero   RW         2566    .bss                serialflash.o
-    0x20000290        -       0x00000c00   Zero   RW         2991    .bss                usermain.o
-    0x20000e90        -       0x00000060   Zero   RW         3205    .bss                PY031_FlyThingslib.lib(guicontext.o)
-    0x20000ef0        -       0x00000404   Zero   RW         3272    .bss                PY031_FlyThingslib.lib(gfx.o)
-    0x200012f4        -       0x00000080   Zero   RW         3426    .bss                PY031_FlyThingslib.lib(resource.o)
-    0x20001374   COMPRESSED   0x00000004   PAD
-    0x20001378        -       0x00000200   Zero   RW            1    STACK               startup_py32f031xx.o
+    0x20000020   COMPRESSED   0x000000cc   Data   RW         2993    .data               usermain.o
+    0x200000ec   COMPRESSED   0x00000008   Data   RW         3078    .data               app_adc.o
+    0x200000f4   COMPRESSED   0x00000008   Data   RW         3147    .data               app_i2c.o
+    0x200000fc   COMPRESSED   0x00000008   Data   RW         3217    .data               key_app.o
+    0x20000104   COMPRESSED   0x00000025   Data   RW         3291    .data               PY031_FlyThingslib.lib(guicontext.o)
+    0x20000129   COMPRESSED   0x00000003   PAD
+    0x2000012c   COMPRESSED   0x00000008   Data   RW         3321    .data               PY031_FlyThingslib.lib(message.o)
+    0x20000134   COMPRESSED   0x00000024   Data   RW         3358    .data               PY031_FlyThingslib.lib(gfx.o)
+    0x20000158   COMPRESSED   0x00000005   Data   RW         3400    .data               PY031_FlyThingslib.lib(fy_mem.o)
+    0x2000015d   COMPRESSED   0x00000003   PAD
+    0x20000160   COMPRESSED   0x00000004   Data   RW         3511    .data               PY031_FlyThingslib.lib(resource.o)
+    0x20000164   COMPRESSED   0x00000004   Data   RW         3928    .data               mc_p.l(stdout.o)
+    0x20000168        -       0x00000058   Zero   RW         2426    .bss                video.o
+    0x200001c0        -       0x000000e0   Zero   RW         2566    .bss                serialflash.o
+    0x200002a0        -       0x00000c00   Zero   RW         2991    .bss                usermain.o
+    0x20000ea0        -       0x0000005c   Zero   RW         3076    .bss                app_adc.o
+    0x20000efc        -       0x000000d0   Zero   RW         3145    .bss                app_i2c.o
+    0x20000fcc        -       0x00000060   Zero   RW         3289    .bss                PY031_FlyThingslib.lib(guicontext.o)
+    0x2000102c        -       0x00000404   Zero   RW         3356    .bss                PY031_FlyThingslib.lib(gfx.o)
+    0x20001430        -       0x00000080   Zero   RW         3510    .bss                PY031_FlyThingslib.lib(resource.o)
+    0x200014b0        -       0x00000200   Zero   RW            1    STACK               startup_py32f031xx.o
 
 
 ==============================================================================
@@ -2853,30 +2935,34 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-        58         10          0          8          0       1622   key_app.o
+       328         32          0          8         92       2918   app_adc.o
+       428         52          0          8        208       3630   app_i2c.o
+       206         36          0          8          0       2209   key_app.o
        148          4          0          0          0       1450   main.o
         10          0          0          0          0       2928   main_1.o
        202         34          0         12          0       3957   py32f031_hal.o
+       494         10          0          0          0       2355   py32f031_hal_adc.o
        230         26          0          0          0      10661   py32f031_hal_cortex.o
        204         22          0          0          0       1856   py32f031_hal_dma.o
        480         14          0          0          0       2879   py32f031_hal_gpio.o
+       704         28          0          0          0       2359   py32f031_hal_i2c.o
         68          4          0          0          0        838   py32f031_hal_msp.o
-      2260         82         36          0          0       5056   py32f031_hal_rcc.o
+      2312         96         36          0          0       6173   py32f031_hal_rcc.o
        272          0          0          0          0       2938   py32f031_hal_spi.o
         26          0          0          0          0       2660   py32f031_it.o
         10          0          0          0          0       1805   sdl_event.o
         98         20          8          8          0       2250   sdl_timer.o
       2142        154         28          8        224      16238   serialflash.o
         28          8        192          0        512        652   startup_py32f031xx.o
-        44         12        128          4          0     253904   system_py32f031.o
+        44         12        128          4          0     277848   system_py32f031.o
        208         30         20          0          0       3504   ui_context.o
-       718         84        108        201       3072       6930   usermain.o
+       426         60        108        204       3072       5740   usermain.o
       1456         30          0          0         88       5587   video.o
 
     ----------------------------------------------------------------------
-      8680        534        552        244       3896     327715   Object Totals
+     10544        672        552        260       4196     363435   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        18          0          0          3          0          0   (incl. Padding)
+        20          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2918,8 +3004,8 @@ Image component sizes
         20          0          0          0          0         60   uread4.o
 
     ----------------------------------------------------------------------
-     14052       1206         16        100       1256       4592   Library Totals
-        12          0          0          6          4          0   (incl. Padding)
+     14052       1206         16        100       1252       4592   Library Totals
+        12          0          0          6          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2929,7 +3015,7 @@ Image component sizes
       1350         72          0          4          0       1168   mc_p.l
 
     ----------------------------------------------------------------------
-     14052       1206         16        100       1256       4592   Library Totals
+     14052       1206         16        100       1252       4592   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -2938,15 +3024,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     22732       1740        568        344       5152     326591   Grand Totals
-     22732       1740        568        208       5152     326591   ELF Image Totals (compressed)
-     22732       1740        568        208          0          0   ROM Totals
+     24596       1878        568        360       5448     362003   Grand Totals
+     24596       1878        568        208       5448     362003   ELF Image Totals (compressed)
+     24596       1878        568        208          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                23300 (  22.75kB)
-    Total RW  Size (RW Data + ZI Data)              5496 (   5.37kB)
-    Total ROM Size (Code + RO Data + RW Data)      23508 (  22.96kB)
+    Total RO  Size (Code + RO Data)                25164 (  24.57kB)
+    Total RW  Size (RW Data + ZI Data)              5808 (   5.67kB)
+    Total ROM Size (Code + RO Data + RW Data)      25372 (  24.78kB)
 
 ==============================================================================
 
