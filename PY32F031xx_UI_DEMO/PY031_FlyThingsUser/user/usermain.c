@@ -218,7 +218,6 @@ uint8_t Array_BOARD_NUMBER[11]={
 	1,2,3,4,5,6,7,8,9,10,179		
 };
 uint8_t sign=0;
-
 /* 总功率页测试参数 */
 #define TOTAL_PAGE_DIGIT_WIDTH      45U
 #define TOTAL_PAGE_DIGIT_Y          85
@@ -570,13 +569,13 @@ void user_loop(void){
             sign1=1; 
         }
         //时间页数字对应位置显示
-        // g_gfx_op.fill_bmp(40,64,NULL, Array_TIME_NUMBER[1]);//百位
-        // g_gfx_op.fill_bmp(74,64,NULL, Array_TIME_NUMBER[1]);//十位
+        g_gfx_op.fill_bmp(40,64,NULL, Array_TIME_NUMBER[1]);//百位
+        g_gfx_op.fill_bmp(74,64,NULL, Array_TIME_NUMBER[1]);//十位
         g_gfx_op.fill_bmp(107,64,NULL, Array_TIME_NUMBER[1]);//个位
 
         g_gfx_op.fill_bmp(40,115,NULL, Array_TIME_NUMBER[1]);//百位
-        // g_gfx_op.fill_bmp(74,115,NULL, Array_TIME_NUMBER[1]);//十位
-        // g_gfx_op.fill_bmp(107,115,NULL, Array_TIME_NUMBER[1]);//个位
+        g_gfx_op.fill_bmp(74,115,NULL, Array_TIME_NUMBER[1]);//十位
+        g_gfx_op.fill_bmp(107,115,NULL, Array_TIME_NUMBER[1]);//个位
 
         
         for(uint8_t i=0;i<47;i++)

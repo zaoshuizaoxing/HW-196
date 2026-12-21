@@ -22,8 +22,10 @@ typedef struct
     uint16_t i_c2[APP_I2C_READ_ROUNDS];
     uint8_t  v_ok[APP_I2C_READ_ROUNDS];
     uint8_t  i_ok[APP_I2C_READ_ROUNDS];
-    uint8_t  status_last;        /* 最近一次成功读到的 0x30 状态 */
-    uint8_t  status_cycle_valid; /* 本轮 5 轮读取内是否成功读到过 0x30 */
+    uint8_t  status[APP_I2C_READ_ROUNDS];    /* 每轮 0x30 状态值 */
+    uint8_t  status_ok[APP_I2C_READ_ROUNDS]; /* 每轮 0x30 是否读取成功 */
+    uint8_t  status_vote_val;                /* 本轮 5 轮多数表决结果（供 0x40 回写） */
+    uint8_t  status_vote_valid;              /* 本轮多数表决是否得到严格多数 */
 } app_i2c_raw_t;
 
 static const uint16_t s_slave_addr[APP_I2C_SLAVE_COUNT] =
@@ -123,7 +125,7 @@ static uint8_t app_i2c_mem_write_retry(uint16_t dev_addr, uint16_t reg, uint8_t 
 }
 
 /**
- * @brief  清零 5 轮采样缓存及本轮状态有效标志（保留最近一次 0x30 值）
+ * @brief  清零 5 轮采样缓存及本轮状态有效标志
  */
 static void app_i2c_clear_samples(void)
 {
@@ -132,7 +134,8 @@ static void app_i2c_clear_samples(void)
 
     for (i = 0U; i < APP_I2C_SLAVE_COUNT; i++)
     {
-        s_raw[i].status_cycle_valid = 0U;
+        s_raw[i].status_vote_val = 0U;
+        s_raw[i].status_vote_valid = 0U;
         for (j = 0U; j < APP_I2C_READ_ROUNDS; j++)
         {
             s_raw[i].v_c1[j] = 0U;
@@ -141,6 +144,8 @@ static void app_i2c_clear_samples(void)
             s_raw[i].i_c2[j] = 0U;
             s_raw[i].v_ok[j] = 0U;
             s_raw[i].i_ok[j] = 0U;
+            s_raw[i].status[j] = 0U;
+            s_raw[i].status_ok[j] = 0U;
         }
     }
 }
@@ -211,6 +216,66 @@ static void app_i2c_filter_u16(const uint16_t *samples, const uint8_t *ok, uint1
 }
 
 /**
+ * @brief  0x30 状态 5 轮多数表决：在成功读取的样本中，某值票数超过一半则采纳
+ * @param  src    采样缓存
+ * @param  out    表决结果
+ * @param  valid  输出 1 得到严格多数、0 无有效样本或无严格多数
+ */
+static void app_i2c_vote_status(const app_i2c_raw_t *src, uint8_t *out, uint8_t *valid)
+{
+    uint8_t values[APP_I2C_READ_ROUNDS];
+    uint8_t count = 0U;
+    uint8_t best_val = 0U;
+    uint8_t best_hits = 0U;
+    uint8_t hits;
+    uint8_t i;
+    uint8_t j;
+
+    for (i = 0U; i < APP_I2C_READ_ROUNDS; i++)
+    {
+        if (src->status_ok[i] != 0U)
+        {
+            values[count] = src->status[i];
+            count++;
+        }
+    }
+
+    if (count == 0U)
+    {
+        *valid = 0U;
+        return;
+    }
+
+    for (i = 0U; i < count; i++)
+    {
+        hits = 0U;
+        for (j = 0U; j < count; j++)
+        {
+            if (values[j] == values[i])
+            {
+                hits++;
+            }
+        }
+        if (hits > best_hits)
+        {
+            best_hits = hits;
+            best_val = values[i];
+        }
+    }
+
+    /* 严格多数：票数 > 有效样本数的一半 */
+    if (((uint16_t)best_hits * 2U) > (uint16_t)count)
+    {
+        *out = best_val;
+        *valid = 1U;
+    }
+    else
+    {
+        *valid = 0U;
+    }
+}
+
+/**
  * @brief  5 轮读取结束后滤波并提交到全局数据（无效字段保留上次值）
  */
 static void app_i2c_commit(void)
@@ -218,16 +283,24 @@ static void app_i2c_commit(void)
     const app_i2c_raw_t *src;
     uint16_t value;
     uint8_t valid;
+    uint8_t status;
     uint8_t i;
 
     for (i = 0U; i < APP_I2C_SLAVE_COUNT; i++)
     {
         src = &s_raw[i];
 
-        if (src->status_cycle_valid != 0U)
+        app_i2c_vote_status(src, &status, &valid);
+        if (valid != 0U)
         {
-            g_app_i2c_data.slave[i].port_status = src->status_last;
+            s_raw[i].status_vote_val = status;
+            s_raw[i].status_vote_valid = 1U;
+            g_app_i2c_data.slave[i].port_status = status;
             g_app_i2c_data.slave[i].status_valid = 1U;
+        }
+        else
+        {
+            s_raw[i].status_vote_valid = 0U;
         }
 
         app_i2c_filter_u16(src->v_c1, src->v_ok, &value, &valid);
@@ -278,8 +351,8 @@ static void app_i2c_handle_read_step(uint32_t now)
         /* 0x30：C 口接入状态，1 字节 */
         if (app_i2c_mem_read_retry(addr, APP_I2C_REG_PORT_STATUS, buf, APP_I2C_STATUS_SIZE) != 0U)
         {
-            s_raw[slave].status_last = buf[0];
-            s_raw[slave].status_cycle_valid = 1U;
+            s_raw[slave].status[round] = buf[0];
+            s_raw[slave].status_ok[round] = 1U;
         }
     }
     else if (kind == 1U)
@@ -313,7 +386,7 @@ static void app_i2c_handle_read_step(uint32_t now)
 }
 
 /**
- * @brief  WRITE 状态推进一步：每步向一个从机的 0x40 写入其本轮 0x30 状态字节
+ * @brief  WRITE 状态推进一步：每步向一个从机的 0x40 写入其本轮 0x30 多数表决结果
  */
 static void app_i2c_handle_write_step(uint32_t now)
 {
@@ -321,9 +394,9 @@ static void app_i2c_handle_write_step(uint32_t now)
 
     if (s_write_index < APP_I2C_SLAVE_COUNT)
     {
-        if (s_raw[s_write_index].status_cycle_valid != 0U)
+        if (s_raw[s_write_index].status_vote_valid != 0U)
         {
-            status = s_raw[s_write_index].status_last;
+            status = s_raw[s_write_index].status_vote_val;
             (void)app_i2c_mem_write_retry(s_slave_addr[s_write_index],
                                           APP_I2C_REG_STATUS_WR,
                                           status);
@@ -360,8 +433,8 @@ void APP_I2C_Init(void)
         g_app_i2c_data.slave[i].voltage_valid = 0U;
         g_app_i2c_data.slave[i].current_valid = 0U;
 
-        s_raw[i].status_last = 0U;
-        s_raw[i].status_cycle_valid = 0U;
+        s_raw[i].status_vote_val = 0U;
+        s_raw[i].status_vote_valid = 0U;
         for (j = 0U; j < APP_I2C_READ_ROUNDS; j++)
         {
             s_raw[i].v_c1[j] = 0U;
@@ -370,6 +443,8 @@ void APP_I2C_Init(void)
             s_raw[i].i_c2[j] = 0U;
             s_raw[i].v_ok[j] = 0U;
             s_raw[i].i_ok[j] = 0U;
+            s_raw[i].status[j] = 0U;
+            s_raw[i].status_ok[j] = 0U;
         }
     }
 
