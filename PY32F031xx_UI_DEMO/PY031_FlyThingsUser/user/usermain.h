@@ -97,7 +97,7 @@ typedef enum
 } pd_port_index_e;
 
 #define PD_PORT_ADC_COUNT           6U     /* C5~C8、A1、A2 */
-#define PD_PORT_INSERT_CURRENT_MA   100U   /* ADC 端口插入判定阈值 mA */
+#define PD_PORT_INSERT_CURRENT_MA   150U   /* ADC 端口插入判定阈值 mA */
 #define PD_PORT_DEBOUNCE_COUNT      2U     /* 连续 2 次满足才更新插入状态 */
 #define PD_PORT_REFRESH_MS          100U   /* 刷新节拍，与 ADC 采样周期一致 */
 

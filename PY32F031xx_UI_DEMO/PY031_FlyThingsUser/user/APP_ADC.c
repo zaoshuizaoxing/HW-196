@@ -152,7 +152,7 @@ static uint8_t app_adc_measure_filtered(uint32_t channel, uint16_t *avg_raw)
  */
 static uint16_t app_adc_raw_to_mv(uint16_t raw)
 {
-    return (uint16_t)((((uint32_t)raw * APP_ADC_VREF_MV) + (APP_ADC_ADC_MAX / 2UL)) / APP_ADC_ADC_MAX);
+    return (uint16_t)((((uint32_t)raw * APP_ADC_VREF_MV)) / APP_ADC_ADC_MAX);
 }
 
 /**
