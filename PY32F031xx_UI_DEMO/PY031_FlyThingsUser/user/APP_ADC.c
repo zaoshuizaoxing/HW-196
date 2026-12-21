@@ -8,7 +8,7 @@
 #define APP_ADC_PERIOD_MS           100U
 #define APP_ADC_CONV_TIMEOUT_MS     2U
 #define APP_ADC_SAMPLE_TIME         ADC_SAMPLETIME_134CYCLES_5
-
+#define APP_ADC_VOLTAGE_GAIN        11UL
 typedef enum
 {
     APP_ADC_VOLT_PA1 = 0,   /* ADC_IN1 */
@@ -227,7 +227,7 @@ void APP_ADC_Sample(void)
         if (app_adc_measure_filtered(s_adc_channels[i], &avg_raw) != 0U)
         {
             voltage_mv = app_adc_raw_to_mv(avg_raw);
-            g_app_adc_data.voltage_mv[i] = voltage_mv;
+            g_app_adc_data.voltage_mv[i] = voltage_mv * APP_ADC_VOLTAGE_GAIN;
         }
     }
 

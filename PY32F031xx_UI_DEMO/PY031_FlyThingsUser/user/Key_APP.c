@@ -60,4 +60,5 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
             }
         }
     }
+    //充电页/画板页/时间页/黑屏页
 }

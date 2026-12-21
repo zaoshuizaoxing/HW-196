@@ -9,7 +9,7 @@
 typedef enum
 {
     APP_I2C_STATE_READ = 0,     /* 5 轮读取中，每次 Task 推进一笔事务 */
-    APP_I2C_STATE_WAIT_WRITE,   /* 读取+滤波完成后时间戳等待 250ms */
+    APP_I2C_STATE_WAIT_WRITE,   /* 读取+滤波完成 后时间戳等待 250ms */
     APP_I2C_STATE_WRITE,        /* 向 0x40 回写 0x30 状态，每次 Task 写一个从机 */
     APP_I2C_STATE_WAIT_READ     /* 写入完成后时间戳等待 250ms 回到读取 */
 } app_i2c_state_e;

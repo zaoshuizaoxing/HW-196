@@ -79,6 +79,39 @@ MISO:     PB4
 MOSI: 	  PB5
 
 ****/
+
+/* PD 充电 10 端口（C1~C8 + A1/A2）插入状态与功率缓冲区 */
+typedef enum
+{
+    PD_PORT_C1 = 0,
+    PD_PORT_C2,
+    PD_PORT_C3,
+    PD_PORT_C4,
+    PD_PORT_C5,
+    PD_PORT_C6,
+    PD_PORT_C7,
+    PD_PORT_C8,
+    PD_PORT_A1,
+    PD_PORT_A2,
+    PD_PORT_COUNT
+} pd_port_index_e;
+
+#define PD_PORT_ADC_COUNT           6U     /* C5~C8、A1、A2 */
+#define PD_PORT_INSERT_CURRENT_MA   100U   /* ADC 端口插入判定阈值 mA */
+#define PD_PORT_DEBOUNCE_COUNT      2U     /* 连续 2 次满足才更新插入状态 */
+#define PD_PORT_REFRESH_MS          100U   /* 刷新节拍，与 ADC 采样周期一致 */
+
+typedef struct
+{
+    uint8_t  inserted;   /* 0：未插入，1：已插入 */
+    uint16_t power_w;    /* 端口功率，整数 W，未插入为 0 */
+} pd_port_data_t;
+
+extern volatile pd_port_data_t g_pd_port_data[PD_PORT_COUNT];
+
+void PD_Port_Init(void);   /* 清零缓冲区与消抖计数 */
+void PD_Port_Task(void);   /* 主循环调用，内部 100ms 时间戳节拍刷新 */
+
 #define FLASH_SPI_CLOCK_EN()  __HAL_RCC_SPI1_CLK_ENABLE() 	 
 	 
 #define FLASH_CS_PORT		GPIOB

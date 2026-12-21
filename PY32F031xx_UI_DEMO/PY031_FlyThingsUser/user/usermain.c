@@ -159,7 +159,7 @@ uint8_t Array_TIME_NUMBER[10] = {
 	137,  // UI_RES_IMAGE_TIME8
 	138,  // UI_RES_IMAGE_TIME9
 };	
-//时间页图片数组
+//时间页底板图片数组
 uint8_t Array_TIME_PAGE[1] = {
 	128,  // UI_RES_IMAGE_TIME_PAGE
 };
@@ -217,8 +217,7 @@ uint8_t Array_BOARD[1] = {
 uint8_t Array_BOARD_NUMBER[11]={
 	1,2,3,4,5,6,7,8,9,10,179		
 };
-uint8_t sign=0;
-/* 总功率页测试参数 */
+/* 总功率页参数 */
 #define TOTAL_PAGE_DIGIT_WIDTH      45U
 #define TOTAL_PAGE_DIGIT_Y          85
 #define TOTAL_PAGE_NUMBER_REFRESH_MS 500U
@@ -325,6 +324,178 @@ GUI 动态内存分配大小
 const uint32_t mem_buff_conunt = 3072; //混图不够时需调大
 uint32_t _s_mem_buf[3072 / sizeof(uint32_t)];
 
+/* PD 充电 10 端口（C1~C8 + A1/A2）插入状态与功率缓冲区 */
+volatile pd_port_data_t g_pd_port_data[PD_PORT_COUNT];
+
+/* ADC 端口 C5~C8、A1、A2 的插入/拔出消抖计数 */
+static uint8_t s_adc_insert_cnt[PD_PORT_ADC_COUNT];
+static uint8_t s_adc_remove_cnt[PD_PORT_ADC_COUNT];
+static uint32_t s_pd_last_tick = 0U;
+
+/**
+ * @brief  端口功率换算：整数 W，四舍五入，超过 65535 饱和
+ *         mV × mA = uW，/1000 = mW，/1000 = W；最大 65535×65535 不溢出 uint32
+ */
+static uint16_t pd_port_calc_power_w(uint32_t voltage_mv, uint32_t current_ma)
+{
+    uint32_t power_mw;
+    uint32_t power_w;
+
+    power_mw = ((voltage_mv * current_ma) + 500UL) / 1000UL;
+    power_w = (power_mw + 500UL) / 1000UL;
+    if (power_w > 65535UL)
+    {
+        power_w = 65535UL;
+    }
+    return (uint16_t)power_w;
+}
+
+/**
+ * @brief  更新 I2C 端口 C1~C4：slave[0]=0x2c(C1/C2)，slave[1]=0x2d(C3/C4)
+ *         插入状态取 0x30 状态位（bit0=C1、bit1=C2），功率按电压×电流计算
+ */
+static void pd_port_update_i2c(void)
+{
+    uint8_t slave;
+    uint8_t port_bit;
+    uint8_t port;
+    uint8_t inserted;
+    uint8_t voltage_valid;
+    uint8_t current_valid;
+    uint16_t voltage_mv;
+    uint16_t current_ma;
+
+    for (slave = 0U; slave < 2U; slave++)
+    {
+        for (port_bit = 0U; port_bit < 2U; port_bit++)
+        {
+            port = (uint8_t)((slave * 2U) + port_bit);
+            if (port_bit == 0U)
+            {
+                inserted = ((g_app_i2c_data.slave[slave].status_valid != 0U) &&
+                            ((g_app_i2c_data.slave[slave].port_status & APP_I2C_PORT_C1) != 0U)) ? 1U : 0U;
+                voltage_mv = g_app_i2c_data.slave[slave].voltage_c1_mv;
+                current_ma = g_app_i2c_data.slave[slave].current_c1_ma;
+                voltage_valid = g_app_i2c_data.slave[slave].voltage_valid;
+                current_valid = g_app_i2c_data.slave[slave].current_valid;
+            }
+            else
+            {
+                inserted = ((g_app_i2c_data.slave[slave].status_valid != 0U) &&
+                            ((g_app_i2c_data.slave[slave].port_status & APP_I2C_PORT_C2) != 0U)) ? 1U : 0U;
+                voltage_mv = g_app_i2c_data.slave[slave].voltage_c2_mv;
+                current_ma = g_app_i2c_data.slave[slave].current_c2_ma;
+                voltage_valid = g_app_i2c_data.slave[slave].voltage_valid;
+                current_valid = g_app_i2c_data.slave[slave].current_valid;
+            }
+
+            if ((inserted != 0U) && (voltage_valid != 0U) && (current_valid != 0U))
+            {
+                g_pd_port_data[port].power_w = pd_port_calc_power_w((uint32_t)voltage_mv, (uint32_t)current_ma);
+            }
+            else
+            {
+                g_pd_port_data[port].power_w = 0U;
+            }
+            g_pd_port_data[port].inserted = inserted;
+        }
+    }
+}
+
+/**
+ * @brief  更新 ADC 端口 C5~C8、A1、A2
+ *         插入判定：对应电流 > 200mA 连续 2 次置插入，<= 200mA 连续 2 次置拔出
+ */
+static void pd_port_update_adc(void)
+{
+    static const uint8_t s_adc_voltage_idx[PD_PORT_ADC_COUNT] = {0U, 0U, 1U, 1U, 2U, 2U};
+    static const uint8_t s_adc_current_idx[PD_PORT_ADC_COUNT] = {0U, 1U, 2U, 3U, 4U, 5U};
+    uint8_t i;
+    uint8_t port;
+    uint8_t inserted;
+    uint32_t current_ma;
+
+    for (i = 0U; i < PD_PORT_ADC_COUNT; i++)
+    {
+        port = (uint8_t)(PD_PORT_C5 + i);
+        current_ma = g_app_adc_data.current_ma[s_adc_current_idx[i]];
+        inserted = g_pd_port_data[port].inserted;
+
+        if (current_ma > PD_PORT_INSERT_CURRENT_MA)
+        {
+            if (s_adc_insert_cnt[i] < PD_PORT_DEBOUNCE_COUNT)
+            {
+                s_adc_insert_cnt[i]++;
+            }
+            s_adc_remove_cnt[i] = 0U;
+            if (s_adc_insert_cnt[i] >= PD_PORT_DEBOUNCE_COUNT)
+            {
+                inserted = 1U;
+            }
+        }
+        else
+        {
+            if (s_adc_remove_cnt[i] < PD_PORT_DEBOUNCE_COUNT)
+            {
+                s_adc_remove_cnt[i]++;
+            }
+            s_adc_insert_cnt[i] = 0U;
+            if (s_adc_remove_cnt[i] >= PD_PORT_DEBOUNCE_COUNT)
+            {
+                inserted = 0U;
+            }
+        }
+
+        if (inserted != 0U)
+        {
+            g_pd_port_data[port].power_w = pd_port_calc_power_w(
+                (uint32_t)g_app_adc_data.voltage_mv[s_adc_voltage_idx[i]], current_ma);
+        }
+        else
+        {
+            g_pd_port_data[port].power_w = 0U;
+        }
+        g_pd_port_data[port].inserted = inserted;
+    }
+}
+
+/**
+ * @brief  清零端口缓冲区与 ADC 消抖计数
+ */
+void PD_Port_Init(void)
+{
+    uint8_t i;
+
+    for (i = 0U; i < (uint8_t)PD_PORT_COUNT; i++)
+    {
+        g_pd_port_data[i].inserted = 0U;
+        g_pd_port_data[i].power_w = 0U;
+    }
+    for (i = 0U; i < PD_PORT_ADC_COUNT; i++)
+    {
+        s_adc_insert_cnt[i] = 0U;
+        s_adc_remove_cnt[i] = 0U;
+    }
+    s_pd_last_tick = HAL_GetTick() - PD_PORT_REFRESH_MS;
+}
+
+/**
+ * @brief  100ms 节拍刷新 10 个端口的插入状态与功率（时间戳，非阻塞）
+ */
+void PD_Port_Task(void)
+{
+    uint32_t now = HAL_GetTick();
+
+    if ((uint32_t)(now - s_pd_last_tick) < PD_PORT_REFRESH_MS)
+    {
+        return;
+    }
+    s_pd_last_tick = now;
+
+    pd_port_update_i2c();
+    pd_port_update_adc();
+}
+
 // lcd power qe
 void user_init(void){
 
@@ -338,6 +509,7 @@ void user_init(void){
 	P25QXX_Gpio_Init();
 	APP_ADC_Init();
 	APP_I2C_Init();
+	PD_Port_Init();
 	KEY_APP_Init();
 	gui_context_setspi_tft(LCD_SPI);
 	gui_context_setgpio_tftcs(LCD_CS_PORT ,LCD_CS_PIN);
@@ -357,26 +529,20 @@ void user_init(void){
 	
 	video_info_t vi = { 240, 240, 16, 0 };
 	if(gui_context_init(&vi,&cbs,&m_flash)){
-	//测试spi读取flash和写入显示屏数据
-	//rect_t full = { 0, 0, 240, 240 };
-    // g_gfx_op.fill_rect(&full, 0xF800);
-    // HAL_Delay(300);
-	//g_gfx_op.fill_bmp(0, 0, NULL, UI_RES_IMAGE_W);
 #if USER_PRINTF			
 		printf("open page");
 #endif		
-		// gui_context_open_page(0);
-		// gui_context_run();
-		// HAL_Delay(4000);
+		/* 开机动画页 */
+		gui_context_open_page(0);
+		gui_context_run();
+		HAL_Delay(4000);
 	}
 #if USER_PRINTF		
 	printf(" init end \n");
 #endif		
 }
-
-
 /**
- * @brief  总功率数字绘制：0~140 不补前导零，1~3 位按实际宽度水平居中，Y=85
+ * @brief  总功率数字绘制：不补前导零，1~3 位按实际宽度水平居中，Y=85
  */
 static void   total_page_draw_number(uint16_t value)
 {
@@ -385,6 +551,11 @@ static void   total_page_draw_number(uint16_t value)
     uint8_t i;
     uint16_t total_width;
     int16_t start_x;
+
+    if (value > 999U)
+    {
+        value = 999U;
+    }
 
     if (value >= 100U)
     {
@@ -435,12 +606,12 @@ static void total_page_draw_bg_dynamic(uint8_t frame)
     }
 }
 
-/* 总功率页测试任务 */
-static void total_page_test_task(void)
+/* 总功率页任务 */
+static void total_page_task( uint16_t s_value)
 {
     static uint32_t s_number_last_tick = 0U;
     static uint8_t s_frame_idx = 0U;
-    static uint16_t s_value = 0U;
+   
     uint32_t now = HAL_GetTick();
     uint8_t number_changed = 0U;
     if (s_full_drawn == 0U)
@@ -457,13 +628,8 @@ static void total_page_test_task(void)
         if ((uint32_t)(now - s_number_last_tick) >= TOTAL_PAGE_NUMBER_REFRESH_MS)
         {
             s_number_last_tick = now;
-            if (s_value < TOTAL_PAGE_MAX_VALUE)
-            {
-                s_value++;
-                number_changed = 1U;
-            }
+            number_changed = 1U;
         }
-
         total_page_draw_bg_dynamic(s_frame_idx);
 
         s_frame_idx = (uint8_t)((s_frame_idx + 1U) % TOTAL_PAGE_FRAME_COUNT);
@@ -475,118 +641,506 @@ static void total_page_test_task(void)
         total_page_draw_number(s_value);
     }
 }
-uint16_t sign1=0;
-//画板页对应10组底板恢复(对应调用 g_gfx_op.fill_bmp(TEMP4.x,TEMP4.y,&TEMP4,Array_BOARD[0]);)
-// rect_t TEMP1={55,5,55,35};
-//  rect_t TEMP2={175,5,55,35};
-//rect_t TEMP3={55,56,55,35};
-// rect_t TEMP4={175,56,55,35};
-// rect_t TEMP5={55,104,55,35};
-// rect_t TEMP6={175,104,55,35};
-// rect_t TEMP7={55,152,55,35};
-// rect_t TEMP8={175,152,55,35};
-// rect_t TEMP9={55,198,55,35};
-// rect_t TEMP10={175,198,55,35};
-void user_loop(void){
-	// APP_ADC_Task();
-	// APP_I2C_Task();
-    // if(g_key_ui_mode==0)
-    // {
-    //   total_page_test_task();
-    //     if(g_key_ui_mode!=0)
-    //     {
-    //         s_full_drawn = 0U;    
-    //     } 
-    // }
-    // else if(g_key_ui_mode==1)
-    // {
-        // if(sign1==0)
-        // {
-        //     g_gfx_op.fill_bmp(0, 0, NULL,Array_BOARD[0]);
-            //画板页对应位置描黑
-            // rect_t full1 = {55,8,55,31};
-            // g_gfx_op.fill_rect(&full1, 0x0000);
-            // rect_t full2={175,8,55,31};
-            // g_gfx_op.fill_rect(&full2, 0x0000);
+/* ---------- UI 业务状态与布局 ---------- */
+#define UI_MODE_CHARGE              0U   /* FLOWER/TOTAL */
+#define UI_MODE_BOARD               1U   /* BOARD 画板页 */
+#define UI_MODE_TIME                2U   /* TIME 计时页 */
+#define UI_MODE_BLACK               3U   /* BLACK 黑屏页 */
+#define UI_MODE_COUNT               4U
 
-            // rect_t full3={55,56,55,31};
-            // g_gfx_op.fill_rect(&full3, 0x0000);
-            // rect_t full4={175,56,55,31};
-            // g_gfx_op.fill_rect(&full4, 0x0000);
+#define UI_FLOWER_FRAME_COUNT       48U
+#define UI_PROGRESS_FRAME_COUNT     47U
+#define UI_SNAIL_FRAME_COUNT        20U
+#define UI_SNAIL_LOOP_COUNT         3U
 
-            // rect_t full5={55,104,55,31};
-            // g_gfx_op.fill_rect(&full5, 0x0000);
-            // rect_t full6={175,104,55,31};
-            // g_gfx_op.fill_rect(&full6, 0x0000);
+#define BOARD_PORT_COUNT            10U
+#define BOARD_CELL_WIDTH            55U
+#define BOARD_DIGIT_WIDTH           15U
+#define BOARD_DIGIT_MAX             999U
+#define TOTAL_DIGIT_MAX             999U
 
-            // rect_t full7={55,152,55,31}; 
-            // g_gfx_op.fill_rect(&full7, 0x0000);
-            // rect_t full8={175,152,55,31};
-            // g_gfx_op.fill_rect(&full8, 0x0000);
+typedef struct
+{
+    rect_t full;      /* 插入后描黑区域 */
+    rect_t temp;      /* 拔出后底板恢复区域 */
+    int16_t w_x;      /* 字母 W 位置 */
+    int16_t w_y;
+    int16_t digit_x;  /* 数字单元格左边界 */
+    int16_t digit_y;  /* 数字行 y */
+} board_port_layout_t;
 
-            // rect_t full9={55,198,55,31};
-            // g_gfx_op.fill_rect(&full9, 0x0000);
-            // rect_t full10={175,198,55,31};
-            // g_gfx_op.fill_rect(&full10, 0x0000);
-            //画板页字母w对应位置显示
-            // g_gfx_op.fill_bmp(75,27,NULL, Array_BOARD_NUMBER[10]);
-            // g_gfx_op.fill_bmp(195,27,NULL, Array_BOARD_NUMBER[10]);
+static const board_port_layout_t s_board_layout[BOARD_PORT_COUNT] =
+{
+    /* C1 */ { { 55, 8, 55, 31 },    { 55, 5, 55, 35 },    75, 27,  55, 8   },
+    /* C2 */ { { 175, 8, 55, 31 },   { 175, 5, 55, 35 },   195, 27, 175, 8  },
+    /* C3 */ { { 55, 56, 55, 31 },   { 55, 56, 55, 35 },   75, 75,  55, 56  },
+    /* C4 */ { { 175, 56, 55, 31 },  { 175, 56, 55, 35 },  195, 75, 175, 56 },
+    /* C5 */ { { 55, 104, 55, 31 },  { 55, 104, 55, 35 },  75, 123, 55, 104 },
+    /* C6 */ { { 175, 104, 55, 31 }, { 175, 104, 55, 35 }, 195, 123, 175, 104 },
+    /* C7 */ { { 55, 152, 55, 31 },  { 55, 152, 55, 35 },  75, 171, 55, 152 },
+    /* C8 */ { { 175, 152, 55, 31 }, { 175, 152, 55, 35 }, 195, 171, 175, 152 },
+    /* A1 */ { { 55, 198, 55, 31 },  { 55, 198, 55, 35 },  75, 219, 55, 198 },
+    /* A2 */ { { 175, 198, 55, 31 }, { 175, 198, 55, 35 }, 195, 219, 175, 198 },
+};
 
-            // g_gfx_op.fill_bmp(75,75,NULL, Array_BOARD_NUMBER[10]);
-            // g_gfx_op.fill_bmp(195,75,NULL, Array_BOARD_NUMBER[10]);
+static const int16_t s_time_digit_x[3] = { 40, 74, 107 };
 
-            // g_gfx_op.fill_bmp(75,123,NULL, Array_BOARD_NUMBER[10]);
-            // g_gfx_op.fill_bmp(195,123,NULL, Array_BOARD_NUMBER[10]);
+static uint8_t s_ui_page = 0xFFU;       /* 当前已绘制页面，0xFF 表示尚未绘制 */
+static uint8_t s_ui_page_dirty = 1U;    /* 1：需要整页重绘 */
+static uint8_t s_ui_charge_total = 0U;  /* 模式0 当前是否显示 TOTAL */
 
-            // g_gfx_op.fill_bmp(75,171,NULL, Array_BOARD_NUMBER[10]);
-            // g_gfx_op.fill_bmp(195,171,NULL, Array_BOARD_NUMBER[10]);
+static uint8_t s_prev_inserted[PD_PORT_COUNT];
+static uint8_t s_have_prev_inserted = 0U;
+static uint8_t s_any_inserted_prev = 0U;
 
-            // g_gfx_op.fill_bmp(75,219,NULL, Array_BOARD_NUMBER[10]);
-            // g_gfx_op.fill_bmp(195,219,NULL, Array_BOARD_NUMBER[10]);
-        //     sign1=1;
-        // }
-        //画板页对应数字位置显示
-        // g_gfx_op.fill_bmp(75,8,NULL,Array_BOARD_NUMBER[9]);
-        // g_gfx_op.fill_bmp(195,8,NULL, Array_BOARD_NUMBER[8]);
+static uint8_t s_board_prev_inserted[BOARD_PORT_COUNT];
+static uint16_t s_board_prev_power[BOARD_PORT_COUNT];
 
-        // g_gfx_op.fill_bmp(75,56,NULL, Array_BOARD_NUMBER[7]);
-        // g_gfx_op.fill_bmp(195,56,NULL, Array_BOARD_NUMBER[6]);
+static uint8_t s_flower_idx = 0U;
 
-        // g_gfx_op.fill_bmp(75,104,NULL, Array_BOARD_NUMBER[5]);
-        // g_gfx_op.fill_bmp(195,104,NULL, Array_BOARD_NUMBER[4]);
+static uint8_t s_time_progress_idx = 0U;
+static uint32_t s_time_start_tick = 0U;
+static uint16_t s_time_shown_min = 0xFFFFU;
 
-        // g_gfx_op.fill_bmp(75,152,NULL, Array_BOARD_NUMBER[3]);
-        // g_gfx_op.fill_bmp(195,152,NULL, Array_BOARD_NUMBER[2]);
+static uint8_t s_snail_active = 0U;
+static uint8_t s_snail_loop = 0U;
+static uint8_t s_snail_frame = 0U;
 
-        // g_gfx_op.fill_bmp(75,198,NULL, Array_BOARD_NUMBER[1]);
-        // g_gfx_op.fill_bmp(195,198,NULL, Array_BOARD_NUMBER[0]);
-    // } 
-    // else if(g_key_ui_mode==2)
-    // {
-        if(sign1==0)
+/**
+ * @brief  汇总 10 个端口功率，整数 W，超过 999 钳位
+ */
+static uint16_t ui_total_power(void)
+{
+    uint32_t total = 0UL;
+    uint8_t i;
+
+    for (i = 0U; i < (uint8_t)PD_PORT_COUNT; i++)
+    {
+        total += (uint32_t)g_pd_port_data[i].power_w;
+    }
+    if (total > TOTAL_DIGIT_MAX)
+    {
+        total = TOTAL_DIGIT_MAX;
+    }
+    return (uint16_t)total;
+}
+
+/* ---------- BOARD 画板页 ---------- */
+
+/**
+ * @brief  绘制端口功率数字：最多 3 位，按位数在 55px 单元格内居中
+ */
+static void board_draw_port_digits(uint8_t port, uint16_t power_w)
+{
+    const board_port_layout_t *layout = &s_board_layout[port];
+    uint8_t digits[3];
+    uint8_t count;
+    uint8_t i;
+    uint16_t value = power_w;
+    int16_t start_x;
+
+    if (value > BOARD_DIGIT_MAX)
+    {
+        value = BOARD_DIGIT_MAX;
+    }
+
+    if (value >= 100U)
+    {
+        digits[0] = (uint8_t)(value / 100U);
+        digits[1] = (uint8_t)((value / 10U) % 10U);
+        digits[2] = (uint8_t)(value % 10U);
+        count = 3U;
+    }
+    else if (value >= 10U)
+    {
+        digits[0] = (uint8_t)(value / 10U);
+        digits[1] = (uint8_t)(value % 10U);
+        count = 2U;
+    }
+    else
+    {
+        digits[0] = (uint8_t)value;
+        count = 1U;
+    }
+
+    /* 数字图宽 15px：1/2/3 位起点相对单元格左边界偏移 20/12/5 */
+    start_x = (int16_t)(layout->digit_x +
+                        (int16_t)((BOARD_CELL_WIDTH - ((uint16_t)count * BOARD_DIGIT_WIDTH)) / 2U));
+
+    for (i = 0U; i < count; i++)
+    {
+        g_gfx_op.fill_bmp((int16_t)(start_x + (int16_t)(i * BOARD_DIGIT_WIDTH)),
+                          layout->digit_y,
+                          NULL,
+                          Array_BOARD_NUMBER[digits[i]]);
+    }
+}
+
+/**
+ * @brief  端口插入/功率变化时绘制：描黑 + 字母 W + 功率数字
+ */
+static void board_draw_port(uint8_t port, uint16_t power_w)
+{
+    const board_port_layout_t *layout = &s_board_layout[port];
+
+    g_gfx_op.fill_rect(&layout->full, 0x0000);
+    g_gfx_op.fill_bmp(layout->w_x, layout->w_y, NULL, Array_BOARD_NUMBER[10]);
+    board_draw_port_digits(port, power_w);
+}
+
+/**
+ * @brief  端口拔出时用底板区域恢复
+ */
+static void board_restore_port(uint8_t port)
+{
+    const board_port_layout_t *layout = &s_board_layout[port];
+
+    g_gfx_op.fill_bmp(layout->temp.x, layout->temp.y, &layout->temp, Array_BOARD[0]);
+}
+
+/**
+ * @brief  进入画板页：绘制底板并全量绘制当前已插入端口
+ */
+static void ui_board_enter(void)
+{
+    uint8_t port;
+    uint8_t inserted;
+    uint16_t power;
+
+    g_gfx_op.fill_bmp(0, 0, NULL, Array_BOARD[0]);
+
+    for (port = 0U; port < (uint8_t)BOARD_PORT_COUNT; port++)
+    {
+        inserted = g_pd_port_data[port].inserted;
+        power = g_pd_port_data[port].power_w;
+        if (inserted != 0U)
         {
-            g_gfx_op.fill_bmp(0, 0, NULL,Array_TIME_PAGE[0]);
-            sign1=1; 
+            board_draw_port(port, power);
         }
-        //时间页数字对应位置显示
-        g_gfx_op.fill_bmp(40,64,NULL, Array_TIME_NUMBER[1]);//百位
-        g_gfx_op.fill_bmp(74,64,NULL, Array_TIME_NUMBER[1]);//十位
-        g_gfx_op.fill_bmp(107,64,NULL, Array_TIME_NUMBER[1]);//个位
+        s_board_prev_inserted[port] = inserted;
+        s_board_prev_power[port] = power;
+    }
+}
 
-        g_gfx_op.fill_bmp(40,115,NULL, Array_TIME_NUMBER[1]);//百位
-        g_gfx_op.fill_bmp(74,115,NULL, Array_TIME_NUMBER[1]);//十位
-        g_gfx_op.fill_bmp(107,115,NULL, Array_TIME_NUMBER[1]);//个位
+/**
+ * @brief  画板页任务：仅在端口插入状态/功率变化时刷新对应区域
+ */
+static void ui_board_task(void)
+{
+    uint8_t port;
+    uint8_t inserted;
+    uint16_t power;
 
-        
-        for(uint8_t i=0;i<47;i++)
+    for (port = 0U; port < (uint8_t)BOARD_PORT_COUNT; port++)
+    {
+        inserted = g_pd_port_data[port].inserted;
+        power = g_pd_port_data[port].power_w;
+
+        if ((inserted != 0U) && (s_board_prev_inserted[port] == 0U))
         {
-            g_gfx_op.fill_bmp(20, 160, NULL, Array_PROGRESS[i]);
+            board_draw_port(port, power);
+        }
+        else if ((inserted != 0U) && (s_board_prev_inserted[port] != 0U) &&
+                 (power != s_board_prev_power[port]))
+        {
+            board_draw_port(port, power);
+        }
+        else if ((inserted == 0U) && (s_board_prev_inserted[port] != 0U))
+        {
+            board_restore_port(port);
         }
 
-    // }
-    // else{
-    //     rect_t full = { 0, 0, 240, 240 };
-    //     g_gfx_op.fill_rect(&full, 0x0000);  
-    // } 
-                     
+        s_board_prev_inserted[port] = inserted;
+        s_board_prev_power[port] = power;
+    }
+}
+
+/* ---------- TIME 计时页 ---------- */
+
+/**
+ * @brief  已计时分钟数（无插入返回 0）
+ */
+static uint32_t ui_time_elapsed_minutes(uint8_t any_inserted)
+{
+    if (any_inserted == 0U)
+    {
+        return 0UL;
+    }
+    return (uint32_t)((HAL_GetTick() - s_time_start_tick) / 60000UL);
+}
+
+/**
+ * @brief  绘制 3 位补零数字行（百/十/个位）
+ */
+static void time_draw_digit_row(uint16_t value, int16_t y)
+{
+    uint8_t d0;
+    uint8_t d1;
+    uint8_t d2;
+
+    if (value > 999U)
+    {
+        value = 999U;
+    }
+    d0 = (uint8_t)(value / 100U);
+    d1 = (uint8_t)((value / 10U) % 10U);
+    d2 = (uint8_t)(value % 10U);
+
+    g_gfx_op.fill_bmp(s_time_digit_x[0], y, NULL, Array_TIME_NUMBER[d0]);
+    g_gfx_op.fill_bmp(s_time_digit_x[1], y, NULL, Array_TIME_NUMBER[d1]);
+    g_gfx_op.fill_bmp(s_time_digit_x[2], y, NULL, Array_TIME_NUMBER[d2]);
+}
+
+/**
+ * @brief  TIME 页整页绘制：底板 + 时/分数字 + 进度帧
+ */
+static void ui_time_draw_full(uint8_t any_inserted)
+{
+    uint32_t elapsed_min;
+    uint16_t hours;
+    uint16_t minutes;
+    uint8_t frame;
+
+    g_gfx_op.fill_bmp(0, 0, NULL, Array_TIME_PAGE[0]);
+
+    elapsed_min = ui_time_elapsed_minutes(any_inserted);
+    hours = (uint16_t)(elapsed_min / 60UL);
+    if (hours > 999U)
+    {
+        hours = 999U;
+    }
+    minutes = (uint16_t)(elapsed_min % 60UL);
+    s_time_shown_min = (uint16_t)(((uint32_t)hours * 60UL) + (uint32_t)minutes);
+    time_draw_digit_row(hours, 64);
+    time_draw_digit_row(minutes, 115);
+
+    frame = (any_inserted != 0U) ? s_time_progress_idx : 0U;
+    g_gfx_op.fill_bmp(20, 160, NULL, Array_PROGRESS[frame]);
+}
+
+/**
+ * @brief  TIME 页任务：有插入时计时刷新数字并循环播放进度动画
+ */
+static void ui_time_task(uint8_t any_inserted)
+{
+    uint32_t elapsed_min;
+    uint16_t hours;
+    uint16_t minutes;
+    uint16_t now_min;
+
+    if (any_inserted == 0U)
+    {
+        return;
+    }
+
+    elapsed_min = ui_time_elapsed_minutes(1U);
+    hours = (uint16_t)(elapsed_min / 60UL);
+    if (hours > 999U)
+    {
+        hours = 999U;
+    }
+    minutes = (uint16_t)(elapsed_min % 60UL);
+    now_min = (uint16_t)(((uint32_t)hours * 60UL) + (uint32_t)minutes);
+
+    /* 小时/分钟变化时才重绘数字 */
+    if (now_min != s_time_shown_min)
+    {
+        s_time_shown_min = now_min;
+        time_draw_digit_row(hours, 64);
+        time_draw_digit_row(minutes, 115);
+    }
+
+    /* 循环播放进度动画 */
+    s_time_progress_idx++;
+    if (s_time_progress_idx >= UI_PROGRESS_FRAME_COUNT)
+    {
+        s_time_progress_idx = 0U;
+    }
+    g_gfx_op.fill_bmp(20, 160, NULL, Array_PROGRESS[s_time_progress_idx]);
+}
+
+/* ---------- FLOWER/TOTAL 充电页 ---------- */
+
+/**
+ * @brief  模式0 任务：无插入循环 FLOWER；有插入显示 TOTAL 动画+总功率
+ */
+static void ui_charge_task(uint8_t any_inserted)
+{
+    if (any_inserted != 0U)
+    {
+        if (s_ui_charge_total == 0U)
+        {
+            s_ui_charge_total = 1U;
+            s_full_drawn = 0U;
+        }
+        total_page_task(ui_total_power());
+    }
+    else
+    {
+        if (s_ui_charge_total != 0U)
+        {
+            s_ui_charge_total = 0U;
+            s_flower_idx = 0U;
+            s_full_drawn = 0U;
+        }
+        g_gfx_op.fill_bmp(0, 0, NULL, Array_FLOWER[s_flower_idx]);
+        s_flower_idx++;
+        if (s_flower_idx >= UI_FLOWER_FRAME_COUNT)
+        {
+            s_flower_idx = 0U;
+        }
+    }
+}
+
+/* ---------- SNAIL 动画 ---------- */
+
+/**
+ * @brief  蜗牛动画任务：20 帧 × 3 次循环，播完后标记整页重绘
+ */
+static void ui_snail_task(void)
+{
+    g_gfx_op.fill_bmp(0, 0, NULL, Array_SNAIL[s_snail_frame]);
+
+    s_snail_frame++;
+    if (s_snail_frame >= UI_SNAIL_FRAME_COUNT)
+    {
+        s_snail_frame = 0U;
+        s_snail_loop++;
+        if (s_snail_loop >= UI_SNAIL_LOOP_COUNT)
+        {
+            s_snail_loop = 0U;
+            s_snail_active = 0U;
+            s_ui_page_dirty = 1U;
+        }
+    }
+}
+
+/* ---------- 页面切换 ---------- */
+
+/**
+ * @brief  进入指定模式页面并完成整页绘制
+ */
+static void ui_enter_page(uint8_t mode, uint8_t any_inserted)
+{
+    switch (mode)
+    {
+    case UI_MODE_CHARGE:
+        s_flower_idx = 0U;
+        s_full_drawn = 0U;
+        s_ui_charge_total = (any_inserted != 0U) ? 1U : 0U;
+        ui_charge_task(any_inserted);
+        break;
+
+    case UI_MODE_BOARD:
+        ui_board_enter();
+        break;
+
+    case UI_MODE_TIME:
+        if (any_inserted == 0U)
+        {
+            s_time_progress_idx = 0U;
+        }
+        s_time_shown_min = 0xFFFFU;
+        ui_time_draw_full(any_inserted);
+        break;
+
+    case UI_MODE_BLACK:
+    default:
+        {
+            rect_t full = { 0, 0, 240, 240 };
+            g_gfx_op.fill_rect(&full, 0x0000);
+        }
+        break;
+    }
+}
+
+/**
+ * @brief  主循环业务逻辑：采样任务 + 按键切页 + 各页面动画/刷新 + SNAIL 叠加
+ */
+void user_loop(void)
+{
+    uint8_t target_mode;
+    uint8_t any_inserted;
+    uint8_t c1c4_rising;
+    uint8_t port;
+    uint8_t inserted;
+
+    APP_ADC_Task();
+    // APP_I2C_Task();
+    PD_Port_Task();
+
+    /* 读取端口插入状态，检测 C1~C4 上升沿与任意插入状态 */
+    any_inserted = 0U;
+    c1c4_rising = 0U;
+    for (port = 0U; port < (uint8_t)PD_PORT_COUNT; port++)
+    {
+        inserted = g_pd_port_data[port].inserted;
+        if (inserted != 0U)
+        {
+            any_inserted = 1U;
+        }
+        if ((s_have_prev_inserted != 0U) && (port < (uint8_t)PD_PORT_C5) &&
+            (s_prev_inserted[port] == 0U) && (inserted != 0U))
+        {
+            c1c4_rising = 1U;
+        }
+        s_prev_inserted[port] = inserted;
+    }
+    s_have_prev_inserted = 1U;
+
+    /* 有/无插入状态变化：TIME 计时与进度动画复位 */
+    if (any_inserted != s_any_inserted_prev)
+    {
+        s_time_start_tick = HAL_GetTick();
+        s_time_progress_idx = 0U;
+        s_time_shown_min = 0xFFFFU;
+        if ((s_ui_page == UI_MODE_TIME) && (s_snail_active == 0U))
+        {
+            s_ui_page_dirty = 1U;
+        }
+        s_any_inserted_prev = any_inserted;
+    }
+
+    /* C1~C4 任一从 0 变 1：播放 3 次蜗牛动画，期间不响应按键切页 */
+    if ((c1c4_rising != 0U) && (s_snail_active == 0U))
+    {
+        s_snail_active = 1U;
+        s_snail_loop = 0U;
+        s_snail_frame = 0U;
+    }
+    if (s_snail_active != 0U)
+    {
+        ui_snail_task();
+        return;
+    }
+
+    /* 按键切页或页面失效：完整重绘目标页面 */
+    target_mode = (uint8_t)(g_key_ui_mode % UI_MODE_COUNT);
+    if ((target_mode != s_ui_page) || (s_ui_page_dirty != 0U))
+    {
+        ui_enter_page(target_mode, any_inserted);
+        s_ui_page = target_mode;
+        s_ui_page_dirty = 0U;
+        return;
+    }
+
+    /* 当前页面持续逻辑 */
+    switch (s_ui_page)
+    {
+    case UI_MODE_CHARGE:
+        ui_charge_task(any_inserted);
+        break;
+
+    case UI_MODE_BOARD:
+        ui_board_task();
+        break;
+
+    case UI_MODE_TIME:
+        ui_time_task(any_inserted);
+        break;
+
+    case UI_MODE_BLACK:
+    default:
+        break;
+    }
 }
