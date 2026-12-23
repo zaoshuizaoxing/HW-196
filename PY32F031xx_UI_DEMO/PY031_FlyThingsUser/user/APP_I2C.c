@@ -1,4 +1,4 @@
-#include "APP_I2C.h"
+ #include "APP_I2C.h"
 
 #define APP_I2C_CLOCK_SPEED_HZ     100000U
 #define APP_I2C_PAYLOAD_SIZE       6U
@@ -8,9 +8,9 @@
 
 typedef enum
 {
-    APP_I2C_STATE_READ = 0,     /* 5 轮读取中，每次 Task 推进一笔事务 */
+    APP_I2C_STATE_READ = 0,     /* 3 轮读取中，每次 Task 完成一整轮（6 笔事务） */
     APP_I2C_STATE_WAIT_WRITE,   /* 读取+滤波完成 后时间戳等待 250ms */
-    APP_I2C_STATE_WRITE,        /* 向 0x40 回写 0x30 状态，每次 Task 写一个从机 */
+    APP_I2C_STATE_WRITE,        /* 向 0x40 回写 0x30 状态，每次 Task 写完两个从机 */
     APP_I2C_STATE_WAIT_READ     /* 写入完成后时间戳等待 250ms 回到读取 */
 } app_i2c_state_e;
 
@@ -24,7 +24,7 @@ typedef struct
     uint8_t  i_ok[APP_I2C_READ_ROUNDS];
     uint8_t  status[APP_I2C_READ_ROUNDS];    /* 每轮 0x30 状态值 */
     uint8_t  status_ok[APP_I2C_READ_ROUNDS]; /* 每轮 0x30 是否读取成功 */
-    uint8_t  status_vote_val;                /* 本轮 5 轮多数表决结果（供 0x40 回写） */
+    uint8_t  status_vote_val;                /* 本轮 3 轮多数表决结果（供 0x40 回写） */
     uint8_t  status_vote_valid;              /* 本轮多数表决是否得到严格多数 */
 } app_i2c_raw_t;
 
@@ -43,6 +43,10 @@ static app_i2c_state_e s_state = APP_I2C_STATE_READ;
 static uint8_t s_read_step = 0U;
 static uint8_t s_write_index = 0U;
 static uint32_t s_state_tick = 0U;
+
+/* 上次成功写入从机 0x40 的状态值，用于与本次多数表决结果比较，一致时跳过写入 */
+static uint8_t s_last_status[APP_I2C_SLAVE_COUNT];
+static uint8_t s_last_status_valid[APP_I2C_SLAVE_COUNT];
 
 /**
  * @brief  I2C MSP 初始化：使能 GPIOF/I2C1 时钟，PF0=SDA、PF1=SCL 复用 AF12 开漏
@@ -125,7 +129,7 @@ static uint8_t app_i2c_mem_write_retry(uint16_t dev_addr, uint16_t reg, uint8_t 
 }
 
 /**
- * @brief  清零 5 轮采样缓存及本轮状态有效标志
+ * @brief  清零 3 轮采样缓存及本轮状态有效标志
  */
 static void app_i2c_clear_samples(void)
 {
@@ -151,8 +155,9 @@ static void app_i2c_clear_samples(void)
 }
 
 /**
- * @brief  5 轮去极值平均滤波：有效样本 >=3 时去掉 1 个最大值和 1 个最小值后平均
- * @param  samples  5 轮样本
+ * @brief  3 轮中值滤波：对有效样本升序排序后取中位数
+ *         有效样本为奇数时取中间值，为偶数（如 2 个）时取中间两值平均
+ * @param  samples  3 轮样本
  * @param  ok       各轮采样是否有效
  * @param  out      滤波结果
  * @param  valid    输出 1 有效、0 无有效样本
@@ -161,9 +166,8 @@ static void app_i2c_filter_u16(const uint16_t *samples, const uint8_t *ok, uint1
 {
     uint16_t values[APP_I2C_READ_ROUNDS];
     uint16_t key;
-    uint32_t sum = 0UL;
+    uint32_t sum;
     uint8_t count = 0U;
-    uint8_t used;
     uint8_t i;
     uint8_t j;
 
@@ -182,41 +186,33 @@ static void app_i2c_filter_u16(const uint16_t *samples, const uint8_t *ok, uint1
         return;
     }
 
-    if (count >= 3U)
+    /* 升序排序 */
+    for (i = 1U; i < count; i++)
     {
-        /* 升序排序，去掉 values[0]（最小）和 values[count-1]（最大） */
-        for (i = 1U; i < count; i++)
+        key = values[i];
+        j = i;
+        while ((j > 0U) && (values[j - 1U] > key))
         {
-            key = values[i];
-            j = i;
-            while ((j > 0U) && (values[j - 1U] > key))
-            {
-                values[j] = values[j - 1U];
-                j--;
-            }
-            values[j] = key;
+            values[j] = values[j - 1U];
+            j--;
         }
-        for (i = 1U; i < (uint8_t)(count - 1U); i++)
-        {
-            sum += values[i];
-        }
-        used = (uint8_t)(count - 2U);
+        values[j] = key;
+    }
+
+    if ((count & 1U) != 0U)
+    {
+        *out = values[count / 2U];
     }
     else
     {
-        for (i = 0U; i < count; i++)
-        {
-            sum += values[i];
-        }
-        used = count;
+        sum = (uint32_t)values[(count / 2U) - 1U] + (uint32_t)values[count / 2U];
+        *out = (uint16_t)((sum + 1UL) / 2UL);
     }
-
-    *out = (uint16_t)((sum + (used / 2U)) / used);
     *valid = 1U;
 }
 
 /**
- * @brief  0x30 状态 5 轮多数表决：在成功读取的样本中，某值票数超过一半则采纳
+ * @brief  0x30 状态 3 轮多数表决：在成功读取的样本中，某值票数超过一半则采纳
  * @param  src    采样缓存
  * @param  out    表决结果
  * @param  valid  输出 1 得到严格多数、0 无有效样本或无严格多数
@@ -276,7 +272,7 @@ static void app_i2c_vote_status(const app_i2c_raw_t *src, uint8_t *out, uint8_t 
 }
 
 /**
- * @brief  5 轮读取结束后滤波并提交到全局数据（无效字段保留上次值）
+ * @brief  3 轮读取结束后滤波并提交到全局数据（无效字段保留上次值）
  */
 static void app_i2c_commit(void)
 {
@@ -334,8 +330,9 @@ static void app_i2c_commit(void)
 }
 
 /**
- * @brief  READ 状态推进一步：每步只执行一笔 I2C 事务
+ * @brief  READ 状态推进一步：执行一笔 I2C 事务
  *         步骤顺序（每轮 6 步）：2c@0x30 -> 2d@0x30 -> 2c@0x10 -> 2d@0x10 -> 2c@0x11 -> 2d@0x11
+ *         由 APP_I2C_Task 每次调用循环执行一整轮 6 步
  */
 static void app_i2c_handle_read_step(uint32_t now)
 {
@@ -386,20 +383,32 @@ static void app_i2c_handle_read_step(uint32_t now)
 }
 
 /**
- * @brief  WRITE 状态推进一步：每步向一个从机的 0x40 写入其本轮 0x30 多数表决结果
+ * @brief  WRITE 状态推进一步：向一个从机的 0x40 写入其本轮 0x30 多数表决结果
+ *         本次表决结果与上次成功写入的状态一致时跳过写入
+ *         由 APP_I2C_Task 在同一次调用内循环写完两个从机
  */
 static void app_i2c_handle_write_step(uint32_t now)
 {
     uint8_t status;
+    uint8_t write_ok;
 
     if (s_write_index < APP_I2C_SLAVE_COUNT)
     {
         if (s_raw[s_write_index].status_vote_valid != 0U)
         {
             status = s_raw[s_write_index].status_vote_val;
-            (void)app_i2c_mem_write_retry(s_slave_addr[s_write_index],
-                                          APP_I2C_REG_STATUS_WR,
-                                          status);
+            if ((s_last_status_valid[s_write_index] == 0U) ||
+                (s_last_status[s_write_index] != status))
+            {
+                write_ok = app_i2c_mem_write_retry(s_slave_addr[s_write_index],
+                                                   APP_I2C_REG_STATUS_WR,
+                                                   status);
+                if (write_ok != 0U)
+                {
+                    s_last_status[s_write_index] = status;
+                    s_last_status_valid[s_write_index] = 1U;
+                }
+            }
         }
         s_write_index++;
     }
@@ -432,6 +441,9 @@ void APP_I2C_Init(void)
         g_app_i2c_data.slave[i].status_valid = 0U;
         g_app_i2c_data.slave[i].voltage_valid = 0U;
         g_app_i2c_data.slave[i].current_valid = 0U;
+
+        s_last_status[i] = 0U;
+        s_last_status_valid[i] = 0U;
 
         s_raw[i].status_vote_val = 0U;
         s_raw[i].status_vote_valid = 0U;
@@ -470,8 +482,9 @@ void APP_I2C_Init(void)
 }
 
 /**
- * @brief  周期任务：非阻塞状态机推进
- *         读取 5 轮 -> 滤波 -> 时间戳等待 250ms -> 回写 0x40 -> 时间戳等待 250ms -> 重新读取
+ * @brief  周期任务：状态机推进
+ *         每次调用完成一轮 6 笔读取，3 轮后滤波提交 -> 时间戳等待 250ms
+ *         -> 单次调用写完两个从机的 0x40 -> 时间戳等待 250ms -> 重新读取
  */
 void APP_I2C_Task(void)
 {
@@ -487,7 +500,16 @@ void APP_I2C_Task(void)
     switch (s_state)
     {
     case APP_I2C_STATE_READ:
-        app_i2c_handle_read_step(now);
+        {
+            uint8_t step;
+            /* 每次调用完成一轮 6 笔事务（idx 0~5），3 轮共 3 次主循环调用 */
+            for (step = 0U;
+                 (step < APP_I2C_STEPS_PER_ROUND) && (s_state == APP_I2C_STATE_READ);
+                 step++)
+            {
+                app_i2c_handle_read_step(now);
+            }
+        }
         break;
 
     case APP_I2C_STATE_WAIT_WRITE:
@@ -499,7 +521,11 @@ void APP_I2C_Task(void)
         break;
 
     case APP_I2C_STATE_WRITE:
-        app_i2c_handle_write_step(now);
+        /* 单次调用内连续写完两个从机的 0x40，完成后进入 WAIT_READ */
+        while (s_state == APP_I2C_STATE_WRITE)
+        {
+            app_i2c_handle_write_step(now);
+        }
         break;
 
     case APP_I2C_STATE_WAIT_READ:

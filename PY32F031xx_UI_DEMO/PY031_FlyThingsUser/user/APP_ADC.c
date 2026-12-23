@@ -1,14 +1,48 @@
-#include "APP_ADC.h"
+#include "APP_ADC.h" 
 
 #define APP_ADC_VREF_MV             3300UL
 #define APP_ADC_ADC_MAX             4095UL
 #define APP_ADC_SHUNT_MOHM          50UL
 #define APP_ADC_FILTER_SAMPLES      10U
 #define APP_ADC_FILTER_USED         (APP_ADC_FILTER_SAMPLES - 2U)
-#define APP_ADC_PERIOD_MS           100U
+#define APP_ADC_PERIOD_MS           500U
 #define APP_ADC_CONV_TIMEOUT_MS     2U
 #define APP_ADC_SAMPLE_TIME         ADC_SAMPLETIME_134CYCLES_5
-#define APP_ADC_VOLTAGE_GAIN        11UL
+#define APP_ADC_VOLTAGE_GAIN        11UL//电压增益
+
+/* 两点线性校准：V = K*S + B，S 为采样值，偏移量单位与输出一致（电压 mV、电流 mA），K 采用 Q16 定点 */
+typedef struct
+{
+    int32_t k_q16;
+    int32_t b_offset;
+} app_adc_cal_t;
+
+/* 电压：由 5V(5335mV)、20V(20438mV) 两点拟合：K = 15000/15103 ≈ 0.99318，B ≈ -298.6mV */
+#define APP_ADC_VOL_CAL_K_Q16       65089L
+#define APP_ADC_VOL_CAL_B_MV        (-299L)
+
+static const app_adc_cal_t s_voltage_cal[APP_ADC_VOLTAGE_COUNT] =
+{
+    {APP_ADC_VOL_CAL_K_Q16, APP_ADC_VOL_CAL_B_MV},   /* PA1 电压校准参数 */
+    {APP_ADC_VOL_CAL_K_Q16, APP_ADC_VOL_CAL_B_MV},   /* PA2 暂用同一组，可按通道单独标定 */
+    {APP_ADC_VOL_CAL_K_Q16, APP_ADC_VOL_CAL_B_MV}    /* PA3 暂用同一组，可按通道单独标定 */
+};
+
+/* 电流：由 1A(1145mA)、3A(3291mA) 两点拟合：
+ * K = (3000-1000)/(3291-1145) = 2000/2146 ≈ 0.931966，Q16 = 61077
+ * B = 1000 - K*1145 ≈ -55.1mA → -55mA */
+#define APP_ADC_CUR_CAL_K_Q16       61077L
+#define APP_ADC_CUR_CAL_B_MA        (-50L)
+
+static const app_adc_cal_t s_current_cal[APP_ADC_CURRENT_COUNT] =
+{
+    {APP_ADC_CUR_CAL_K_Q16, APP_ADC_CUR_CAL_B_MA},   /* PA4 电流校准参数 */
+    {APP_ADC_CUR_CAL_K_Q16, APP_ADC_CUR_CAL_B_MA},   /* PA5 暂用同一组，可按通道单独标定 */
+    {65000, -10},   /* PA6 暂用同一组，可按通道单独标定 */
+    {65000,  -10L},   /* PA7 暂用同一组，可按通道单独标定 */
+    {APP_ADC_CUR_CAL_K_Q16, APP_ADC_CUR_CAL_B_MA},   /* PB0 暂用同一组，可按通道单独标定 */
+    {APP_ADC_CUR_CAL_K_Q16, APP_ADC_CUR_CAL_B_MA}    /* PB1 暂用同一组，可按通道单独标定 */
+};
 typedef enum
 {
     APP_ADC_VOLT_PA1 = 0,   /* ADC_IN1 */
@@ -86,7 +120,7 @@ static uint8_t app_adc_read_single(uint32_t channel, uint16_t *raw)
     if (HAL_ADC_ConfigChannel(&s_adc_handle, &channel_conf) != HAL_OK)
     {
         return 0U;
-    }
+    }  
 
     if (HAL_ADC_Start(&s_adc_handle) != HAL_OK)
     {
@@ -138,12 +172,12 @@ static uint8_t app_adc_measure_filtered(uint32_t channel, uint16_t *avg_raw)
         samples[j] = key;
     }
 
-    for (i = 1U; i < (APP_ADC_FILTER_SAMPLES - 1U); i++)
+    for (i = 2U; i < (APP_ADC_FILTER_SAMPLES - 2U); i++)
     {
         sum += samples[i];
     }
 
-    *avg_raw = (uint16_t)((sum + (APP_ADC_FILTER_USED / 2U)) / APP_ADC_FILTER_USED);
+    *avg_raw = (uint16_t)(sum / (APP_ADC_FILTER_USED-2));
     return 1U;
 }
 
@@ -161,6 +195,54 @@ static uint16_t app_adc_raw_to_mv(uint16_t raw)
 static uint32_t app_adc_mv_to_ma(uint16_t mv)
 {
     return ((uint32_t)mv * 1000UL) / APP_ADC_SHUNT_MOHM;
+}
+
+/**
+ * @brief  通用两点线性校准：Out = K*S + B（Q16 定点），负值钳位到 0
+ * @param  cal       校准参数
+ * @param  sample    采样值
+ * @return 校准后的值
+ */
+static int32_t app_adc_linear_calibrate(const app_adc_cal_t *cal, int32_t sample)
+{
+    int32_t value;
+
+    value = (int32_t)((((int64_t)sample * cal->k_q16) + 32768) >> 16);
+    value += cal->b_offset;
+    if (value < 0)
+    {
+        value = 0;
+    }
+    return value;
+}
+
+/**
+ * @brief  电压通道两点线性校准，输出钳位到 0~65535mV
+ * @param  index     电压通道序号
+ * @param  sample_mv 采样值（mV）
+ * @return 校准后的电压值（mV）
+ */
+static uint16_t app_adc_voltage_calibrate(uint8_t index, int32_t sample_mv)
+{
+    int32_t value;
+
+    value = app_adc_linear_calibrate(&s_voltage_cal[index], sample_mv);
+    if (value > 65535)
+    {
+        value = 65535;
+    }
+    return (uint16_t)value;
+}
+
+/**
+ * @brief  电流通道两点线性校准，输出单位 mA
+ * @param  index     电流通道序号
+ * @param  sample_ma 采样值（mA）
+ * @return 校准后的电流值（mA）
+ */
+static uint32_t app_adc_current_calibrate(uint8_t index, int32_t sample_ma)
+{
+    return (uint32_t)app_adc_linear_calibrate(&s_current_cal[index], sample_ma);
 }
 
 /**
@@ -215,6 +297,7 @@ void APP_ADC_Sample(void)
 {
     uint16_t avg_raw;
     uint16_t voltage_mv;
+    uint32_t port_mv;
     uint8_t i;
 
     if (s_adc_ready == 0U)
@@ -227,7 +310,8 @@ void APP_ADC_Sample(void)
         if (app_adc_measure_filtered(s_adc_channels[i], &avg_raw) != 0U)
         {
             voltage_mv = app_adc_raw_to_mv(avg_raw);
-            g_app_adc_data.voltage_mv[i] = voltage_mv * APP_ADC_VOLTAGE_GAIN;
+            port_mv = (uint32_t)voltage_mv * APP_ADC_VOLTAGE_GAIN;
+            g_app_adc_data.voltage_mv[i] = app_adc_voltage_calibrate(i, (int32_t)port_mv);
         }
     }
 
@@ -236,7 +320,7 @@ void APP_ADC_Sample(void)
         if (app_adc_measure_filtered(s_adc_channels[APP_ADC_VOLTAGE_COUNT + i], &avg_raw) != 0U)
         {
             voltage_mv = app_adc_raw_to_mv(avg_raw);
-            g_app_adc_data.current_ma[i] = app_adc_mv_to_ma(voltage_mv);
+            g_app_adc_data.current_ma[i] = app_adc_current_calibrate(i, (int32_t)app_adc_mv_to_ma(voltage_mv));
         }
     }
 }

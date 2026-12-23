@@ -24,6 +24,7 @@
 .\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_adc.h
 .\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_flash.h
 .\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_i2c.h
+.\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_iwdg.h
 .\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_pwr.h
 .\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_spi.h
 .\output\key_app.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_uart.h

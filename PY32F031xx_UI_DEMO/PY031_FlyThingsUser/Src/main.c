@@ -40,16 +40,15 @@ void user_init(void);
 
 void user_loop(void);
 /**
-  * @brief  Main program
+  * @brief  Main program 10043
   * @retval int
   */
 int main(void)
 {
 	/* Reset of all peripherals, Initializes the Systick */
 	HAL_Init();
-  //0x2C, 0x2D为俩个i2c通讯的设备从地址，0x30
-	/* Configure Systemclock */
-	APP_SystemClockConfig();
+	/* Configure Systemclock */ 
+	APP_SystemClockConfig();	
 	user_init();
 	while (1)
 	{

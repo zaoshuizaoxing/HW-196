@@ -13,10 +13,10 @@
 #define APP_I2C_REG_CURRENT        0x11U   /* 读：C1/C2/A 口电流，6 字节小端 */
 #define APP_I2C_REG_STATUS_WR      0x40U   /* 写：回写 0x30 状态字节 */
 
-#define APP_I2C_READ_ROUNDS        5U
-#define APP_I2C_RETRY_MAX          3U      /* 每笔事务总尝试次数 */
-#define APP_I2C_STEP_DELAY_MS      250U
-#define APP_I2C_I2C_TIMEOUT_MS     10U
+#define APP_I2C_READ_ROUNDS        3U
+#define APP_I2C_RETRY_MAX          2U      /* 每笔事务总尝试次数 */
+#define APP_I2C_STEP_DELAY_MS      250U 
+#define APP_I2C_I2C_TIMEOUT_MS     5U
 
 #define APP_I2C_PORT_C1            0x01U   /* 0x30 bit0：C1 口插入 */
 #define APP_I2C_PORT_C2            0x02U   /* 0x30 bit1：C2 口插入 */

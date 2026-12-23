@@ -8,10 +8,10 @@
 #define KEY_APP_PIN             GPIO_PIN_2
 #define KEY_APP_EXTI_IRQ        EXTI2_3_IRQn
 #define KEY_APP_EXTI_HANDLER    EXTI2_3_IRQHandler
-#define KEY_APP_DEBOUNCE_MS     50U
+#define KEY_APP_DEBOUNCE_MS     20U
 
 /*
- * 每次有效按键按下后递增，供 UI 读取切换模式。
+ * 每次有效按键按下后递增，供 UI 读取切换模式。咩咩咩咩咩咩咩咩咩咩咩咩咩咩咩咩咩咩咩               
  * UI 可按实际模式数量取模，例如：
  * mode = g_key_ui_mode % UI_MODE_COUNT;
  */

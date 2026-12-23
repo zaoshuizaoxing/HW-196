@@ -15,6 +15,7 @@
 ".\output\py32f031_hal_spi.o"
 ".\output\py32f031_hal_adc.o"
 ".\output\py32f031_hal_i2c.o"
+".\output\py32f031_hal_iwdg.o"
 "..\flyport\PY031_FlyThingslib.lib"
 ".\output\sdl_event.o"
 ".\output\video.o"

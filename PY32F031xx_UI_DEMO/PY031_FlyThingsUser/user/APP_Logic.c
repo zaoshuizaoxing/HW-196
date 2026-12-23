@@ -2,18 +2,54 @@
 
 /* 所有页面数字统一 500ms 刷新周期 */
 #define UI_NUMBER_REFRESH_MS        500U
+/* 总功率数字图片尺寸：45x62 */
+#define TOTAL_PAGE_DIGIT_HEIGHT     62U
 static uint32_t s_number_last_tick = 0U;
 
+/* 总功率数字增量刷新缓存：上次显示的位数与各位数字 */
+static uint8_t s_total_last_count = 0U;
+static uint8_t s_total_last_digits[3];
+
 /**
- * @brief  总功率数字绘制：不补前导零，1~3 位按实际宽度水平居中，Y=85
+ * @brief  复位总功率数字增量刷新缓存（整页重绘后调用）
  */
-static void   total_page_draw_number(uint16_t value)
+static void total_page_reset_number_cache(void)
+{
+    s_total_last_count = 0U;
+    s_total_last_digits[0] = 0U;
+    s_total_last_digits[1] = 0U;
+    s_total_last_digits[2] = 0U;
+}
+
+/**
+ * @brief  用静态背景帧恢复残留窄条（Array_TOTAL[0] 中间带与各帧一致）
+ */
+static void total_page_restore_strip(uint16_t x, uint16_t width)
+{
+    rect_t rc;
+
+    if (width == 0U)
+    {
+        return;
+    }
+    rc.x = (int16_t)x;
+    rc.y = TOTAL_PAGE_DIGIT_Y;
+    rc.w = width;
+    rc.h = TOTAL_PAGE_DIGIT_HEIGHT;
+    g_gfx_op.fill_bmp(rc.x, rc.y, &rc, Array_TOTAL[0]);
+}
+/*绘制总功率数字增量*/
+static void total_page_draw_number(uint16_t value)
 {
     uint8_t digits[3];
     uint8_t count;
     uint8_t i;
     uint16_t total_width;
+    uint16_t old_width;
+    uint16_t old_start;
+    uint16_t old_end;
     int16_t start_x;
+    uint16_t digit_step;
 
     if (value > 999U)
     {
@@ -31,24 +67,63 @@ static void   total_page_draw_number(uint16_t value)
     {
         digits[0] = (uint8_t)(value / 10U);
         digits[1] = (uint8_t)(value % 10U);
+        digits[2] = 0U;
         count = 2U;
     }
     else
     {
         digits[0] = (uint8_t)value;
+        digits[1] = 0U;
+        digits[2] = 0U;
         count = 1U;
     }
 
-    total_width = (uint16_t)count * TOTAL_PAGE_DIGIT_WIDTH;
+    digit_step = (uint16_t)TOTAL_PAGE_DIGIT_WIDTH + TOTAL_PAGE_DIGIT_GAP;
+    total_width = (uint16_t)(count * TOTAL_PAGE_DIGIT_WIDTH) +
+                  (uint16_t)((count - 1U) * TOTAL_PAGE_DIGIT_GAP);
     start_x = (int16_t)((TOTAL_PAGE_SCREEN_WIDTH - total_width) / 2U);
 
-    for (i = 0U; i < count; i++)
+    if ((s_total_last_count != 0U) && (count != s_total_last_count))
     {
-        g_gfx_op.fill_bmp((int16_t)(start_x + (int16_t)(i * TOTAL_PAGE_DIGIT_WIDTH)),
-                          TOTAL_PAGE_DIGIT_Y,
-                          NULL,
-                          Array_TOTAL_NUMBER[digits[i]]);
+        /* 位数变化：先恢复旧数字整段区域（含旧间隔，避免残留到新间隔中） */
+        old_width = (uint16_t)(s_total_last_count * TOTAL_PAGE_DIGIT_WIDTH) +
+                    (uint16_t)((s_total_last_count - 1U) * TOTAL_PAGE_DIGIT_GAP);
+        old_start = (uint16_t)((TOTAL_PAGE_SCREEN_WIDTH - old_width) / 2U);
+        old_end = (uint16_t)(old_start + old_width);
+        total_page_restore_strip(old_start, (uint16_t)(old_end - old_start));
     }
+
+    if (count == s_total_last_count)
+    {
+        /* 位数不变：仅重绘发生变化的位 */
+        for (i = 0U; i < count; i++)
+        {
+            if (digits[i] != s_total_last_digits[i])
+            {
+                g_gfx_op.fill_bmp((int16_t)(start_x + (int16_t)(i * digit_step)),
+                                  TOTAL_PAGE_DIGIT_Y,
+                                  NULL,
+                                  Array_TOTAL_NUMBER[digits[i]]);
+            }
+        }
+    }
+    else
+    {
+        /* 位数变化：绘制全部新数字（不透明 45x62 覆盖重叠区域） */
+        for (i = 0U; i < count; i++)
+        {
+            g_gfx_op.fill_bmp((int16_t)(start_x + (int16_t)(i * digit_step)),
+                              TOTAL_PAGE_DIGIT_Y,
+                              NULL,
+                              Array_TOTAL_NUMBER[digits[i]]);
+        }
+    }
+
+    /* 更新缓存 */
+    s_total_last_count = count;
+    s_total_last_digits[0] = digits[0];
+    s_total_last_digits[1] = digits[1];
+    s_total_last_digits[2] = digits[2];
 }
 
 
@@ -81,6 +156,7 @@ static void total_page_task(uint16_t s_value, uint8_t number_due)
         g_gfx_op.fill_bmp(0, 0, NULL, Array_TOTAL[0]);
         s_full_drawn = 1U;
         s_frame_idx = 1U;
+        total_page_reset_number_cache();
         number_changed = 1U;
     }
     else
@@ -286,10 +362,10 @@ static void time_draw_digit_row(uint16_t value, int16_t y)
     d0 = (uint8_t)(value / 100U);
     d1 = (uint8_t)((value / 10U) % 10U);
     d2 = (uint8_t)(value % 10U);
-
     g_gfx_op.fill_bmp(s_time_digit_x[0], y, NULL, Array_TIME_NUMBER[d0]);
     g_gfx_op.fill_bmp(s_time_digit_x[1], y, NULL, Array_TIME_NUMBER[d1]);
     g_gfx_op.fill_bmp(s_time_digit_x[2], y, NULL, Array_TIME_NUMBER[d2]);
+   
 }
 
 /**
@@ -477,8 +553,9 @@ void APP_Logic_Init(void)
     s_snail_active = 0U;
     s_snail_loop = 0U;
     s_snail_frame = 0U;
-    s_full_drawn = 0U;
+    s_full_drawn = 0U; 
     s_number_last_tick = HAL_GetTick();
+    total_page_reset_number_cache();
 
     for (i = 0U; i < (uint8_t)PD_PORT_COUNT; i++)
     {
@@ -493,7 +570,7 @@ void APP_Logic_Init(void)
     /* 开机动画页 */
     gui_context_open_page(0);
     gui_context_run();
-    HAL_Delay(4000);
+    HAL_Delay(3000);
 }
 
 /**

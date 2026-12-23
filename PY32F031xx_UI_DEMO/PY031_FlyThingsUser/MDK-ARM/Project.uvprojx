@@ -472,6 +472,11 @@
               <FileType>1</FileType>
               <FilePath>..\..\Drivers\PY32F031_HAL_Driver\Src\py32f031_hal_i2c.c</FilePath>
             </File>
+            <File>
+              <FileName>py32f031_hal_iwdg.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Drivers\PY32F031_HAL_Driver\Src\py32f031_hal_iwdg.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

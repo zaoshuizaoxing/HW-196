@@ -23,6 +23,7 @@
 .\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_adc.h
 .\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_flash.h
 .\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_i2c.h
+.\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_iwdg.h
 .\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_pwr.h
 .\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_spi.h
 .\output\video.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_uart.h

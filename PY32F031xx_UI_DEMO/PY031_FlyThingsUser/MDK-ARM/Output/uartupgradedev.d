@@ -23,6 +23,7 @@
 .\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_adc.h
 .\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_flash.h
 .\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_i2c.h
+.\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_iwdg.h
 .\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_pwr.h
 .\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_spi.h
 .\output\uartupgradedev.o: ..\..\Drivers\PY32F031_HAL_Driver\Inc\py32f031_hal_uart.h

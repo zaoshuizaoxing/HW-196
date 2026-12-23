@@ -203,6 +203,7 @@ static const uint8_t Array_BOARD_NUMBER[11]={
 
 /* 总功率页参数 */
 #define TOTAL_PAGE_DIGIT_WIDTH      45U
+#define TOTAL_PAGE_DIGIT_GAP        5U  /* 相邻数字之间的像素间隔 */
 #define TOTAL_PAGE_DIGIT_Y          85
 #define TOTAL_PAGE_NUMBER_REFRESH_MS 500U
 #define TOTAL_PAGE_FRAME_COUNT      30U

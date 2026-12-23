@@ -97,13 +97,40 @@ uint32_t _s_mem_buf[3072 / sizeof(uint32_t)];
 /* PD 充电 10 端口（C1~C8 + A1/A2）插入状态与功率缓冲区 */
 volatile pd_port_data_t g_pd_port_data[PD_PORT_COUNT];
 
+/* 独立看门狗：LSI 32768Hz / 256 = 128Hz，重载 768 对应约 6s 超时 */
+#define APP_IWDG_PRESCALER      IWDG_PRESCALER_256
+#define APP_IWDG_RELOAD         768U
+static IWDG_HandleTypeDef s_iwdg_handle;
+
+/**
+ * @brief  启动独立看门狗（约 6s 超时）
+ */
+static void APP_IWDG_Init(void)
+{
+    s_iwdg_handle.Instance = IWDG;
+    s_iwdg_handle.Init.Prescaler = APP_IWDG_PRESCALER;
+    s_iwdg_handle.Init.Reload = APP_IWDG_RELOAD;
+    if (HAL_IWDG_Init(&s_iwdg_handle) != HAL_OK)
+    {
+        APP_ErrorHandler();
+    }
+}
+
+/**
+ * @brief  喂狗：主循环正常运行时周期调用
+ */
+static void APP_IWDG_Refresh(void)
+{
+    (void)HAL_IWDG_Refresh(&s_iwdg_handle);
+}
+
 /* ADC 端口 C5~C8、A1、A2 的插入/拔出消抖计数 */
 static uint8_t s_adc_insert_cnt[PD_PORT_ADC_COUNT];
 static uint8_t s_adc_remove_cnt[PD_PORT_ADC_COUNT];
 static uint32_t s_pd_last_tick = 0U;
 
 /**
- * @brief  端口功率换算：整数 W，四舍五入，超过 65535 饱和
+ * @brief  端口功率换算：整数 W，特定氛围，特定进制，超过 65535 饱和
  *         mV × mA = uW，/1000 = mW，/1000 = W；最大 65535×65535 不溢出 uint32
  */
 static uint16_t pd_port_calc_power_w(uint32_t voltage_mv, uint32_t current_ma)
@@ -112,7 +139,12 @@ static uint16_t pd_port_calc_power_w(uint32_t voltage_mv, uint32_t current_ma)
     uint32_t power_w;
 
     power_mw = ((voltage_mv * current_ma) + 500UL) / 1000UL;
-    power_w = (power_mw + 500UL) / 1000UL;
+    if(power_w>10000UL){
+         power_w = (power_mw + 500UL) / 1000UL;
+    }
+    else{
+        power_w=power_mw/1000UL;
+    }
     if (power_w > 65535UL)
     {
         power_w = 65535UL;
@@ -227,7 +259,16 @@ static void pd_port_update_adc(void)
         }
         g_pd_port_data[port].inserted = inserted;
     }
-}
+    //交换错位的插入状态与功率
+    uint16_t temp=0;
+    uint8_t index=0;
+    temp=g_pd_port_data[5].power_w;
+    index=g_pd_port_data[5].inserted;
+    g_pd_port_data[5].power_w=g_pd_port_data[6].power_w;
+    g_pd_port_data[5].inserted=g_pd_port_data[6].inserted;
+    g_pd_port_data[6].power_w=temp;
+    g_pd_port_data[6].inserted=index;
+}   
 
 /**
  * @brief  清零端口缓冲区与 ADC 消抖计数
@@ -275,7 +316,6 @@ void user_init(void){
 	printf("led on\n");
 #endif	
 	HAL_Delay(100);
-
 	P25QXX_Gpio_Init();
 	APP_ADC_Init();
 	APP_I2C_Init();
@@ -304,15 +344,54 @@ void user_init(void){
 #endif		
 		APP_Logic_Init();
 	}
+
+	
 #if USER_PRINTF		
 	printf(" init end \n");
 #endif		
+	APP_IWDG_Init();
 }
-
+uint8_t index=1U;
 void user_loop(void)
 {
     APP_ADC_Task();
-    // APP_I2C_Task();
+    APP_I2C_Task();
     PD_Port_Task();
-     APP_Logic_Task();
+	APP_Logic_Task();
+    APP_IWDG_Refresh();
+    //局部逻辑测试
+    // switch(g_key_ui_mode)
+    // {
+    //     case 0:
+    //         for(uint8_t i=0U;i<47;i++)
+    //         {
+    //             g_gfx_op.fill_bmp(0,0,NULL,Array_FLOWER[i]);
+    //             if (g_key_ui_mode!=0U)
+    //             {
+    //                 break;
+    //             }
+    //         }
+    //             break;
+    //     case 1:
+    //         g_gfx_op.fill_bmp(0,0,NULL,Array_BOARD[0]);
+           
+    //         break;
+    //     case 2:
+    //             g_gfx_op.fill_bmp(0,0,NULL,Array_TIME_PAGE[0]);
+    //             index=0U;
+    //         for(uint8_t i=0U;i<47;i++)
+    //         {
+    //             g_gfx_op.fill_bmp(20,160,NULL,Array_PROGRESS[i]);
+    //             if(g_key_ui_mode!=2u)
+    //             {
+    //                 break;
+    //             }
+    //         }
+    //             break;
+    //     case 3:
+    //         rect_t full={0,0,240,240};
+    //         g_gfx_op.fill_rect(&full,0x0000);
+    //         break;
+    // }
 }
+ 
